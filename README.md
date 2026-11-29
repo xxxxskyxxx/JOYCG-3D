@@ -13,14 +13,17 @@ Free to use as a **Windows program (SMART3D.exe)** that runs without installatio
 
 | File | Description |
 |---|---|
-| `SMART3D_v1.6.3.exe` | Windows executable — double-click to run (no installation) · all languages in one file |
-| `SMART-3D_v1.6.3_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
+| `SMART3D_Setup_v1.6.4.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
+| `SMART3D_v1.6.4.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
+| `SMART-3D_v1.6.4_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
 
 Both contain all five languages — 한국어 · English · 日本語 · 简体中文 · Español — switch from the 🌐 button at the right of the menu bar (the exe starts in your Windows language the first time). From 1.6 the program checks for new versions by itself (Help ▸ Check for Updates…).
 
 > **First run:** if Windows shows “Windows protected your PC”, click **More info → Run anyway**. (It appears because this independent program is not code-signed.)
 
 ## Features
+
+**What’s new in 1.6.4** — a **Windows installer** (`SMART3D_Setup_v1.6.4.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
 
 **What’s new in 1.6.3** — a **Clay colour** box next to the viewport Clay button, **Sharp Edges**: crisp Show Edges · Wireframe lines with your own thickness and colours (Edge Settings…), and a **◉ Capture right-click menu**: view captured videos, open / change the capture folder — the exe saves every capture automatically.
 
