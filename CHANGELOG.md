@@ -1,10 +1,28 @@
 # Changelog
 
+## v1.7.0 — 2026-11 · new name: JOYCG 3D
+
+### English
+- **SMART 3D is now JOYCG 3D** — same program, new name: window title, logo and icon, About, help, file names and the GitHub address (github.com/xxxxskyxxx/JOYCG-3D; the old address forwards).
+- **Your data comes along**: on the first start the app copies the old app data (settings, hotkeys, My Library, AI keys, the scene being worked on) from `%APPDATA%\SMART 3D` to `%APPDATA%\JOYCG 3D`; caches are left behind. Scenes, library items and FBX files saved before open as they are.
+- **Installer**: `JOYCG3D_Setup_v1.7.0.exe` installs to `%LOCALAPPDATA%\Programs\JOYCG 3D` and removes an old SMART 3D install with its own uninstaller (shortcuts included); the update inside the app does this silently.
+- **Files**: `JOYCG3D_v1.7.0.exe` (portable) · `JOYCG3D_Setup_v1.7.0.exe` (installer) · `JOYCG-3D_v1.7.0_html.zip` (`joycg3d.html` · `joycg3d_en.html` · `JOYCG3D_도움말.html` · `JOYCG3D_Help_EN.html`). Exports are named `joycg-3d…` / `JOYCG3D_…`, captures go to *Videos ▸ JOYCG3D Captures*.
+- **Updates from 1.6.x**: the release also carries the same two exes under the old names (`SMART3D_v1.7.0.exe`, `SMART3D_Setup_v1.7.0.exe`) so 1.6.x can update itself; from 1.7.0 the updater looks for `JOYCG3D_…` first.
+- **Help**: new section 49 New name: JOYCG 3D.
+
+### 한국어
+- **SMART 3D의 새 이름은 JOYCG 3D** — 같은 프로그램, 새 이름: 창 제목 · 로고와 아이콘 · 정보 · 도움말 · 파일 이름 · GitHub 주소(github.com/xxxxskyxxx/JOYCG-3D, 예전 주소는 자동으로 넘어가요).
+- **데이터는 그대로**: 처음 실행할 때 예전 앱 데이터(설정 · 단축키 · 내 라이브러리 · AI 키 · 작업 중이던 장면)를 `%APPDATA%\SMART 3D`에서 `%APPDATA%\JOYCG 3D`로 복사해요(캐시는 빼고). 예전에 저장한 장면 · 라이브러리 · FBX도 그대로 열려요.
+- **설치 파일**: `JOYCG3D_Setup_v1.7.0.exe`는 `%LOCALAPPDATA%\Programs\JOYCG 3D`에 설치하고, 예전 SMART 3D 설치는 그 제거 프로그램으로 지워요(바로가기 포함) · 앱 안 업데이트는 이 과정을 조용히 해요.
+- **파일**: `JOYCG3D_v1.7.0.exe`(포터블) · `JOYCG3D_Setup_v1.7.0.exe`(설치) · `JOYCG-3D_v1.7.0_html.zip`(`joycg3d.html` · `joycg3d_en.html` · `JOYCG3D_도움말.html` · `JOYCG3D_Help_EN.html`) · 내보내기 이름은 `joycg-3d…` / `JOYCG3D_…`, 캡처는 *동영상 ▸ JOYCG3D Captures*.
+- **1.6.x에서 업데이트**: 1.6.x가 스스로 업데이트할 수 있게 릴리스에 같은 exe 2개를 예전 이름(`SMART3D_v1.7.0.exe`, `SMART3D_Setup_v1.7.0.exe`)으로도 올려요 · 1.7.0부터 업데이트는 `JOYCG3D_…`를 먼저 찾아요.
+- **도움말**: 49번 새 이름 JOYCG 3D 추가.
+
 ## v1.6.4 — 2026-11
 
 ### English
-- **Windows installer**: `SMART3D_Setup_v1.6.4.exe` installs SMART 3D for the current user without admin rights (default `%LOCALAPPDATA%\Programs\SMART 3D`, folder can be changed), adds Start menu and desktop shortcuts, registers an uninstaller in Windows Settings ▸ Apps and speaks the Windows language (한국어 · English · 日本語 · 简体中文 · Español). The portable `SMART3D_v1.6.4.exe` stays; both share scenes and settings, and uninstalling keeps them.
-- **Automatic update for the installed app**: it downloads `SMART3D_Setup_v<ver>.exe` from the release, checks its SHA-256, installs it quietly in place and starts the new version with your scene; the portable exe keeps updating itself as before (1.6.3 portable users get the portable 1.6.4).
+- **Windows installer**: `JOYCG3D_Setup_v1.6.4.exe` installs JOYCG 3D for the current user without admin rights (default `%LOCALAPPDATA%\Programs\JOYCG 3D`, folder can be changed), adds Start menu and desktop shortcuts, registers an uninstaller in Windows Settings ▸ Apps and speaks the Windows language (한국어 · English · 日本語 · 简体中文 · Español). The portable `JOYCG3D_v1.6.4.exe` stays; both share scenes and settings, and uninstalling keeps them.
+- **Automatic update for the installed app**: it downloads `JOYCG3D_Setup_v<ver>.exe` from the release, checks its SHA-256, installs it quietly in place and starts the new version with your scene; the portable exe keeps updating itself as before (1.6.3 portable users get the portable 1.6.4).
 - **IES size**: the IES light curve is drawn small right at the light (10 cm by default) with only the aim line to the target; Spot ▸ IES Size sets it.
 - **Light texture**: a Texture button next to the light Color — the image’s average colour (normalised) × Color becomes the light colour in GI; right-click / ✕ removes it.
 - **Object light**: Create ▸ Lights ▸ Object turns the selected (or clicked) object into a light — in GI its faces emit along their normals (one-sided by default) and the surface glows; Color · Intensity · Texture follow the light options; Pick object switches the object; the light icon follows the object.
@@ -21,15 +39,20 @@
 - **Claude 3D ▸ Rounded edges per part**: the plan’s per-part `edge` radius (cm) becomes an editable Chamfer modifier (capped at 40% of the part’s thickness).
 - **Claude 3D ▸ Review pass** (on by default): the first build is rendered front · 3/4 · side · top and sent back with the reference and the plan; Claude returns a corrected, more detailed plan that replaces it (about 2× time/usage; on failure the first build stays, lights are added as set).
 - **Claude 3D ▸ One piece = one object**: a backrest, seat pan, bent plywood or plastic shell, curved wall or headboard is built as one object instead of strips or stacked boxes, so the curve and the rounded rim run in one clean piece.
-- **Claude 3D ▸ panel** (the 3ds Max Plane → Edit Poly → Bend → Shell → Swift Loop → TurboSmooth way): from the outline seen from the front or from above, the thickness and the bend, SMART 3D builds a clean quad cage with support edges and stacks Bend (across the width · along the height) → SubD Smooth; a side-view `profile` makes L / S shells with the seat and back in one sheet.
+- **Claude 3D ▸ panel** (the JOYCG way for curved faces with round corners): a Plane with few segments whose outer vertices sit on the outline → Lattice 3×3×3 for the curve (`curve` / `curveV` in cm) → Shell for the real thickness with the sides in their own smoothing group → SubD Smooth 2 with Smoothing Groups on, so the corners round (`corner`), the faces stay smooth and the face / side edges stay crisp; a side-view `profile` makes L / S shells with the seat and back in one sheet.
+- **Claude 3D ▸ Curved objects**: the basic form is blocked out first with a simple shape of few faces, given its thickness, only the faces that must stay crisp (sides where it folds, bottom thickness faces on the floor) get their own smoothing group, and SubD Smooth (2–3) finishes the form. A chair in one sheet from the floor to the top of the back = `panel` + `profile` (unrolled outline, `crisp` "bottom", SubD 3); free curved forms = `subd`, a simple quad cage of 8–60 points with `crispFaces`.
+- **Shell ▸ Bottom thickness faces only** (new option): only the thickness faces along the lowest edge get their own smoothing group — with SubD Smooth the end on the floor stays flat and crisp while the other rims round off.
+- **Shell ▸ Sides in their own smoothing group** (new option): Plane → Lattice → Shell (on) → SubD Smooth gives round corners with crisp face edges without converting to Modify Poly to set smoothing groups by hand.
+- **Claude 3D ▸ Drawings followed exactly**: when a reference is a drawing, the scale is taken from its dimension lines and every line, curve, corner, hole and dimension is rebuilt as drawn (outlines point by point, arcs stay arcs, member counts and spacing kept, nothing simplified); the review pass lays the matching orthographic render over the drawing.
 - **Claude 3D ▸ cushion** (Box → Swift Loop → TurboSmooth → FFD): a box cage with support edges at the `edge` distance → SubD Smooth → Lattice 3×3×3 with `crown` (top / bottom dome), `bulge` (sides) and `backWidth` (narrower at the back). The brief and the review pass now ask for these instead of chamfered boxes or strip approximations.
 - **Claude 3D ▸ Progress graph**: while a model is made, a bar above Create fills step by step (prep · plan · build · renders · review · rebuild) with the overall % and elapsed time; the plan / review steps fill by how long they took last time on this PC; it ends as done / cancelled / stopped.
+- **Move ▸ Alt+drag = place on a surface**: with Move (W), Alt+drag a selected object (start on it or on any gizmo arrow / plane handle, or press Alt during a gizmo drag) and it slides over the object under the cursor, its Z axis following that face's normal and its base sitting on the surface (empty space = upright on the ground grid); **Shift+Alt+drag** copies first and places the copy (the original stays, Clone mode Instance / Copy applies). Several selected objects move as one group · Esc cancels · Alt+click still deselects.
 - **Create ▸ Geometry**: a click on a create button keeps the command after each object (make more of the same; the new one’s Parameters stay in the Create panel). **Right-click** the button (↪) to make one object and go straight to the Modify panel; right-click again or another button = off.
-- **Help**: new sections 39 Lights (IES size · texture colour · Object light), 40 Installer · automatic update, 41 Scatter (display fix · Exclude objects), 42 Create (keep creating · right-click = Modify) , 43 Scatter (Lock positions · pivot anchor · view display), 44 Quad Align (3D Scale · Detach · drag to pick), 45 File dialog (Desktop · This PC) , 46 Claude 3D (JOYCG method · edges · review pass) and 47 Claude 3D panels · cushions (KO · EN, with pictures), in-app help 1.6.4 (also 日本語 · 简体中文 · Español).
+- **Help**: new sections 39 Lights (IES size · texture colour · Object light), 40 Installer · automatic update, 41 Scatter (display fix · Exclude objects), 42 Create (keep creating · right-click = Modify) , 43 Scatter (Lock positions · pivot anchor · view display), 44 Quad Align (3D Scale · Detach · drag to pick), 45 File dialog (Desktop · This PC) , 46 Claude 3D (JOYCG method · edges · review pass) , 47 Claude 3D curved objects · panels · cushions · drawings and 48 Move ▸ place on a surface (KO · EN, with pictures), in-app help 1.6.4 (also 日本語 · 简体中文 · Español).
 
 ### 한국어
-- **Windows 설치 파일**: `SMART3D_Setup_v1.6.4.exe` — 관리자 권한 없이 내 사용자 폴더(기본 `%LOCALAPPDATA%\Programs\SMART 3D`, 폴더 변경 가능)에 설치하고, 시작 메뉴 · 바탕화면 바로가기와 Windows 설정 ▸ 앱의 제거 항목을 만들어요. 설치 화면은 Windows 언어(한국어 · English · 日本語 · 简体中文 · Español)로 나와요. 설치 없이 쓰는 `SMART3D_v1.6.4.exe`(포터블)도 그대로 — 두 버전은 장면 · 설정을 같이 쓰고, 제거해도 남아요.
-- **설치 버전 자동 업데이트**: 릴리스의 `SMART3D_Setup_v<버전>.exe`를 받아 SHA-256을 확인하고 그 자리에 조용히 설치한 뒤 하던 장면과 함께 새 버전을 시작해요. 포터블은 지금처럼 새 exe를 받아요(1.6.3 포터블은 포터블 1.6.4로).
+- **Windows 설치 파일**: `JOYCG3D_Setup_v1.6.4.exe` — 관리자 권한 없이 내 사용자 폴더(기본 `%LOCALAPPDATA%\Programs\JOYCG 3D`, 폴더 변경 가능)에 설치하고, 시작 메뉴 · 바탕화면 바로가기와 Windows 설정 ▸ 앱의 제거 항목을 만들어요. 설치 화면은 Windows 언어(한국어 · English · 日本語 · 简体中文 · Español)로 나와요. 설치 없이 쓰는 `JOYCG3D_v1.6.4.exe`(포터블)도 그대로 — 두 버전은 장면 · 설정을 같이 쓰고, 제거해도 남아요.
+- **설치 버전 자동 업데이트**: 릴리스의 `JOYCG3D_Setup_v<버전>.exe`를 받아 SHA-256을 확인하고 그 자리에 조용히 설치한 뒤 하던 장면과 함께 새 버전을 시작해요. 포터블은 지금처럼 새 exe를 받아요(1.6.3 포터블은 포터블 1.6.4로).
 - **IES 크기**: IES 배광 모양이 조명 바로 옆에 작게(기본 10cm) 보이고 타겟까지는 선만 이어져요 · Spot ▸ IES 크기로 조절.
 - **조명 텍스처**: 조명 Color 옆 Texture 버튼 — 이미지의 평균 색(정규화) × Color가 GI 조명 색이 돼요 · 우클릭 / ✕ = 지우기.
 - **Object 조명**: Create ▸ Lights ▸ Object — 선택한(또는 클릭한) 물체가 조명이 돼요. GI에서 면의 Normal 방향으로 빛나고(기본 한쪽 면) 표면도 빛나 보이며, Color · Intensity · Texture는 조명 옵션을 따라요 · 물체 고르기로 바꾸기 · 조명 아이콘은 물체를 따라다녀요.
@@ -46,25 +69,30 @@
 - **Claude 3D ▸ 부품별 둥근 모서리**: 계획의 부품별 `edge` 반경(cm)이 수정 가능한 Chamfer 모디파이어로 들어가요 (부품 두께의 40%까지).
 - **Claude 3D ▸ 검수 패스**(기본 켬): 1단계 모델을 정면 · 투시 · 측면 · 윗면으로 찍어 레퍼런스 · 계획과 함께 다시 보내면 Claude가 고치고 더 세밀하게 한 계획을 돌려주고, 그걸로 다시 만들어요 (시간 · 사용량 약 2배 · 실패하면 1단계 결과와 설정한 조명을 그대로).
 - **Claude 3D ▸ 한 덩어리 = 한 물체**: 등받이 · 좌판 · 휘어진 합판 · 플라스틱 셸 · 곡면 벽 · 헤드보드를 조각이나 여러 박스가 아니라 한 물체로 만들어 곡면과 둥근 모서리가 한 번에 매끈하게 이어져요.
-- **Claude 3D ▸ panel** (3ds Max의 Plane → Edit Poly → Bend → Shell → Swift Loop → TurboSmooth 방식): 정면이나 윗면 외곽선 · 두께 · 휨으로 깨끗한 사각 면 케이지와 받침 엣지를 만들고 Bend(폭 · 높이 방향) → SubD Smooth 스택을 쌓아요 · 옆 단면선 `profile`로 좌판과 등받이가 한 장인 L · S 셸.
+- **Claude 3D ▸ panel** (면이 휘고 모서리가 둥근 부품의 JOYCG 방식): 바깥 점이 외곽선 위에 있는 적은 분할의 Plane → Lattice 3×3×3로 휘기(`curve` / `curveV`, cm) → Shell로 실제 두께, 측면은 따로 스무딩 그룹 → SubD Smooth 2(Smoothing Groups 켬) — 모서리는 둥글게(`corner`), 면은 매끈하게, 앞 · 뒤 면과 측면 경계는 선명하게 · 옆 단면선 `profile`로 좌판과 등받이가 한 장인 L · S 셸.
+- **Claude 3D ▸ 곡면 물체**: 간단한 형태와 적은 면으로 기본 형태를 먼저 잡고 → 두께 → 선명해야 할 면(꺾이는 측면 · 바닥에 닿는 아래쪽 두께면)만 스무딩 그룹을 다르게 → SubD Smooth(2–3)로 형태를 완성해요. 바닥부터 등받이 끝까지 한 장인 의자 = `panel` + `profile`(펼친 외곽선, `crisp` "bottom", SubD 3) · 자유 곡면 = `subd`(점 8–60개 · 사각 면의 간단한 케이지 + `crispFaces`).
+- **Shell ▸ 아래쪽 두께면만 분리**(새 옵션): 가장 낮은 끝의 두께면만 따로 스무딩 그룹 — SubD Smooth에서 바닥에 닿는 끝은 평평하고 선명, 나머지 테두리는 둥글게.
+- **Shell ▸ 측면 스무딩 그룹 분리**(새 옵션): Plane → Lattice → Shell(켬) → SubD Smooth만 쌓으면 Modify Poly로 바꿔 스무딩 그룹을 직접 주지 않아도 모서리는 둥글고 면 경계는 선명해요.
+- **Claude 3D ▸ 도면 그대로**: 레퍼런스가 도면이면 치수선으로 스케일을 잡고 모든 선 · 곡선 · 모서리 · 구멍 · 치수를 그대로 다시 만들어요(외곽선은 선을 따라 점으로, 호는 호, 부재 개수 · 간격 그대로, 단순화 없음) · 검수 패스는 같은 방향 정투상 렌더를 도면에 겹쳐 맞춰요.
 - **Claude 3D ▸ cushion** (Box → Swift Loop → TurboSmooth → FFD): `edge` 거리에 받침 엣지가 들어간 상자 케이지 → SubD Smooth → Lattice 3×3×3(`crown` 윗면 · 아랫면 볼록, `bulge` 옆면 부풂, `backWidth` 뒤가 좁게). 요청 방식과 검수 패스도 Chamfer 상자 · 조각 근사 대신 이 방식을 쓰게 해요.
 - **Claude 3D ▸ 진행 그래프**: 모델을 만드는 동안 Create 위 막대에 단계(준비 · 계획 · 만들기 · 촬영 · 검수 · 다시 만들기)가 채워지고 전체 % · 경과 시간이 나와요 · 계획 · 검수 단계는 이 PC에서 지난번 걸린 시간 기준 · 끝나면 완료 / 취소 / 멈춤으로 남아요.
+- **Move ▸ Alt+드래그 = 표면에 놓기**: 이동(W) 상태에서 선택한 물체를 Alt를 누른 채 드래그하면(물체 위나 기즈모 화살표 · 평면 핸들에서 시작, 끌던 중 Alt를 눌러도 됨) 커서 아래 물체의 표면을 따라 움직이고, 물체의 Z축이 그 면의 노말(법선)을 따라 서며 바닥이 표면에 닿아요(빈 곳 = 바닥 그리드에 똑바로). **Shift+Alt+드래그**는 복사한 뒤 복사본을 표면에 놓아요(원본은 그대로 · 복사 방식 Instance / Copy를 따름). 여러 개 선택은 한 덩어리로 · Esc = 취소 · Alt+클릭은 지금처럼 선택 해제.
 - **Create ▸ Geometry**: 만들기 버튼을 클릭하면 하나 만든 뒤에도 명령이 이어져 같은 물체를 계속 만들어요(방금 만든 물체의 Parameters는 Create 패널에). 버튼을 **우클릭**(↪)하면 하나 만들고 바로 Modify 패널로 넘어가요 · 다시 우클릭 / 다른 버튼 = 해제.
-- **도움말**: 39번 조명(IES 크기 · 텍스처 색 · Object 조명), 40번 설치 버전 · 자동 업데이트, 41번 Scatter(표시 수정 · Exclude 물체), 42번 Create(계속 만들기 · 우클릭 = Modify), 43번 Scatter(위치 고정 · 피벗 기준 · 뷰 표시), 44번 Quad Align(3D Scale · Detach · 드래그로 소스), 45번 파일 창(바탕 화면 · 내 PC), 46번 Claude 3D(JOYCG 방식 · 모서리 · 검수 패스), 47번 Claude 3D 곡면 패널 · 쿠션(한/영, 그림 포함), 프로그램 안 도움말 1.6.4(日本語 · 简体中文 · Español 포함).
+- **도움말**: 39번 조명(IES 크기 · 텍스처 색 · Object 조명), 40번 설치 버전 · 자동 업데이트, 41번 Scatter(표시 수정 · Exclude 물체), 42번 Create(계속 만들기 · 우클릭 = Modify), 43번 Scatter(위치 고정 · 피벗 기준 · 뷰 표시), 44번 Quad Align(3D Scale · Detach · 드래그로 소스), 45번 파일 창(바탕 화면 · 내 PC), 46번 Claude 3D(JOYCG 방식 · 모서리 · 검수 패스), 47번 Claude 3D 곡면 물체 · 패널 · 쿠션 · 도면 그대로, 48번 Move ▸ 표면에 놓기(한/영, 그림 포함), 프로그램 안 도움말 1.6.4(日本語 · 简体中文 · Español 포함).
 
 ## v1.6.3 — 2026-11
 
 ### English
 - **Viewport Clay colour**: with Clay picked in the display button (Shaded ▾) a round colour box appears to its right — the chosen colour paints every object in the Clay view at once; right-click = default colour; saved on this PC (materials, GI render and export are unchanged).
 - **Sharp edges**: display button ▸ **Sharp Edges** (on by default) draws the Show Edges · Wireframe lines as screen-space lines at an exact pixel thickness, pulled in front of their faces, so they no longer look faint, broken or dotted. **Edge Settings…** = Thickness 0.5–6 px · Line colour (objects not selected) · Selected object lines · Default, saved on this PC. Wireframe keeps each object’s colour; sub-object picking keeps the thin lines; switching Sharp Edges off restores the old lines.
-- **◉ Capture right-click menu**: View captured videos… (list · player · Save… · Show in folder) · Open capture folder · Change capture folder… · Start capture. In the exe every finished capture is saved automatically to the capture folder (default Videos ▸ SMART3D Captures) as `SMART3D_capture_date_time.mp4`, and the videos in that folder are listed too; the HTML version keeps the session’s captures and saves them with Save….
+- **◉ Capture right-click menu**: View captured videos… (list · player · Save… · Show in folder) · Open capture folder · Change capture folder… · Start capture. In the exe every finished capture is saved automatically to the capture folder (default Videos ▸ JOYCG3D Captures) as `JOYCG3D_capture_date_time.mp4`, and the videos in that folder are listed too; the HTML version keeps the session’s captures and saves them with Save….
 - **exe**: new IPC to open the capture folder in Explorer (folders only) and to show a saved capture in its folder; version 1.6.3.
 - **Help**: new sections 36 Viewport Clay colour, 37 Sharp edges · Edge Settings, 38 ◉ Capture menu (KO · EN, with pictures), in-app help 1.6.3 (also 日本語 · 简体中文 · Español).
 
 ### 한국어
 - **뷰포트 Clay 색**: 보기 버튼(Shaded ▾)에서 Clay를 고르면 오른쪽에 동그란 색 상자가 나타나요 — 고른 색으로 Clay 보기의 모든 물체가 바로 칠해지고, 우클릭 = 기본색, 이 PC에 저장(재질 · GI 렌더 · 내보내기는 그대로).
 - **선명한 선**: 보기 버튼 ▸ **Sharp Edges (선명한 선)**(기본 켬) — Show Edges · Wireframe의 선을 화면 픽셀 두께의 선으로 면보다 앞에 그려서 흐리거나 끊기거나 점선처럼 보이지 않아요. **Edge 설정…** = 두께 0.5–6px · 선 색(선택 안 한 물체) · 선택한 물체 선 색 · 기본값, 이 PC에 저장. Wireframe은 물체 색 그대로, 점 · 엣지 · 면 고르는 동안은 원래 얇은 선, Sharp Edges를 끄면 예전 선으로.
-- **◉ 캡처 우클릭 메뉴**: 캡처 영상 보기…(목록 · 재생 · 저장… · 폴더에서 보기) · 캡처 위치 열기 · 캡처 위치 바꾸기… · 캡처 시작. exe는 캡처가 끝날 때마다 캡처 폴더(기본: 동영상 ▸ SMART3D Captures)에 `SMART3D_capture_날짜_시간.mp4`로 자동 저장하고 그 폴더의 영상도 목록에 보여줘요. HTML 버전은 이번 작업의 캡처를 저장…으로 내려받아요.
+- **◉ 캡처 우클릭 메뉴**: 캡처 영상 보기…(목록 · 재생 · 저장… · 폴더에서 보기) · 캡처 위치 열기 · 캡처 위치 바꾸기… · 캡처 시작. exe는 캡처가 끝날 때마다 캡처 폴더(기본: 동영상 ▸ JOYCG3D Captures)에 `JOYCG3D_capture_날짜_시간.mp4`로 자동 저장하고 그 폴더의 영상도 목록에 보여줘요. HTML 버전은 이번 작업의 캡처를 저장…으로 내려받아요.
 - **exe**: 캡처 폴더를 탐색기로 여는 기능(폴더만) · 저장된 캡처를 폴더에서 보여주는 기능 추가, 버전 1.6.3.
 - **도움말**: 36번 뷰포트 Clay 색, 37번 선명한 선 · Edge 설정, 38번 ◉ 캡처 메뉴(한/영, 그림 포함), 프로그램 안 도움말 1.6.3(日本語 · 简体中文 · Español 포함).
 
@@ -147,7 +175,7 @@
 ## v1.6 — 2026-11
 
 ### English
-- **One exe**: SMART3D_v1.6.exe holds every language (the first start follows the Windows language, then the language picked with 🌐); the HTML version is one zip with both html files and both help files.
+- **One exe**: JOYCG3D_v1.6.exe holds every language (the first start follows the Windows language, then the language picked with 🌐); the HTML version is one zip with both html files and both help files.
 - **Particles viewport display**: Box (a box per particle) · Simple (the source with fewer faces) · Full; ‘Auto Simple when there are many faces’ (on) shows heavy sources as Simple above 60,000 faces and as Boxes when Simple is still too heavy. GI render · export · convert · bake always use the Full shapes. Changing the display does not re-simulate.
 - **VectorGen · Optimize Shape curves**: with ‘Lines straight · curves with the fewest points’ (on for VectorGen) a curve gets points only where it meets a line and where its direction is exactly horizontal / vertical — the round middle of an arc, the 4 points of a circle or oval — and each piece is one cubic with level / upright handles. The gently bowed side of an oval is no longer taken for a line, and a line stops where the curve really leaves it. Normal mode: the even point spacing for curves works again (the end tangent pointed the wrong way), so curves get fewer points.
 - **Claude 3D**: desktop exe only, through your own Claude Code (Claude subscription) — the API key button is gone; in the HTML version the feature is hidden (a claude.ai login cannot be used by a web page).
@@ -155,14 +183,14 @@
 - **Fix**: releasing a gizmo drag threw an error (the 1.5 scale-plane handles have no shaft), which stopped the mouse-up handling — the Shift+drag clone options appear again.
 - **Fix (English build)**: road and clay layer names were escaped with the wrong function.
 - **Help**: all pictures retaken on the 1.6 screen (KO · EN), new sections Language · automatic update and Particles; in-app help gets Particles display and Language · update · spinners.
-- **Languages**: a 🌐 button at the right of the menu bar (and Help ▸ Language…) switches between 한국어 · English · 日本語 · 简体中文 · Español. Korean ↔ the others moves between smart3d.html and smart3d_en.html and carries the open scene over; 日本語 · 简体中文 · Español are translated live over the English UI (menus, panels, dialogs, messages). The choice is remembered. Both html files are in every download and inside both exes.
+- **Languages**: a 🌐 button at the right of the menu bar (and Help ▸ Language…) switches between 한국어 · English · 日本語 · 简体中文 · Español. Korean ↔ the others moves between joycg3d.html and joycg3d_en.html and carries the open scene over; 日本語 · 简体中文 · Español are translated live over the English UI (menus, panels, dialogs, messages). The choice is remembered. Both html files are in every download and inside both exes.
 - **Automatic update**: 6 s after start the app checks the latest GitHub release (switch: Help ▸ Check for Updates at Start; manual: Help ▸ Check for Updates…); a ⬆ badge and a window show the new version and its notes. In the exe, Update now downloads the matching exe next to the current one, verifies its size and SHA-256 (update.json), saves the scene, starts the new version, reopens the scene and can delete the old exe. The HTML version opens the download page. Skip this version · Later.
 - **Particles** (Create ▸ Geometry ▸ Particles): a simple particle system that follows the timeline — Rect · Circle (spread 0–180°) · Sphere (emit range 0–360°) emitters; count · start / end frame · life · seed; speed · gravity · air drag · random start position; box · sphere · tetra · plane or several source objects (mixed at random) with size + random size and shrink at the end of life; random start rotation · spin · align to flight direction; collisions with the Grid floor and picked objects along the face normal (bounce · stick · die); bake the current frame into a Modify Poly.
 - **Drawing**: isometric dimensions are pushed outside the object with extension lines that start outside it; every view gets **Lines | Shade + Lines** buttons under its name (PNG · PDF save keeps the shading).
 - **IES lights**: loading an IES file applies its light shape with vertical and horizontal angles in GI renders (candela values are no longer squared), its intensity (peak candela ÷ 100 = Intensity) and its colour temperature (Color); the light icon shows the photometric curve.
 
 ### 한국어
-- **exe 하나**: SMART3D_v1.6.exe 하나에 모든 언어(처음 실행은 Windows 언어, 그 뒤에는 🌐로 고른 언어), HTML 버전도 html 두 개 · 도움말 두 개가 든 zip 하나.
+- **exe 하나**: JOYCG3D_v1.6.exe 하나에 모든 언어(처음 실행은 Windows 언어, 그 뒤에는 🌐로 고른 언어), HTML 버전도 html 두 개 · 도움말 두 개가 든 zip 하나.
 - **Particles 뷰포트 표시**: Box(입자마다 크기 상자) · Simple(면을 줄인 소스) · Full, ‘면이 많으면 자동으로 Simple’(켜짐) = 면 6만 개 초과 시 Simple, 그래도 많으면 Box. GI 렌더 · 내보내기 · 변환 · 굳히기는 언제나 Full, 표시를 바꿔도 다시 시뮬레이션하지 않음.
 - **VectorGen · Optimize Shape 곡선**: ‘직선은 직선만 · 곡선은 꼭 필요한 점만’(VectorGen은 켜짐)에서 곡선은 직선과 만나는 곳과 방향이 정확히 가로 · 세로가 되는 곳(둥근 부분의 가운데 · 원과 타원의 4점)에만 점, 그 사이는 가로 · 세로 핸들의 곡선 하나. 타원의 완만한 옆면을 직선으로 잘못 보던 문제 · 직선이 곡선 안쪽까지 들어가 곡선이 부풀던 문제 수정. 일반 모드: 곡선의 고른 점 배치가 다시 동작(끝 방향이 반대로 들어가던 오류) — 점이 더 줄어요.
 - **Claude 3D**: 데스크톱 exe 전용 — 내 Claude Code(Claude 구독)로만 연결, API 키 버튼 없앰. HTML 버전에서는 기능을 숨김(웹페이지는 claude.ai 로그인을 쓸 수 없음).
@@ -170,7 +198,7 @@
 - **수정**: 기즈모 드래그를 놓을 때 오류(1.5 Scale 평면 핸들)로 마우스 놓기 처리가 멈추던 문제 — Shift+드래그 복사 옵션 창이 다시 떠요.
 - **수정(영어판)**: Road · Clay 레이어 이름 표시에 잘못된 함수가 쓰이던 문제.
 - **도움말**: 모든 그림을 1.6 화면으로 다시 촬영(한/영), 언어 · 자동 업데이트와 Particles 항목 추가, 프로그램 안 도움말에 Particles 표시 · 언어 · 업데이트 · 스피너 추가.
-- **언어 전환**: 메뉴 줄 오른쪽 🌐 버튼(Help ▸ 언어 · Language…)으로 한국어 · English · 日本語 · 简体中文 · Español 전환. 한국어 ↔ 다른 언어는 smart3d.html ↔ smart3d_en.html 이동 + 열린 장면 그대로 이어서 열기, 日本語 · 简体中文 · Español은 영어 화면 위에 실시간 번역(메뉴 · 패널 · 창 · 메시지), 고른 언어 기억. 모든 다운로드와 두 exe에 html 두 개 모두 포함.
+- **언어 전환**: 메뉴 줄 오른쪽 🌐 버튼(Help ▸ 언어 · Language…)으로 한국어 · English · 日本語 · 简体中文 · Español 전환. 한국어 ↔ 다른 언어는 joycg3d.html ↔ joycg3d_en.html 이동 + 열린 장면 그대로 이어서 열기, 日本語 · 简体中文 · Español은 영어 화면 위에 실시간 번역(메뉴 · 패널 · 창 · 메시지), 고른 언어 기억. 모든 다운로드와 두 exe에 html 두 개 모두 포함.
 - **자동 업데이트**: 시작 6초 뒤 GitHub 최신 릴리스 확인(끄기: Help ▸ 시작할 때 업데이트 확인 · 직접: Help ▸ 업데이트 확인…), 새 버전이면 ⬆ 표시와 새 기능 창. exe는 지금 업데이트 = 같은 폴더에 새 exe 받기 → 크기 · SHA-256 검사(update.json) → 장면 저장 → 새 버전 실행 → 장면 이어서 열기 → 이전 exe 지우기(선택). HTML 버전은 다운로드 페이지 열기. 이 버전 건너뛰기 · 나중에.
 - **Particles** (Create ▸ Geometry ▸ Particles): 타임라인을 따라 움직이는 간단한 파티클 — 사각 · 원(퍼짐 0–180°) · 구(방출 범위 0–360°) 이미터, 개수 · 시작 / 끝 프레임 · 수명 · 시드, 속도 · 중력 · 공기 저항 · 시작 위치 랜덤, 상자 · 구 · 사면체 · 판 또는 소스 물체 여러 개(랜덤 섞기)와 크기 · 크기 랜덤 · 수명 끝 축소, 시작 회전 랜덤 · 회전 속도 · 진행 방향 정렬, Grid 바닥과 선택 물체의 면 노말 기준 충돌(튕기기 · 붙기 · 사라지기), 지금 프레임을 Modify Poly로 굳히기.
 - **도면**: 등각 투상도 치수를 물체 밖으로, 지지선은 물체 밖에서 시작 · 투상도마다 이름 아래 **선 | 셰이드+선** 버튼(PNG · PDF 저장에도 셰이드 적용).
@@ -195,7 +223,7 @@
 - **FloorGen**: 10 new patterns — Double Herringbone · Brick · Stack · Checkerboard · Mosaic · Chantilly · Basket Weave · Double Basket · Versailles · Hexagon — with pattern icons and matching board proportions.
 - FloorGen now works like the 3ds Max FloorGen: every flat region is covered, holes · L-shapes · curved outlines · segmented planes are cut into clean single boards (no stray lines, points or inner walls); per-board random Material IDs, Random UV on/off, Rotate ±°, Real-World UV + UV Size, Max Boards and a board count.
 - **Modify Poly ▸ Polygon Shift+drag**: pushed into existing faces, the parts left with no thickness disappear on both sides and only faces that still have thickness stay (half way down = half-height box, onto another box = joined solid); points welded, T-junctions closed, inside-out shells fixed, one undo step.
-- **Claude 3D** (hidden: middle-click the SMART 3D logo): drop images or a multi-view sheet, add an optional prompt and press Create — Claude (through the Claude Code installed and logged in on your PC, or an Anthropic API key) writes a fabrication-minded parts plan in cm and SMART 3D builds it as Modify Poly parts for architecture · interiors · furniture · products. Options: real-world SmartUV per part, materials, lights, GI render; products get an editable 1.5 mm edge chamfer modifier; "fix the previous result" rebuilds from a follow-up prompt; pick a texture folder and Claude assigns your PBR texture sets to the materials at real-world size.
+- **Claude 3D** (hidden: middle-click the JOYCG 3D logo): drop images or a multi-view sheet, add an optional prompt and press Create — Claude (through the Claude Code installed and logged in on your PC, or an Anthropic API key) writes a fabrication-minded parts plan in cm and JOYCG 3D builds it as Modify Poly parts for architecture · interiors · furniture · products. Options: real-world SmartUV per part, materials, lights, GI render; products get an editable 1.5 mm edge chamfer modifier; "fix the previous result" rebuilds from a follow-up prompt; pick a texture folder and Claude assigns your PBR texture sets to the materials at real-world size.
 - **Sun Sky**: creating a Sun light turns the Environment into a sky whose colour follows the sun elevation (blue day · warm low sun · sunset · night, with a sun glow); it lights GI renders, shows as their background and as the viewport background. A loaded HDRI always takes priority. Switches under GI Render ▸ Environment · HDRI.
 - Claude 3D **lighting by category**: products · furniture · props get a product photo studio (seamless sweep backdrop floor + key · fill · rim · top softboxes aimed at the object); interiors keep the interior / exterior lights in the plan (or add an outside Sun + Sky when there are none); architecture renders with Sun + Sky or your HDRI. Ring and bent tubes are built as one welded tube with UVs unrolled straight along the length.
 - **AI · SVG import** (File ▸ Import ▸ AI · SVG, or drop on the viewport): Illustrator .ai (PDF-compatible or old PostScript) and .svg paths come in at real size as one Modify Spline object.
@@ -247,7 +275,7 @@
 - **FloorGen**: 새 패턴 10종 — 더블 헤링본 · 브릭 · 스택 · 체커보드 · 모자이크 · 샹티이 · 바스켓 위브 · 더블 바스켓 · 베르사유 · 육각형(패턴 아이콘, 패턴에 맞는 판 비율).
 - FloorGen이 3ds Max FloorGen과 같은 방식: 평평한 영역을 모두 덮고 구멍 · ㄱ자 · 곡선 외곽 · Segment Plane에서도 판이 깨끗한 한 장으로(불필요한 선 · 점 · 안쪽 벽 없음). 판마다 랜덤 재질 ID, UV 랜덤 켜기/끄기, Rotate ±°, 실제 크기 UV + UV Size, Max Boards, 판 개수 표시.
 - **Modify Poly ▸ Polygon Shift+드래그**: 면이 있는 쪽으로 밀면 두께가 없어진 부분은 양쪽 다 지워지고 두께가 있는 면만 남아요(반만 밀면 반 높이 상자, 옆 상자에 닿으면 하나로). 점 합치기 · T자 모서리 잇기 · 뒤집힌 면 바로잡기, 실행 취소 한 번.
-- **Claude 3D** (숨겨진 기능: SMART 3D 로고를 휠 버튼으로 클릭): 이미지나 여러 각도 시트를 넣고(프롬프트는 선택) Create — Claude(내 PC에 설치 · 로그인한 Claude Code 또는 Anthropic API 키)가 실제 제작을 고려한 cm 단위 부품 계획을 만들고 SMART 3D가 Modify Poly 부품으로 만들어요 (건축 · 인테리어 · 가구 · 제품). 옵션: 부품마다 실제 크기 SmartUV · 재질 · 조명 · GI 렌더, 제품은 모서리 Chamfer 1.5mm 모디파이어(수정 가능), "이전 결과 고치기"로 이어서 수정, 텍스처 폴더를 고르면 Claude가 내 PBR 텍스처 세트를 재질마다 실제 크기로 적용.
+- **Claude 3D** (숨겨진 기능: JOYCG 3D 로고를 휠 버튼으로 클릭): 이미지나 여러 각도 시트를 넣고(프롬프트는 선택) Create — Claude(내 PC에 설치 · 로그인한 Claude Code 또는 Anthropic API 키)가 실제 제작을 고려한 cm 단위 부품 계획을 만들고 JOYCG 3D가 Modify Poly 부품으로 만들어요 (건축 · 인테리어 · 가구 · 제품). 옵션: 부품마다 실제 크기 SmartUV · 재질 · 조명 · GI 렌더, 제품은 모서리 Chamfer 1.5mm 모디파이어(수정 가능), "이전 결과 고치기"로 이어서 수정, 텍스처 폴더를 고르면 Claude가 내 PBR 텍스처 세트를 재질마다 실제 크기로 적용.
 - **Sun 하늘(Sky)**: Sun 조명을 만들면 Environment가 태양 고도에 따라 색이 바뀌는 하늘이 돼요(파란 낮 · 따뜻한 낮은 해 · 노을 · 밤, 해 빛무리). GI 렌더의 빛 · 배경과 뷰포트 배경에 쓰이고, HDRI를 불러오면 HDRI가 우선이에요. GI 렌더 ▸ 환경 · HDRI에서 켜고 끄기.
 - Claude 3D **종류별 조명**: 제품 · 가구 · 소품은 제품 사진 스튜디오(이음새 없는 스윕 배경 바닥 + 물체를 향한 키 · 필 · 림 · 탑 소프트박스), 인테리어는 계획의 실내 · 외부 조명을 그대로(없으면 외부 Sun + Sky), 건축은 Sun + Sky 또는 HDRI로 렌더. 링 · 휜 파이프는 점이 모두 이어진 하나의 관으로 만들고 UV를 길이 방향으로 곧게 펴요.
 - **SmartUV 모디파이어** (Modifiers ▸ SmartUV, 모든 3D 물체에 사용 · 올리면 UV 에디터 자동 열림): 뷰포트나 UV 에디터에서 점 · 엣지 · 면 · Element 선택, 엣지에 Seam 지정(지정 / 해제, 각도 · 재질 ID로 Auto Seam, UV 경계→Seam, 주황 Seam 선) 후 **Pelt** — LSCM 펼치기 · 자동 ARAP Relax · 같은 Texel 크기 · 바로 선 방향 · 배치까지 한 번에. 닫힌 곳 · 통 모양은 자동으로 자르고, 늘어나지 않게 붙는 섬은 **자동 Stitch** (직접 지정한 Seam은 그대로).
@@ -630,7 +658,7 @@
 - **Unified AI Render** — [Image | Video] × [Google | Higgsfield API | Higgsfield Login], Google Veo video, Higgsfield account login (plan credits, exe only), automatic model lists and options, animation capture as first/last frame and reference clip, continue from the last frame
 - **Copy options** — after Shift+drag: “Fill between / More at same spacing” with a count
 - **Help** — Help ▸ Feature guide (with pictures), separate HTML help
-- **Windows executable** — SMART3D.exe that runs without installation (Korean / English)
+- **Windows executable** — JOYCG3D.exe that runs without installation (Korean / English)
 - **Speed Attach** (View menu) — splines become one Modify Spline, 3D objects one Modify Poly
 - **Modify Poly modifier** — works on closed splines (Selection ▸ auto-connect points)
 - **Projection Spline** — points at spline-to-spline crossings + Delete (inside · outside / A · B pieces); corner-point Weld when projecting onto 3D (no new points on edges)
@@ -655,7 +683,7 @@
 - **AI Render 통합** — [이미지 | 영상] × [Google | Higgsfield API | Higgsfield 로그인], Google Veo 영상, Higgsfield 계정 로그인(구독 크레딧, exe 전용), 모델 목록·옵션 자동 로드, 애니메이션 캡처를 첫·끝 프레임과 참고 영상으로 사용, 끝 프레임으로 이어 만들기
 - **복사 옵션** — Shift+드래그 후 “사이에 채우기 / 같은 간격으로 더” 개수 지정
 - **도움말** — Help ▸ 기능 가이드 (그림 도움말), 별도 HTML 도움말
-- **Windows 실행 파일** — 설치 없이 실행되는 SMART3D.exe (한국어 / English)
+- **Windows 실행 파일** — 설치 없이 실행되는 JOYCG3D.exe (한국어 / English)
 - **Speed Attach** (View 메뉴) — 스플라인들은 하나의 Modify Spline, 3D 물체들은 하나의 Modify Poly로
 - **Modify Poly 모디파이어** — 닫힌 스플라인에 적용 가능 (Selection ▸ 점 자동 연결)
 - **Projection Spline** — 스플라인끼리 교차점에 점 만들기 + Delete(안쪽·바깥쪽 / A·B쪽 조각 지우기), 3D 투영 시 모서리 점 Weld(엣지 위 새 점 없음)

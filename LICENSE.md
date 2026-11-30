@@ -1,4 +1,4 @@
-# SMART 3D 프리웨어 이용 약관 / Freeware License
+# JOYCG 3D 프리웨어 이용 약관 / Freeware License
 
 Copyright © 2026 xxxsky. All rights reserved.
 
@@ -6,7 +6,7 @@ Copyright © 2026 xxxsky. All rights reserved.
 
 ## 한국어
 
-SMART 3D(이하 “프로그램”)는 아래 조건에 따라 무료로 사용할 수 있는 프리웨어입니다. 프로그램을 내려받거나 사용하면 이 약관에 동의한 것으로 봅니다.
+JOYCG 3D(이하 “프로그램”)는 아래 조건에 따라 무료로 사용할 수 있는 프리웨어입니다. 프로그램을 내려받거나 사용하면 이 약관에 동의한 것으로 봅니다.
 
 1. **무료 사용** — 누구나 개인·교육·상업 목적으로 프로그램을 무료로 설치하고 사용할 수 있습니다.
 2. **결과물의 권리** — 프로그램으로 만든 모델, 이미지, 영상, 파일 등 결과물의 권리는 사용자에게 있습니다.
@@ -24,7 +24,7 @@ SMART 3D(이하 “프로그램”)는 아래 조건에 따라 무료로 사용�
 
 ## English
 
-SMART 3D (the “Program”) is freeware that you may use free of charge under the terms below. By downloading or using the Program you agree to these terms.
+JOYCG 3D (the “Program”) is freeware that you may use free of charge under the terms below. By downloading or using the Program you agree to these terms.
 
 1. **Free use** — Anyone may install and use the Program free of charge for personal, educational and commercial purposes.
 2. **Your work** — All rights to models, images, videos, files and other output you create with the Program belong to you.

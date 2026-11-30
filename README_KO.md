@@ -1,21 +1,23 @@
-# SMART 3D
+# JOYCG 3D
+
+*예전 이름 SMART 3D — 1.7.0에서 이름을 바꿨어요*
 
 **[English](README.md)** · 한국어
 
 웹 기반 3D 모델링 도구 — 모델링, 애니메이션, AI 이미지·영상 렌더링을 한 프로그램에서.
-설치 없이 실행되는 **Windows 프로그램(SMART3D.exe)** 과 브라우저에서 여는 **HTML 버전**을 무료로 제공합니다.
+설치 없이 실행되는 **Windows 프로그램(JOYCG3D.exe)** 과 브라우저에서 여는 **HTML 버전**을 무료로 제공합니다.
 
-![SMART 3D 화면](docs/images/overview_ko.jpg)
+![JOYCG 3D 화면](docs/images/overview_ko.jpg)
 
 ## 다운로드
 
-**[⬇ Releases 페이지에서 받기](https://github.com/xxxxskyxxx/SMART-3D/releases/latest)**
+**[⬇ Releases 페이지에서 받기](https://github.com/xxxxskyxxx/JOYCG-3D/releases/latest)**
 
 | 파일 | 설명 |
 |---|---|
-| `SMART3D_Setup_v1.6.4.exe` | Windows 설치 파일 — 시작 메뉴 · 바탕화면 바로가기, 설정 ▸ 앱에서 제거, 관리자 권한 필요 없음 · 자동 업데이트 |
-| `SMART3D_v1.6.4.exe` | Windows 포터블 실행 파일 — 더블클릭으로 바로 실행 (설치 필요 없음) · 모든 언어가 한 파일에 |
-| `SMART-3D_v1.6.4_html.zip` | 브라우저(Chrome·Edge)에서 여는 HTML 버전 + 그림 도움말(한국어 · English) |
+| `JOYCG3D_Setup_v1.7.0.exe` | Windows 설치 파일 — 시작 메뉴 · 바탕화면 바로가기, 설정 ▸ 앱에서 제거, 관리자 권한 필요 없음 · 자동 업데이트 |
+| `JOYCG3D_v1.7.0.exe` | Windows 포터블 실행 파일 — 더블클릭으로 바로 실행 (설치 필요 없음) · 모든 언어가 한 파일에 |
+| `JOYCG-3D_v1.7.0_html.zip` | 브라우저(Chrome·Edge)에서 여는 HTML 버전 + 그림 도움말(한국어 · English) |
 
 두 파일 모두 한국어 · English · 日本語 · 简体中文 · Español 5개 언어가 들어 있어요 — 메뉴 줄 오른쪽 🌐 버튼으로 바꾸기 (exe는 처음 실행 때 Windows 언어로 시작). 1.6부터는 새 버전이 나오면 프로그램이 알아서 알려 줘요(Help ▸ 업데이트 확인…).
 
@@ -23,17 +25,19 @@
 
 ## 주요 기능
 
-**1.6.4 새 기능** — **Windows 설치 파일**(`SMART3D_Setup_v1.6.4.exe`: 시작 메뉴 · 바탕화면 바로가기, 설정에서 제거, 관리자 권한 없이 설치, 자동 업데이트), **IES 크기**(배광 모양이 조명 옆에 작게), 조명 색을 만드는 **Texture**, 물체가 Normal 방향으로 빛나는 **Object 조명**(GI 렌더). **Scatter**는 스플라인 · 표면 배치가 다시 보이고 **Exclude**에 3D 물체 · 다른 Scatter를 넣어 피해서 배치(간격 조절), **위치 고정**으로 자리가 바뀌지 않게, 소스는 **피벗** 기준, 배치된 물체도 Edges · Wireframe 표시, **Quad Align**은 3D Scale · 배열 물체만 Detach, 소스는 드래그로 여러 개, 파일 창은 바탕 화면 · 내 PC 드라이브가 바로 보이고, **Create ▸ Geometry**는 명령이 이어져 계속 만들 수 있고 버튼 우클릭이면 하나 만든 뒤 Modify로.
+**1.7.0** — **SMART 3D의 새 이름이 JOYCG 3D예요**: 같은 프로그램이고 이름만 바뀌었어요. 설정 · 단축키 · 내 라이브러리 · 작업 중이던 장면은 처음 실행할 때 그대로 옮겨 오고, 설치 버전은 업데이트하면서 예전 SMART 3D 설치를 정리해요. 예전 다운로드 주소로 들어와도 여기로 넘어와요.
+
+**1.6.4 새 기능** — **Windows 설치 파일**(`JOYCG3D_Setup_v1.7.0.exe`: 시작 메뉴 · 바탕화면 바로가기, 설정에서 제거, 관리자 권한 없이 설치, 자동 업데이트), **IES 크기**(배광 모양이 조명 옆에 작게), 조명 색을 만드는 **Texture**, 물체가 Normal 방향으로 빛나는 **Object 조명**(GI 렌더). **Scatter**는 스플라인 · 표면 배치가 다시 보이고 **Exclude**에 3D 물체 · 다른 Scatter를 넣어 피해서 배치(간격 조절), **위치 고정**으로 자리가 바뀌지 않게, 소스는 **피벗** 기준, 배치된 물체도 Edges · Wireframe 표시, **Quad Align**은 3D Scale · 배열 물체만 Detach, 소스는 드래그로 여러 개, 파일 창은 바탕 화면 · 내 PC 드라이브가 바로 보이고, **Create ▸ Geometry**는 명령이 이어져 계속 만들 수 있고 버튼 우클릭이면 하나 만든 뒤 Modify로.
 
 **1.6.3 새 기능** — 뷰포트 Clay 버튼 옆 **Clay 색 상자**, 두께와 색을 고를 수 있는 또렷한 Show Edges · Wireframe 선 **Sharp Edges (선명한 선)**(Edge 설정…), **◉ 캡처 우클릭 메뉴**: 캡처 영상 보기 · 캡처 위치 열기 / 바꾸기 — exe는 캡처를 자동 저장해요.
 
 **1.6.2 새 기능** — PC에 설치된 글꼴로 쓰는 **Shapes ▸ Text**(크기 · 자간 · 행간 · 왼쪽 / 가운데 / 오른쪽 정렬, 여러 줄, 바로 Extrude할 수 있는 스플라인 윤곽, 모서리에서도 같은 굵기로 이어지는 두께), **Modify ▸ Bend**(축 · 각도 · 방향 · 기준 · 제한, 옮길 수 있는 Gizmo 중심, 매끈하게 휘도록 축 방향으로 필요한 만큼만 면을 자르는 스마트 분할), **Modify Poly ▸ Repoly**(윤곽이 겹쳐도 면이 형태 밖으로 생기지 않게), 알파벳 순 모디파이어 목록과 **My Set** 버튼, **Sun ▸ HDRI와 맞추기**: GI Render에 불러온 HDRI의 태양 방향으로 Sun 조명을 옮기고, HDRI Rotation을 돌리면 함께 돌아요(그림자가 늘 하늘의 해와 맞음).
 
-**1.6.1 새 기능** — 더 단순해진 **편집 UI**(Modify Poly · Spline 명령은 버튼만 · 옵션은 마우스 옆 창 · Edit Geometry를 각 레벨 창 안으로 · 스플라인 Dot Select · Weld), Left · Back · Bottom 뷰에서도 그 평면에 그리기, 스플라인 Extrude · Shell의 **Axis**(Auto = 그린 뷰 방향), **Boolean 나누기** — 두께 없는 면으로 물체를, 열린 스플라인으로 닫힌 스플라인을 나누기, Smart Loop Ctrl+Alt, 늘 보이는 **Edit Pivot** 축, 각진 모양을 지키는 Projection Spline, 삼각형 크기를 바꿔도 모양을 이어 가고 오목한 외곽도 그대로, 겹친 천은 두께만큼 띄우는 **Cloth**, 표준 척도의 **도면 용지** A4–A0. 전체 목록: [릴리스 노트](https://github.com/xxxxskyxxx/SMART-3D/releases/latest).
+**1.6.1 새 기능** — 더 단순해진 **편집 UI**(Modify Poly · Spline 명령은 버튼만 · 옵션은 마우스 옆 창 · Edit Geometry를 각 레벨 창 안으로 · 스플라인 Dot Select · Weld), Left · Back · Bottom 뷰에서도 그 평면에 그리기, 스플라인 Extrude · Shell의 **Axis**(Auto = 그린 뷰 방향), **Boolean 나누기** — 두께 없는 면으로 물체를, 열린 스플라인으로 닫힌 스플라인을 나누기, Smart Loop Ctrl+Alt, 늘 보이는 **Edit Pivot** 축, 각진 모양을 지키는 Projection Spline, 삼각형 크기를 바꿔도 모양을 이어 가고 오목한 외곽도 그대로, 겹친 천은 두께만큼 띄우는 **Cloth**, 표준 척도의 **도면 용지** A4–A0. 전체 목록: [릴리스 노트](https://github.com/xxxxskyxxx/JOYCG-3D/releases/latest).
 
-**1.6 새 기능** — exe 하나에 5개 언어, 메뉴 줄 오른쪽 🌐 버튼으로 한국어 · English · 日本語 · 简体中文 · Español을 바로 바꾸는 **언어 전환**(하던 장면 그대로), GitHub에서 새 버전을 확인하고 exe가 직접 받아 SHA-256 검사 후 실행까지 해 주는 **자동 업데이트**, 사각 · 원 · 구 이미터와 소스 물체(뷰포트 표시 Box / Simple / Full) · 회전 · 충돌을 갖춘 간단한 **Particles**, 스피너 ▲▼ 우클릭 = 기본값, 등각 투상도 치수를 물체 밖으로 빼고 투상도마다 선 / 셰이드+선을 고르는 **도면**, IES 파일의 배광 모양 · 세기 · 색온도를 그대로 쓰는 **IES 조명**. 전체 목록: [릴리스 노트](https://github.com/xxxxskyxxx/SMART-3D/releases/latest).
+**1.6 새 기능** — exe 하나에 5개 언어, 메뉴 줄 오른쪽 🌐 버튼으로 한국어 · English · 日本語 · 简体中文 · Español을 바로 바꾸는 **언어 전환**(하던 장면 그대로), GitHub에서 새 버전을 확인하고 exe가 직접 받아 SHA-256 검사 후 실행까지 해 주는 **자동 업데이트**, 사각 · 원 · 구 이미터와 소스 물체(뷰포트 표시 Box / Simple / Full) · 회전 · 충돌을 갖춘 간단한 **Particles**, 스피너 ▲▼ 우클릭 = 기본값, 등각 투상도 치수를 물체 밖으로 빼고 투상도마다 선 / 셰이드+선을 고르는 **도면**, IES 파일의 배광 모양 · 세기 · 색온도를 그대로 쓰는 **IES 조명**. 전체 목록: [릴리스 노트](https://github.com/xxxxskyxxx/JOYCG-3D/releases/latest).
 
-**1.5 새 기능** — 한국 도로 규칙 **Road** 도구(차로 · 교차로 · 횡단보도 · 노면표시 · 지형 위 도로), **Clay+**(새 브러시 · 스트로크 · 알파 · 방사 대칭 · 레이어 · 부드러운 영역 · 동적 분할 · 자르기), 패턴 13종과 깨끗한 절단의 **FloorGen**, Seam · Pelt · 자동 Stitch · Cut / Stitch · Loop / Split UV · Arrange · 변환 상자와 정렬 아이콘이 있는 UV 에디터의 **SmartUV**, 하드 · 소프트 물체 **Gravity** 시뮬레이션, 태양 고도를 따르는 **Sun 하늘**, 종류별 조명까지 만드는 **Claude 3D**(이미지 → 모델), 평면 핸들과 Shift+Scale 새 면의 Scale 기즈모, 박스나 소스 물체로 채우는 **Voxel** 모디파이어, **AI · SVG 가져오기**와 가장 적은 점으로 정리하는 **Optimize Shape**, 이미지를 스플라인으로 만드는 **VectorGen**, 두께 없는 면을 정리하는 Polygon Shift+드래그. 전체 목록: [릴리스 노트](https://github.com/xxxxskyxxx/SMART-3D/releases/latest) · [CHANGELOG](CHANGELOG.md)
+**1.5 새 기능** — 한국 도로 규칙 **Road** 도구(차로 · 교차로 · 횡단보도 · 노면표시 · 지형 위 도로), **Clay+**(새 브러시 · 스트로크 · 알파 · 방사 대칭 · 레이어 · 부드러운 영역 · 동적 분할 · 자르기), 패턴 13종과 깨끗한 절단의 **FloorGen**, Seam · Pelt · 자동 Stitch · Cut / Stitch · Loop / Split UV · Arrange · 변환 상자와 정렬 아이콘이 있는 UV 에디터의 **SmartUV**, 하드 · 소프트 물체 **Gravity** 시뮬레이션, 태양 고도를 따르는 **Sun 하늘**, 종류별 조명까지 만드는 **Claude 3D**(이미지 → 모델), 평면 핸들과 Shift+Scale 새 면의 Scale 기즈모, 박스나 소스 물체로 채우는 **Voxel** 모디파이어, **AI · SVG 가져오기**와 가장 적은 점으로 정리하는 **Optimize Shape**, 이미지를 스플라인으로 만드는 **VectorGen**, 두께 없는 면을 정리하는 Polygon Shift+드래그. 전체 목록: [릴리스 노트](https://github.com/xxxxskyxxx/JOYCG-3D/releases/latest) · [CHANGELOG](CHANGELOG.md)
 
 - **모델링** — 기본 도형·스플라인, Modify Poly / Modify Spline 편집(Extrude, Inset, Bevel, Chamfer, Bridge, Connect, Trim 등), 모디파이어 스택(Multi Select, Projection Spline, Pattern 표면 타일링(삼각·사각·육각), Shell, Noise …), Boolean, Mirror, Mask 물체, SMART Utils ▸ Drop Surface. **SmartGrid**로 표면 위에 바로 만들기, 만들고 나면 Modify로 자동 이동(만들기 버튼 우클릭 = 연속 만들기 ∞)
 - **선택** — Select Similar(크기가 달라도 구성이 같은 물체 · 같은 요소), Dot Select(줄을 따라 N개씩 건너뛰기, 선택한 여러 곳에 한 번에), View Select(뷰를 향하는 폴리곤을 각도로 선택, 드래그하면 바로 반영), 스무딩 그룹 번호 더블클릭으로 그 면 선택
@@ -42,7 +46,7 @@
 - **Road (1.5)** — 한국 도로 규칙으로 중앙선을 그려 도로 만들기: 차로 수 · 폭, 중앙선 종류, 갓길, 고속도로 중앙분리대, 버스전용차로, 둥근 모서리의 교차로 · 3거리 · ㄱ자, 교통섬, 횡단보도 · 정지선 자동, 구간별 차로(자연스러운 변이), 차로마다 조합하는 노면표시, 지형 위 도로 · 높이 있는 도로
 - **Clay Modeling** — 물체를 점토처럼 조형(쌓기 · 부풀리기 · 부드럽게 · 당기기 · 평평하게 · 홈 · 모으기 · 마스크 · 부분 분할, 대칭, 펜 압력). **1.5**: 쌓아올리기 · 그리기 · 깎기 · 다듬기 · 층 · 새기기 · 자르기 브러시, 스트로크 · 알파, 방사 대칭, 사각 · 올가미 마스크, 조형 레이어, 부드러운 영역, 동적 분할, 분할 되돌리기
 - **FloorGen (1.5)** — 평평한 면이나 닫힌 스플라인에 바닥재: 일자 · 헤링본 · 쉐브런 · 더블 헤링본 · 브릭 · 스택 · 체커보드 · 모자이크 · 샹티이 · 바스켓 위브 · 더블 바스켓 · 베르사유 · 육각형, 구멍 · Segment Plane도 깨끗하게 절단, 판마다 랜덤 재질 ID · UV · Rotate
-- **Claude 3D (1.5)** — SMART 3D 로고를 휠 버튼으로 클릭(숨겨진 기능): 이미지나 여러 각도 시트(+ 선택 프롬프트)로 내 Claude Code(Claude 구독 · Windows exe 전용)를 통해 실제 제작을 고려한 모델을 SMART 3D 부품으로 생성, 실제 크기 UV · 내 PBR 텍스처 폴더 재질 · 제품 모서리 Chamfer 1.5mm(수정 가능) · 종류별 조명(제품 = 스윕 배경 + 소프트박스 사진 스튜디오, 인테리어 = 계획의 조명 그대로, 건축 = Sun + Sky / HDRI)
+- **Claude 3D (1.5)** — JOYCG 3D 로고를 휠 버튼으로 클릭(숨겨진 기능): 이미지나 여러 각도 시트(+ 선택 프롬프트)로 내 Claude Code(Claude 구독 · Windows exe 전용)를 통해 실제 제작을 고려한 모델을 JOYCG 3D 부품으로 생성, 실제 크기 UV · 내 PBR 텍스처 폴더 재질 · 제품 모서리 Chamfer 1.5mm(수정 가능) · 종류별 조명(제품 = 스윕 배경 + 소프트박스 사진 스튜디오, 인테리어 = 계획의 조명 그대로, 건축 = Sun + Sky / HDRI)
 - **Gravity (1.5)** — Create ▸ Geometry ▸ Gravity: Grid 바닥 위 하드 · 소프트 물체 시뮬레이션. 클릭 · 드래그로 물체 추가, 하드 프리셋이 무게를 정함(나무 · 플라스틱 · 강철 · 알루미늄 · 유리 · 돌 · 고무 · 스티로폼), 소프트 프리셋 젤리 · 고무 · 스펀지 · 쿠션 · 점토 + 부드러움, 복잡한 물체도 가벼운 가상 입자로 계산
 - **Sun 하늘 (1.5)** — Sun 조명이 있으면 환경이 태양 고도를 따르는 하늘(파란 낮 · 낮은 해 · 노을 · 밤)이 되어 GI 렌더와 뷰포트에 쓰여요. HDRI가 있으면 HDRI 우선
 - **SmartUV (1.5)** — 어떤 물체에도 올리는 SmartUV 모디파이어(올리면 UV 에디터 자동, Modify Poly 선택 · Hard 엣지가 그대로 넘어옴): Seam 지정 후 Pelt(자동 Relax · 크기 맞춤 · 자동 Stitch), Quick Peel, Loop UV(루프를 직선으로), Split UV(FloorGen 판을 줄 맞춰 배치), Pack · Texel · 방향 맞추기, 물체 위에서 텍스처 이동 · 회전 · 엣지 기준 정렬, 엣지 · 선택 경계로 Cut, 면 선택 Stitch로 이웃 섬 자동 이어붙이기, Vertex · Edge · Polygon · Element 선택 UV 에디터, 크기 · 회전 변환 상자, 정렬 아이콘, 체커 맵
@@ -77,7 +81,7 @@
 ## 도움말
 
 - 프로그램 안: **Help ▸ 기능 가이드 (그림 도움말)** · 단축키 목록 **F1**
-- 따로 보기: [docs/SMART3D_도움말.html](docs/SMART3D_도움말.html) (다운로드 후 브라우저로 열기)
+- 따로 보기: [docs/JOYCG3D_도움말.html](docs/JOYCG3D_도움말.html) (다운로드 후 브라우저로 열기)
 
 ## 시스템 요구 사항
 
@@ -87,7 +91,7 @@
 
 ## AI 서비스 이용 안내
 
-- API 키와 로그인 정보는 **사용자 PC에만 저장**되며 SMART 3D 개발자에게 전송되지 않습니다.
+- API 키와 로그인 정보는 **사용자 PC에만 저장**되며 JOYCG 3D 개발자에게 전송되지 않습니다.
 - 생성 비용(크레딧)과 이용 조건은 각 서비스(Google, Higgsfield)의 약관을 따릅니다.
 - Higgsfield API 키(open.higgsfield.ai)와 Higgsfield 계정 로그인(higgsfield.ai)은 서로 다른 서비스입니다. 계정 로그인은 **exe 버전에서만** 됩니다.
 
@@ -98,11 +102,11 @@
 
 사용한 오픈소스: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) (three.js, three-bvh-csg, three-mesh-bvh, three-gpu-pathtracer, oidn-web, Electron, AutoRemesher — MIT)
 
-3ds Max는 Autodesk, Inc.의 상표이며, SMART 3D는 Autodesk와 관계없는 독립 제품입니다. Google, Gemini, Veo, Higgsfield, Claude(Anthropic)는 각 소유자의 상표입니다.
+3ds Max는 Autodesk, Inc.의 상표이며, JOYCG 3D는 Autodesk와 관계없는 독립 제품입니다. Google, Gemini, Veo, Higgsfield, Claude(Anthropic)는 각 소유자의 상표입니다.
 
 ## 만든 이야기
 
-SMART 3D는 제가 3D 모델링 작업과 AI 렌더링에 직접 쓰려고, AI 코딩 도구인 Claude(Anthropic)와 함께 만든 개인 프로젝트입니다. 기획과 테스트는 제가 하고, 코드는 Claude와 대화하며 만들었습니다. SMART 3D는 Anthropic과 관계없는 독립 프로그램입니다.
+JOYCG 3D는 제가 3D 모델링 작업과 AI 렌더링에 직접 쓰려고, AI 코딩 도구인 Claude(Anthropic)와 함께 만든 개인 프로젝트입니다. 기획과 테스트는 제가 하고, 코드는 Claude와 대화하며 만들었습니다. JOYCG 3D는 Anthropic과 관계없는 독립 프로그램입니다.
 
 ## 만든 사람
 
