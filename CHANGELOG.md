@@ -1,5 +1,131 @@
 # Changelog
 
+## v1.7.8 — 2026-12 · Create panel: Gravity · Particles buttons from the start
+
+### English
+- **Create ▸ Geometry** — the command panel is first drawn while the page script is still loading, before the later modules have registered **Gravity** and **Particles**, so their buttons were missing until the next redraw (the first click in a viewport). The panel is now drawn once more as soon as every module has loaded, so both buttons are there from the start.
+
+### 한국어
+- **Create ▸ Geometry** — 명령 패널이 페이지 스크립트를 읽는 도중, 뒤쪽 모듈이 **Gravity** · **Particles**를 등록하기 전에 처음 그려져서 두 버튼이 다음 갱신(뷰포트를 처음 클릭할 때)까지 빠져 있었어요. 이제 모든 모듈을 읽은 직후 패널을 한 번 더 그려 처음부터 두 버튼이 보여요.
+
+## v1.7.7 — 2026-12 · Mask Render: smoother edges
+
+### English
+- **Object over its effects** — the object mask is laid over the shadow · reflection · refraction mask (object + (1 − object) × effect) instead of taking the brighter of the two, so with Object and Shadow both on the object and its shadow join as one unbroken white shape where they touch (there used to be a grey line along the contact).
+- **Anti-aliased edges** — every pass is rendered 2 – 3× larger (the factor drops for very large sizes to keep GPU memory in check) with the samples divided among the sub-pixels and box-filtered down, so the edge against the black background is as smooth as in the render. Shadows are the ratio of the filtered passes, so the supersampling adds no noise; the total samples and the time stay about the same.
+- **No holes in shadows** — the shadow passes allow 10 surface crossings for a light ray (they allowed 2), so light passing through several layers of a mask object (a teapot spout and body …) no longer leaves black holes in the shadow.
+- The faint tail of a shadow fades out smoothly instead of being cut at 3 %.
+
+### 한국어
+- **물체를 효과 위에** — 물체 마스크를 그림자 · 반사 · 굴절 마스크 위에 얹어(물체 + (1 − 물체) × 효과) 합쳐요 (예전엔 둘 중 밝은 값). 물체와 그림자를 함께 켜면 둘이 닿는 곳이 끊김 없는 흰색으로 이어져요 (예전엔 경계에 회색 선).
+- **부드러운 경계** — 모든 패스를 2 ~ 3배 크기로 렌더하고(아주 큰 크기에선 GPU 메모리를 위해 배율이 줄어요) 샘플을 하위 픽셀에 나눈 뒤 평균으로 줄여, 검은 배경과의 경계가 렌더 이미지처럼 부드러워요. 그림자는 줄인 패스끼리의 비율이라 노이즈가 늘지 않고, 전체 샘플 수와 시간은 거의 그대로예요.
+- **그림자 속 구멍 없음** — 그림자 패스에서 빛이 지날 수 있는 면을 2개 → 10개로 늘려, 빛이 마스크 물체를 여러 겹 지나는 곳(주전자 주둥이와 몸통 등)에 검은 구멍이 생기지 않아요.
+- 그림자의 옅은 끝부분이 3 %에서 뚝 끊기지 않고 부드럽게 사라져요.
+
+## v1.7.6 — 2026-12 · Mask Render: cleaner shadow masks · samples slider
+
+### English
+- **Shadow masks from direct light only** — the shadow pair is rendered with the light sampled once at the surface the camera sees and no bounce light, so A ÷ B changes only where the mask objects block a light. Nearby objects (behind or beside the mask object) no longer show up faintly as speckles; the mask also converges much faster.
+- With lights in the scene the mask holds the shadows those lights cast (the sky is left out); with only a sky (HDR) and no lights, the shadows of the sky light. Where only one of two lights is blocked the mask is grey — the share of light blocked.
+- **Samples slider** (16 – 4096 per pixel) with **Fast 32 · Medium 128 · High 512 · Final 2048** presets — more samples make shadow edges, soft shadows and the rims of reflections · refractions smoother; the setting is remembered.
+
+### 한국어
+- **그림자 마스크를 직접광만으로** — 그림자 한 쌍을 카메라가 보는 면에서 조명을 한 번 샘플링하고 반사광 없이 렌더해, A ÷ B가 마스크 물체가 조명을 가리는 곳에서만 달라져요. 마스크 물체 뒤나 옆의 다른 물체가 희미한 점으로 섞여 나오지 않고, 훨씬 빨리 깨끗해져요.
+- 장면에 조명이 있으면 그 조명들이 만든 그림자만(하늘빛 제외), 조명 없이 하늘(HDR)만 있으면 하늘빛의 그림자를 담아요. 두 조명 중 하나만 가리면 회색 — 가린 빛의 비율이에요.
+- **샘플 슬라이더**(픽셀마다 16 ~ 4096)와 **빠름 32 · 보통 128 · 높음 512 · 최종 2048** 버튼 — 높일수록 그림자 경계 · 부드러운 그림자 · 반사 · 굴절 가장자리가 매끈해져요. 설정은 기억돼요.
+
+## v1.7.5 — 2026-12 · Mask Render · Free Slice · Color Correct node · Reset XForm · fixes
+
+### English
+- **Mask Render** — main toolbar **Mask** (or Rendering ▸ Mask Render…): ＋ Object mask / ＋ Material mask make layers Mask1, Mask2 …; pick a layer and add the selected objects, Delete takes picked items out, double-click renames, the eye leaves a layer out. Options per layer: **Object · Shadow · Reflect · Refract** (combined in white). **▶ Render masks** renders every layer with its objects white and the rest and background black, using the GI Render camera · size · area; quality Fast / Medium / High; click a thumbnail to save a PNG or save all as .zip. Layers are kept in the scene file and Undo.
+- The original spline line now shows at the Line / Modify Spline ▸ Vertex · Segment · Spline levels even with Spline Surface · Extrude above it.
+- **FloorGen ▸ U Offset · V Offset** move the board layout along the board length / width (every pattern).
+- **Slice ▸ Cap** closes the cut with faces when splitting or removing a side (holes stay open); **✂ Free Slice** cuts along the line through two clicked viewport points (Shift after the first point = Angle Snap angles; Esc / right-click cancels); the plane goes into Rotate · Offset so the Slice Plane gizmo keeps working.
+- **Modify Poly**: a crossing (dashed) drag at Polygon · Element picks faces the box touches or lies inside, even with no corner in the box; **Shift+Ctrl+drag** the gizmo copies the picked polygons (UV · material IDs kept).
+- **Space = Selection Lock** (as in 3ds Max); animation play / stop moved to **/**.
+- **SmartUV**: converting to Modify Poly closes the UV editor; the **Chamfer** modifier and Modify Poly ▸ Edge ▸ Chamfer keep UVs and material IDs.
+- **Node Material Editor**: new **Color Correct** map (Invert · Brightness · Contrast · Gamma · Saturation · Hue · Curves) between a bitmap and a material input, ＋ Insert Color Correct on a picked wire; the editor stays Node for M · toolbar once opened as Node until the classic button is pressed; resize from every edge and corner.
+- **Classic material editor**: Shift+drag a map slot onto another map slot or a material → Instance or Copy.
+- **Hierarchy ▸ Reset XForm** moves rotation · scale into an XForm modifier (axes match the world, scale 100%, shape unchanged).
+- Drawings: the front view is the side seen in the Front viewport · Scatter · Spline Clone · Gravity · Particles icons are picked by a drag box that touches them, and Particles by a click.
+
+### 한국어
+- **Mask Render** — 메인 툴바 **Mask** (또는 Rendering ▸ Mask Render…): ＋ 물체 마스크 / ＋ 재질 마스크로 Mask1, Mask2 … 레이어를 만들고, 레이어를 골라 선택한 물체를 넣어요 · Delete = 고른 항목 빼기 · 더블클릭 = 이름 바꾸기 · 눈 = 렌더에서 빼기. 레이어마다 **물체 · 그림자 · 반사 · 굴절** 옵션(켠 것을 합쳐 흰색). **▶ 마스크 렌더**가 레이어마다 그 물체는 흰색, 나머지와 배경은 검은색인 이미지를 GI Render의 카메라 · 크기 · 영역으로 한 번에 렌더해요 · 품질 빠름 / 보통 / 높음 · 썸네일 클릭 = PNG 저장, 모두 .zip 저장 · 레이어는 장면 파일 · Undo와 함께 저장.
+- Spline Surface · Extrude가 위에 있어도 Line / Modify Spline ▸ Vertex · Segment · Spline 단계에서 원래 스플라인 선이 보여요.
+- **FloorGen ▸ U Offset · V Offset** — 판 배열을 판 길이 / 폭 방향으로 옮겨요 (모든 패턴).
+- **Slice ▸ Cap** — Split · 한쪽 지우기로 잘린 단면을 면으로 막아요 (구멍은 그대로) · **✂ Free Slice** — 뷰포트에서 두 점을 클릭한 선으로 잘라요 (첫 점 뒤 Shift = Angle Snap 각도, Esc / 우클릭 = 취소) · 평면은 Rotate · Offset 값으로 들어가 Slice Plane 기즈모로 계속 다듬어요.
+- **Modify Poly** — Polygon · Element에서 Crossing(점선) 드래그가 꼭짓점이 상자 밖이어도 걸리거나 상자를 품은 면을 선택해요 · 고른 폴리곤을 **Shift+Ctrl+드래그**(기즈모) = 복사 (UV · 재질 ID 유지).
+- **Space = 선택 잠금** (3ds Max와 같이) · 애니메이션 재생 / 정지는 **/** 키.
+- **SmartUV** — Modify Poly로 바꾸면 UV 에디터가 닫혀요 · **Chamfer** 모디파이어와 Modify Poly ▸ Edge ▸ Chamfer가 UV와 재질 ID를 이어받아요.
+- **Node 재질 편집기** — 새 **Color Correct** 맵(반전 · 밝기 · 대비 · 감마 · 채도 · 색상 · 커브)을 비트맵과 재질 입력 사이에 · 연결선을 고르고 ＋ Color Correct 끼우기 · 한 번 Node로 열면 기본 편집기 버튼을 누를 때까지 M · 툴바로도 Node로 열려요 · 네 변 · 네 모서리에서 크기 조절.
+- **기본 재질 편집기** — 맵 칸을 Shift+드래그해 다른 맵 칸이나 재질에 놓으면 Instance / Copy.
+- **Hierarchy ▸ Reset XForm** — 회전 · 크기를 XForm 모디파이어로 옮겨 축은 월드와 같게, 크기는 100% (모양 그대로).
+- 도면: 정면도 = Front 뷰에서 보이는 면 · Scatter · Spline Clone · Gravity · Particles 아이콘은 드래그 상자에 걸리면 선택, Particles는 클릭으로도.
+
+## v1.7.4 — 2026-12 · Spline Surface: sub-object levels · add sections
+
+### English
+- **Sub-object levels Vertex · Spline** under Spline Surface in the modifier stack (keys 1 · 2, or *Edit points (1)* · *Edit splines (2)* in the panel). The original splines and their points are drawn in orange over the surface (start points a lighter yellow); picked points or splines turn red, hovered ones white.
+- Pick with a click (Ctrl = add / remove), drag on empty space for a box, Ctrl+A = all. Change **position, rotation and size** with the gizmo of the Move · Rotate · Scale tools (W · E · R) — around the centre of the picked items, or the world origin with Transform Coordinate Center — or type into the X · Y · Z boxes of the status bar; with the Select or Move tool a picked item can also be dragged straight across the view. The surface follows while you drag; every change is one Undo step and Undo keeps you in the level.
+- **Delete** removes the picked points or splines (the section order and flips follow the splines that stay); **Esc** or the same number key leaves the level.
+- **＋ Add section** (＋ Add spline in *Fill closed regions*): press it and click spline objects in the viewport — their splines join the surface right where they are and the picked object goes into it; keep clicking, Esc or right-click ends it.
+- Clicking a name in the *Section order* list picks that spline; the old *Edit points (Vertex)* button is replaced by the two levels (Bezier handles can still be shaped in Modify Spline ▸ Vertex below in the stack).
+
+### 한국어
+- 모디파이어 스택의 Spline Surface 아래에 **하위 단계 Vertex · Spline** (숫자키 1 · 2, 패널의 *점 편집 (1)* · *스플라인 편집 (2)*). 원래 스플라인과 점이 곡면 위에 주황색으로 보이고(시작점은 밝은 노란색), 고른 점 · 스플라인은 빨간색, 마우스를 올린 것은 흰색이에요.
+- 클릭으로 고르고(Ctrl = 추가 / 빼기), 빈 곳을 드래그하면 박스 선택, Ctrl+A = 모두. 이동 · 회전 · 크기 도구(W · E · R)의 기즈모로 **위치 · 회전 · 크기**를 바꿔요 — 고른 것들의 가운데 기준(Transform Coordinate Center면 월드 원점) — 상태 표시줄의 X · Y · Z에 숫자로 넣어도 되고, 선택 · 이동 도구로는 고른 것을 바로 끌어도 돼요. 끄는 동안 곡면이 따라오고, 바꿀 때마다 Undo 한 단계 · Undo 해도 하위 단계에 그대로 있어요.
+- **Delete** = 고른 점 · 스플라인 삭제 (단면 순서 · 방향은 남은 스플라인을 따라가요) · **Esc** 또는 같은 숫자키 = 하위 단계 끝.
+- **＋ 단면 추가** (*교차 영역 채우기*에서는 ＋ 스플라인 추가): 누른 뒤 뷰포트에서 스플라인 물체를 클릭하면 그 자리 그대로 곡면에 들어오고 원래 물체는 합쳐져요 · 계속 클릭할 수 있고 Esc · 우클릭으로 끝.
+- *단면 순서* 목록에서 이름을 누르면 그 스플라인이 선택돼요 · 예전 *점 편집 (Vertex)* 버튼은 두 하위 단계로 바뀌었어요 (베지어 핸들은 스택 아래 Modify Spline ▸ Vertex에서 그대로 다듬어요).
+
+## v1.7.3 — 2026-12 · Spline Surface
+
+### English
+- **Modify ▸ Spline Surface** — a modifier that makes a surface from splines. Select several spline objects in the order to join them and add it: they become one object (open and closed splines both work; splines already in one object are joined in their order).
+- **Loft sections** — the *Section order* list reorders sections (▲ ▼) and flips them (⇄). Different point counts are matched automatically: the points between start and end are placed again along the original shape by length (*Points* 0 = auto, or a fixed count; the minimum is the start and end point). Closed sections line up their start points so the surface does not twist; cap the first / last section; join the last section to the first; flip faces.
+- **Smoothness** — 0 is the plain shape with straight lines between the points; each step splits every span in two, like Sub-D (centripetal Catmull-Rom across the sections, the spline curve along them).
+- **Match points (Bezier controls)** → **Edit points (Vertex)** — rebuilds the section splines with the matched number of Bezier points and opens Vertex of Modify Spline; moving points and handles reshapes the surface, which passes through the points.
+- **Fill closed regions** — finds the spaces closed off where 3 · 4 · 5 or more splines cross each other or touch at their ends and fills only those: 4 sides with a Coons patch, 3 · 5 · N sides with a patch split at its centre (evened out). The *Closed regions* list turns each region on or off; *Tol.* sets how close lines must be to count as crossing (0 = auto).
+- Every change is one Undo step; the AI connection uses it too (`add_modifier` · `splsurf`). Help section 51.
+
+### 한국어
+- **Modify ▸ Spline Surface** — 스플라인으로 곡면을 만드는 모디파이어. 스플라인 물체 여러 개를 이을 순서대로 선택하고 추가하면 한 물체로 합쳐져요 (열린 · 닫힌 스플라인 모두 · 한 물체 안의 스플라인은 그 순서대로).
+- **단면 잇기** — *단면 순서* 목록에서 순서(▲ ▼)와 방향(⇄)을 바꿔요. 점 개수가 달라도 시작점과 끝점 사이를 원래 모양대로 길이에 맞춰 다시 놓아 자동으로 맞춰요 (*점 개수* 0 = 자동, 숫자 = 그 개수 · 최소는 시작점과 끝점). 닫힌 단면은 시작점을 맞춰 꼬이지 않게 · 시작 / 끝 단면 막기 · 마지막 단면을 첫 단면에 잇기 · 면 방향 뒤집기.
+- **부드럽기** — 0은 점끼리 직선으로 이은 최소 형태, 한 단계마다 구간이 2배로 나뉘어 Sub-D처럼 매끈해져요 (단면 사이는 centripetal Catmull-Rom, 단면 방향은 스플라인 곡선 그대로).
+- **점 맞추기 (베지어 조절점)** → **점 편집 (Vertex)** — 단면 스플라인을 맞춰진 개수의 베지어 점으로 다시 만들고 Modify Spline의 Vertex로 가요. 점 · 핸들을 움직이면 곡면이 그 점을 지나며 바로 바뀌어요.
+- **교차 영역 채우기** — 스플라인 3 · 4 · 5개 이상이 서로 교차하거나 끝점이 닿아 막힌 공간만 찾아 곡면으로 채워요: 4변 = Coons 패치, 3 · 5 · N변 = 가운데에서 나눈 패치(고르게 정리). *막힌 영역* 목록에서 영역마다 켜고 끄고, *허용 거리*로 교차로 볼 거리를 정해요 (0 = 자동).
+- 바꿀 때마다 Undo 한 단계 · AI 연결에서도 써요 (`add_modifier` · `splsurf`) · 도움말 51번.
+
+## v1.7.2 — 2026-12 · Claude Desktop connection fix
+
+### English
+- **AI connection · Claude Desktop**: the Claude Desktop Store build (v18, 2026) moved its settings to `%LOCALAPPDATA%\Claude-Data\<package>\claude_desktop_config.json` and leaves a `.user-data-left.*` marker in the old `%APPDATA%\Claude` (MSIX `LocalCache`) folder. JOYCG 3D now registers `joycg3d` in the new file (other servers kept) and skips the old places, so the tools appear after Claude restarts. Found and checked on a real Windows PC: the bridge answered `initialize` and `tools/list` under Windows PowerShell 5.1.
+- The AI connection window shows the status of the file Claude really reads (hover the status to see its path); a 1.7.1 install that registered in the old place registers again by itself on the first start of 1.7.2.
+
+### 한국어
+- **AI 연결 · Claude 데스크톱**: Claude 데스크톱 스토어 버전(v18, 2026)이 설정을 `%LOCALAPPDATA%\Claude-Data\<패키지>\claude_desktop_config.json`으로 옮기고, 예전 `%APPDATA%\Claude`(MSIX `LocalCache`) 폴더에는 `.user-data-left.*` 표시만 남겨요. 이제 새 파일에 `joycg3d`를 등록하고(다른 서버는 그대로) 예전 위치는 건너뛰어서, Claude를 다시 시작하면 도구가 보여요. 실제 Windows PC에서 원인을 찾아 확인했어요: Windows PowerShell 5.1에서 브리지가 `initialize` · `tools/list`에 응답.
+- AI 연결 창의 상태는 Claude가 실제로 읽는 파일 기준(상태에 마우스를 올리면 경로) · 1.7.1이 예전 위치에 등록했던 경우 1.7.2를 처음 실행할 때 저절로 다시 등록해요.
+
+## v1.7.1 — 2026-12 · AI connection (MCP)
+
+### English
+- **AI connection (MCP)**: while JOYCG 3D runs it serves the Model Context Protocol on `http://127.0.0.1:47317/mcp` (Streamable HTTP) and through a stdio bridge (`%APPDATA%\JOYCG 3D\mcp\joycg3d-mcp.ps1`, Windows PowerShell — no Node or Python needed).
+- **Installs itself**: on start the exe registers the `joycg3d` server in Claude Code (`claude mcp add -s user`), Claude Desktop / Cowork (`claude_desktop_config.json`, Store version included) and ChatGPT desktop / Codex (`~/.codex/config.toml`, its own marked block). Other servers and settings in those files are kept; the first change makes a `.joycg3d-backup`. An app you disconnect is not registered again.
+- **28 tools** working in the open scene: `get_guide` (the JOYCG modeling method + plan schema + every object type and modifier with parameters) · `get_scene` · `get_object` · `build_model` (the Claude 3D plan: panel · cushion · subd · lathe · tube · ring · extrude …) · `create_object` · `create_mesh` · `create_spline` · `modify_object` · `delete_objects` · `select_objects` · `clone_objects` · `add_modifier` · `set_modifier` · `remove_modifier` · `set_material` · `list_materials` · `set_view` · `capture_view` (pictures for the AI to check its work) · `undo` · `redo` · `new_scene` · `save_scene` · `open_scene` · `import_file` · `export_file` · `list_commands` · `run_command` (every hotkey-editor command) · `execute_js`.
+- Every AI change is one Undo step (“AI · …”); a toast shows which AI used which tool; calls run one at a time.
+- When an AI calls a tool while JOYCG 3D is closed, the bridge starts JOYCG 3D (the exe path is kept in `bridge.json`).
+- **Help ▸ AI connection** and the **● AI** button in the menu bar: status of each app · connect / reconnect / disconnect · automatic connection at start on / off · recent calls · the connection files folder.
+- Security: only `127.0.0.1`, requests from web pages (Origin) and forwarded requests are refused, `application/json` only.
+
+### 한국어
+- **AI 연결 (MCP)**: JOYCG 3D가 실행 중이면 `http://127.0.0.1:47317/mcp`(Streamable HTTP)와 stdio 브리지(`%APPDATA%\JOYCG 3D\mcp\joycg3d-mcp.ps1`, Windows PowerShell — Node · Python 필요 없음)로 MCP 서버를 열어요.
+- **자동 설치**: exe를 실행하면 Claude Code(`claude mcp add -s user`) · Claude 데스크톱 / Cowork(`claude_desktop_config.json`, 스토어 버전 포함) · ChatGPT 데스크톱 / Codex(`~/.codex/config.toml`, 표시된 블록)에 `joycg3d` 서버를 등록해요. 그 파일의 다른 서버와 설정은 그대로, 처음 바꿀 때 `.joycg3d-backup`을 남겨요. 해제한 앱은 다시 등록하지 않아요.
+- 열린 장면에서 쓰는 **도구 28개**: 가이드(JOYCG 모델링 방식 + 계획 형식 + 물체 종류 · 모디파이어와 파라미터) · 장면 · 물체 정보 · build_model(Claude 3D 계획) · 물체 · 메시 · 스플라인 만들기 · 수정 · 삭제 · 선택 · 복제 · 모디파이어 추가 · 수정 · 제거 · 재질 · 재질 목록 · 뷰 · 화면 캡처 · Undo · Redo · 새 장면 · 장면 저장 · 열기 · 가져오기 · 내보내기 · 명령 목록 · 명령 실행(단축키 편집기의 모든 명령) · 스크립트.
+- AI가 한 변경은 하나하나 Undo 단계(“AI · …”) · 어떤 AI가 어떤 도구를 썼는지 토스트로 보여요 · 호출은 하나씩 차례로 실행돼요.
+- JOYCG 3D가 꺼져 있을 때 AI가 도구를 쓰면 브리지가 JOYCG 3D를 켜요(exe 경로는 `bridge.json`).
+- **Help ▸ AI 연결** · 메뉴 막대 **● AI** 버튼: 앱별 상태 · 연결 / 다시 연결 / 해제 · 시작할 때 자동 연결 켜기 / 끄기 · 최근 호출 · 연결 파일 폴더.
+- 보안: `127.0.0.1`에서만, 웹 페이지(Origin)와 전달된 요청은 거절, `application/json`만 받아요.
+
 ## v1.7.0 — 2026-11 · new name: JOYCG 3D
 
 ### English

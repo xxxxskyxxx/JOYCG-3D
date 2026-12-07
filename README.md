@@ -15,9 +15,9 @@ Free to use as a **Windows program (JOYCG3D.exe)** that runs without installatio
 
 | File | Description |
 |---|---|
-| `JOYCG3D_Setup_v1.7.0.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
-| `JOYCG3D_v1.7.0.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
-| `JOYCG-3D_v1.7.0_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
+| `JOYCG3D_Setup_v1.7.8.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
+| `JOYCG3D_v1.7.8.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
+| `JOYCG-3D_v1.7.8_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
 
 Both contain all five languages — 한국어 · English · 日本語 · 简体中文 · Español — switch from the 🌐 button at the right of the menu bar (the exe starts in your Windows language the first time). From 1.6 the program checks for new versions by itself (Help ▸ Check for Updates…).
 
@@ -25,9 +25,25 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 ## Features
 
+**What’s new in 1.7.8** — **Create ▸ Geometry** shows the **Gravity** · **Particles** buttons as soon as the app opens (they used to appear only after the first click in a viewport).
+
+**1.7.7** — **Mask Render** edges: with Object and Shadow both on, the object and its shadow join as one unbroken white shape; the edge against the black background is anti-aliased like the render (2 – 3× supersampling, same samples); no more holes in shadows behind see-through layers.
+
+**1.7.6** — **Mask Render** shadow masks are worked out from the direct light of the lights only, so nearby objects no longer leak in as faint speckles, and a **samples slider** (16 – 4096 per pixel, with Fast · Medium · High · Final presets) takes the masks up to final quality.
+
+**1.7.5** — **Mask Render**: the toolbar **Mask** makes mask layers (Mask1, Mask2 … from objects or materials) and renders each as a white-object, black-background image in one go — with object · shadow · reflection · refraction options. Also: **Free Slice** (cut along two clicked points, Shift = angle snap) and **Cap** for Slice, **U / V Offset** for FloorGen, a **Color Correct** node (invert · brightness · contrast · gamma · saturation · hue · curves) in the Node Material Editor, **Reset XForm**, Shift+Ctrl+drag to copy polygons, crossing selection that catches faces, **Space = selection lock** (play is now **/**), and chamfers that keep SmartUV mapping.
+
+**1.7.4** — **Spline Surface sub-object levels**: under Spline Surface in the stack, **Vertex** and **Spline** (keys 1 · 2) show the original splines and points in orange over the surface; pick points or whole splines (Ctrl, box) — the picked ones turn red — and move, rotate and scale them with the gizmo or the X · Y · Z boxes while the surface follows. **＋ Add section** picks more spline objects in the viewport and adds them where they are; Delete removes picked points or splines.
+
+**1.7.3** — **Modify ▸ Spline Surface**: select open or closed splines in the order to join them and get one surface through them. **Loft sections** reorders (▲ ▼) and flips (⇄) sections, matches different point counts by placing the points again along each shape, lines up closed sections, caps the ends and goes from the plain shape (smoothness 0) to Sub-D-like subdivision; **Match points** turns the section splines into Bezier control points, so moving points and handles in Vertex reshapes the surface. **Fill closed regions** finds the spaces closed off where 3 · 4 · 5 or more splines cross or touch and fills only those (Coons patches, N-sided patches), each region on or off.
+
+**1.7.2** — AI connection fix: the new Claude Desktop (Store build, 2026) keeps its settings in `AppData\Local\Claude-Data`; JOYCG 3D now registers `joycg3d` there, so the tools appear after Claude restarts.
+
+**What’s new in 1.7.1** — **AI connection (MCP)**: Claude Code, Claude Desktop (Cowork), ChatGPT desktop and Codex use JOYCG 3D’s features as tools — ask them in plain words (“build a solid-wood dining chair in JOYCG 3D”) and they build, change, look at (viewport captures) and export the model in the open scene. The exe registers itself in the AI apps it finds on the PC, starts JOYCG 3D when an AI calls a tool, and every AI change is one Undo step. 28 tools: build_model (the Claude 3D plan) · objects · meshes · splines · modifiers · materials · views · capture · files · every app command.
+
 **What’s new in 1.7.0** — **SMART 3D is now JOYCG 3D**: the same program with a new name. Your settings, hotkeys, My Library and the scene you were working on come along on the first start; the installed version replaces the old SMART 3D install when it updates, and the old download address forwards here.
 
-**What’s new in 1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.7.0.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
+**What’s new in 1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.7.8.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
 
 **What’s new in 1.6.3** — a **Clay colour** box next to the viewport Clay button, **Sharp Edges**: crisp Show Edges · Wireframe lines with your own thickness and colours (Edge Settings…), and a **◉ Capture right-click menu**: view captured videos, open / change the capture folder — the exe saves every capture automatically.
 
@@ -39,7 +55,7 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 **What’s new in 1.5** — **Road** tool with Korean road rules (lanes, junctions, crosswalks, road marks, on terrain), **Clay+** (new brushes, strokes · alphas, radial symmetry, layers, soft area, dynamic detail, clip), **FloorGen** with 13 parquet patterns and clean cuts, **SmartUV** (seams · Pelt · auto stitch · Cut / Stitch · Loop / Split UV · Arrange · UV editor with transform box and align icons), **Gravity** rigid / soft body simulation, **Sun Sky** environment, **Claude 3D** (image → model with studio / interior / architecture lighting), Scale gizmo plane handles with Shift+Scale new faces, a **Voxel** modifier (fill with boxes or any source object), **AI · SVG import** with **Optimize Shape** (clean splines with the fewest points), **VectorGen** (image → splines in Create ▸ Shapes), and Shift+drag polygon extrude that cleans up faces with no thickness. Full list: [Release notes](https://github.com/xxxxskyxxx/JOYCG-3D/releases/latest) · [CHANGELOG](CHANGELOG.md)
 
-- **Modeling** — primitives and splines, Modify Poly / Modify Spline editing (Extrude, Inset, Bevel, Chamfer, Bridge, Connect, Trim…), modifier stack (Multi Select, Projection Spline, Pattern surface tiling (tri · quad · hex), Shell, Noise…), Boolean, Mirror, Mask objects, SMART Utils ▸ Drop Surface; **SmartGrid** builds right on a surface, a new object switches to Modify (right-click a create button for continuous create ∞)
+- **Modeling** — primitives and splines, Modify Poly / Modify Spline editing (Extrude, Inset, Bevel, Chamfer, Bridge, Connect, Trim…), modifier stack (Spline Surface (loft sections · fill closed regions · Vertex / Spline sub-object levels · add sections), Slice (Cap · Free Slice), FloorGen (U / V Offset), Reset XForm, Multi Select, Projection Spline, Pattern surface tiling (tri · quad · hex), Shell, Noise…), Boolean, Mirror, Mask objects, Mask Render (mask layers: object · shadow · reflection · refraction), SMART Utils ▸ Drop Surface; **SmartGrid** builds right on a surface, a new object switches to Modify (right-click a create button for continuous create ∞)
 - **Selection** — Select Similar (objects with the same structure at any size, or matching elements), Dot Select (every N along a line, on every selected part), View Select (polygons facing the view within an angle, live while dragging), select a smoothing group by double-clicking its number
 - **Languages · update (1.6)** — 🌐 button in the menu bar: 한국어 · English · 日本語 · 简体中文 · Español, the choice is remembered and the scene stays open when you switch; automatic update check at start (Help ▸ Check for Updates… · Check for Updates at Start), the exe downloads the new version next to itself, checks SHA-256, reopens your scene in it and can delete the old exe
 - **Particles (1.6)** — Create ▸ Geometry ▸ Particles: rect · circle (0–180°) · sphere (0–360°) emitters, count · life · speed · gravity · drag, built-in shapes or several source objects, random size · rotation · spin, collisions with the floor and picked objects (bounce · stick · die), bake a frame into a Modify Poly
@@ -78,6 +94,14 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 | **SmartUV (1.5)** | **Gravity (1.5)** |
 | ![SmartUV](docs/images/smartuv_en.jpg) | ![Gravity](docs/images/gravity_en.jpg) |
 
+
+## AI connection (MCP) — Claude Code · Claude Desktop · ChatGPT desktop · Codex
+
+1. Start **JOYCG3D_v1.7.8.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
+2. Restart Claude Desktop / ChatGPT desktop completely (Claude Code: start a new conversation).
+3. Ask: *“Build a mid-century lounge chair in JOYCG 3D and check it from the front and the side.”*
+
+The AI reads the JOYCG modeling method (`get_guide`), builds with `build_model`, looks at its work with `capture_view` and fixes it. Every change is one Undo step in JOYCG 3D. **Help ▸ AI connection** (or the **● AI** button in the menu bar) shows the connections, turns them on or off and lists recent calls. The server listens only on `127.0.0.1:47317`; the HTML version has no AI connection.
 ## Help
 
 - In the program: **Help ▸ Feature guide (with pictures)** · hotkey list **F1**
