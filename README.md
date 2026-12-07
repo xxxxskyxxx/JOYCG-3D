@@ -15,9 +15,9 @@ Free to use as a **Windows program (JOYCG3D.exe)** that runs without installatio
 
 | File | Description |
 |---|---|
-| `JOYCG3D_Setup_v1.7.8.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
-| `JOYCG3D_v1.7.8.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
-| `JOYCG-3D_v1.7.8_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
+| `JOYCG3D_Setup_v1.7.9.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
+| `JOYCG3D_v1.7.9.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
+| `JOYCG-3D_v1.7.9_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
 
 Both contain all five languages — 한국어 · English · 日本語 · 简体中文 · Español — switch from the 🌐 button at the right of the menu bar (the exe starts in your Windows language the first time). From 1.6 the program checks for new versions by itself (Help ▸ Check for Updates…).
 
@@ -25,7 +25,9 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 ## Features
 
-**What’s new in 1.7.8** — **Create ▸ Geometry** shows the **Gravity** · **Particles** buttons as soon as the app opens (they used to appear only after the first click in a viewport).
+**What’s new in 1.7.9** — FloorGen's UV options sit in a UV group and the command panel keeps its width when you switch patterns in full screen; Ctrl+click a Mask Render result to view it large; cameras an AI makes with a target now look at it; every picture in the help was taken again from the current version. Releases now carry only the JOYCG3D files: people still on **SMART 3D 1.6** see a note at the top of their update window and get JOYCG 3D with *Open download page* (the installer replaces SMART 3D and keeps settings and scenes).
+
+**1.7.8** — **Create ▸ Geometry** shows the **Gravity** · **Particles** buttons as soon as the app opens (they used to appear only after the first click in a viewport).
 
 **1.7.7** — **Mask Render** edges: with Object and Shadow both on, the object and its shadow join as one unbroken white shape; the edge against the black background is anti-aliased like the render (2 – 3× supersampling, same samples); no more holes in shadows behind see-through layers.
 
@@ -43,7 +45,7 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 **What’s new in 1.7.0** — **SMART 3D is now JOYCG 3D**: the same program with a new name. Your settings, hotkeys, My Library and the scene you were working on come along on the first start; the installed version replaces the old SMART 3D install when it updates, and the old download address forwards here.
 
-**What’s new in 1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.7.8.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
+**What’s new in 1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.7.9.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
 
 **What’s new in 1.6.3** — a **Clay colour** box next to the viewport Clay button, **Sharp Edges**: crisp Show Edges · Wireframe lines with your own thickness and colours (Edge Settings…), and a **◉ Capture right-click menu**: view captured videos, open / change the capture folder — the exe saves every capture automatically.
 
@@ -97,7 +99,7 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 ## AI connection (MCP) — Claude Code · Claude Desktop · ChatGPT desktop · Codex
 
-1. Start **JOYCG3D_v1.7.8.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
+1. Start **JOYCG3D_v1.7.9.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
 2. Restart Claude Desktop / ChatGPT desktop completely (Claude Code: start a new conversation).
 3. Ask: *“Build a mid-century lounge chair in JOYCG 3D and check it from the front and the side.”*
 
