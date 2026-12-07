@@ -11,7 +11,7 @@
 - **Releases carry only the JOYCG3D files** — `JOYCG3D_Setup_v1.7.9.exe` · `JOYCG3D_v1.7.9.exe` · `JOYCG-3D_v1.7.9_html.zip` · `update.json`; the `SMART3D_…` copies are no longer attached.
 - **SMART 3D 1.6 users** — their app finds no file of its own in the release, so its update window offers *Open download page*. The first line of `update.json` tells them that SMART 3D is now JOYCG 3D and which file to get there (the installer replaces SMART 3D; settings, hotkeys, library and the open scene come along).
 - JOYCG 3D (1.7.9 and later) leaves that line out of its own update window.
-- **Help** — every picture was taken again from the current version (Korean and English) and the text was checked against the current features, menus and shortcuts.
+- **Help** — every picture was taken again from the current version (Korean and English), in the help files and in the app's Help ▸ Feature guide, and the text was checked against the current features, menus and shortcuts.
 
 ### 한국어
 - **명령 패널** — 스크롤 막대 자리를 늘 비워 둬요(`scrollbar-gutter: stable`). 전체 화면에서 FloorGen ▸ 일자 / 쉐브런처럼 줄이 몇 개 늘어 패널이 창보다 길어져도 스크롤 막대가 갑자기 생기며 모든 줄과 버튼을 옆으로 밀던 문제가 없어졌어요.
@@ -22,7 +22,7 @@
 - **릴리스는 JOYCG3D 파일만** — `JOYCG3D_Setup_v1.7.9.exe` · `JOYCG3D_v1.7.9.exe` · `JOYCG-3D_v1.7.9_html.zip` · `update.json`, `SMART3D_…` 사본은 더 이상 올리지 않아요.
 - **SMART 3D 1.6 사용자** — 앱이 릴리스에서 자기 파일을 찾지 못해 업데이트 창에 *다운로드 페이지 열기*가 나와요. `update.json` 첫 줄이 SMART 3D가 JOYCG 3D가 되었다는 것과 거기서 받을 파일을 알려 줘요 (설치하면 SMART 3D를 대신하고 설정 · 단축키 · 라이브러리 · 작업 중이던 장면을 가져와요).
 - JOYCG 3D(1.7.9부터)의 업데이트 창에는 그 줄이 나오지 않아요.
-- **도움말** — 모든 그림을 지금 버전 화면으로 새로 찍고(한국어 · 영어), 설명을 지금 기능 · 메뉴 · 단축키와 맞춰 확인했어요.
+- **도움말** — 도움말 파일과 앱 안의 Help ▸ 기능 가이드의 그림을 모두 지금 버전 화면으로 새로 찍고(한국어 · 영어), 설명을 지금 기능 · 메뉴 · 단축키와 맞춰 확인했어요.
 
 ## v1.7.8 — 2026-12 · Create panel: Gravity · Particles buttons from the start
 
