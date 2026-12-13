@@ -1,5 +1,67 @@
 # Changelog
 
+## v1.8.2 — 2026-12 · 🍌 reliable layer split · PSD / ZIP saving · Mask Render masks in the PSD
+
+### English
+- **Layer split (Google · Nano Banana 3)** — every image layer in the reply is kept (thought images skipped). When fewer layers come back than asked for, only the missing ones are requested again, one at a time: the clean background plate with `background: OPAQUE`, foreground layers with `background: TRANSPARENT` and the layers already made attached so they don't repeat. It stops when nothing is left to split, and a reply that draws all layers on one sheet is left out. The status shows e.g. *Layers 4/4 · follow-up requests 1 · transparency fixed 2*.
+- **Transparency fix · same size** — a foreground layer that comes back opaque (white background, a drawn checkerboard, JPEG) gets its flat or two-colour border keyed out from the edges in; if that fails, one remove-background request. Every layer is scaled to the source size so the layers stack pixel for pixel; duplicate layers are dropped.
+- **💾 PSD** (🍌 tools window · 🍌 NB3 node) — one Photoshop file (8-bit RGB, version 1): the original, each layer split as an open group (background at the bottom), the other results as layers (depth · normal · SVG preview hidden), transparency per layer (RLE, trimmed to what shows), Unicode layer names (`luni`), groups (`lsct`) and a flattened image.
+- **Include Mask Render** (option, on by default) — the masks rendered with Mask Render (Mask1 · Mask2 …) go into a hidden *Mask Render* group of the PSD as layers, and into the ZIP as a *Mask Render* folder; a note appears when their ratio differs from the image.
+- **💾 ZIP** — the same results as PNG files (UTF-8 names): the original, a folder per layer split, an SVG as its .svg plus one SVG per top-level group.
+- **Mask Render window** — 💾 PSD next to *Save all PNG (.zip)*: the masks as layers of one PSD.
+- Checked with psd-tools, ag-psd and ImageMagick (layer pixels, group structure, hidden flags, composite); 4K with 8 layers is written in about 1.5 s, 8K with 6 layers in about 6 s.
+- **AI Render node window — ↺ Reset** *(1.8.2 rebuilt 2026-12-13, same version)* — a toolbar button for when the nodes of earlier work show up again: every node and link is removed and the view starts from the image template. It asks first, stops a generation in progress and replaces the saved graph, so the old nodes do not return; the results list and saved files stay.
+- **Windows above the node window** — the 🍌 Nano Banana 3 tools window, the classic panel, Mask Render and other dialogs no longer open behind the node window.
+- **AI connection** — the Higgsfield API (key) button is hidden; Google and Higgsfield login stay. If that connection was the chosen one it switches to Google, and the saved key is not deleted.
+
+### 한국어
+- **레이어 분리 (Google · Nano Banana 3)** — 응답에 온 레이어 이미지를 모두 받아요 (생각 중간 그림은 빼요). 요청한 장수보다 적게 오면 빠진 레이어만 한 장씩 이어서 요청해요: 배경판은 `background: OPAQUE`, 앞쪽 레이어는 `background: TRANSPARENT`로, 이미 만든 레이어를 함께 보내 겹치지 않게. 더 나눌 물체가 없으면 거기서 끝내고, 레이어를 한 장에 모아 그린 그림은 빼요. 상태 줄에 *레이어 4/4 · 이어 요청 1 · 투명 보정 2*처럼 보여 줘요.
+- **투명 보정 · 크기 맞춤** — 투명하지 않게 온 앞쪽 레이어(흰 배경 · 그려진 체크무늬 · JPEG)는 가장자리의 단색 · 두 색 무늬를 바깥에서부터 지워 투명하게 고치고, 안 되면 배경 지우기를 한 번 요청해요. 모든 레이어를 원본 크기에 맞춰 픽셀 단위로 겹치고, 같은 레이어는 빼요.
+- **💾 PSD** (🍌 도구 창 · 🍌 NB3 노드) — 포토샵 파일 하나(8비트 RGB · 버전 1): 원본 · 레이어 분리마다 열린 그룹(배경이 맨 아래) · 다른 결과는 각각 레이어(깊이 · 노멀 · SVG 미리보기는 숨김) · 레이어마다 투명도(RLE · 보이는 부분만) · 한글 레이어 이름(`luni`) · 그룹(`lsct`) · 합친 이미지.
+- **마스크 렌더 포함** (옵션 · 기본 켜짐) — Mask Render로 렌더한 마스크(Mask1 · Mask2 …)가 PSD의 숨긴 *Mask Render* 그룹에 레이어로, ZIP에는 *Mask Render* 폴더로 들어가요 · 비율이 이미지와 다르면 알려 줘요.
+- **💾 ZIP** — 같은 결과를 PNG 파일로 (UTF-8 이름): 원본 · 레이어 분리마다 폴더 · SVG는 .svg와 맨 위 그룹마다 나눈 SVG.
+- **Mask Render 창** — *PNG 모두 저장 (.zip)* 옆 💾 PSD: 마스크들을 레이어로 한 PSD 한 파일.
+- psd-tools · ag-psd · ImageMagick으로 확인 (레이어 픽셀 · 그룹 구조 · 숨김 · 합친 이미지) · 4K 레이어 8장은 약 1.5초, 8K 레이어 6장은 약 6초에 저장돼요.
+- **AI Render 노드 화면 — ↺ 리셋** *(1.8.2 다시 빌드 2026-12-13 · 버전 그대로)* — 예전 작업의 노드가 다시 보일 때 쓰는 도구줄 버튼: 노드와 연결을 모두 지우고 이미지 템플릿으로 시작해요. 먼저 물어보고, 진행 중인 생성을 멈추고, 저장된 그래프도 바꿔서 예전 노드가 돌아오지 않아요 · 생성 결과 목록과 저장한 파일은 그대로예요.
+- **창이 노드 화면 위로** — 🍌 Nano Banana 3 도구 · 클래식 패널 · Mask Render 같은 창이 노드 화면 뒤에 가려지지 않아요.
+- **AI 연결** — Higgsfield API(키) 버튼을 숨겼어요 · Google과 Higgsfield 로그인은 그대로예요. 그 연결을 골라 두었다면 Google로 바뀌고, 저장해 둔 키는 지우지 않아요.
+
+## v1.8.1 — 2026-12 · Nano Banana 3 steps from the prompt · mask edit on big pictures · 🍌 NB3 node · 14 references
+
+### English
+- **Transparent background from the prompt** — words such as cut-out · transparent background · sticker · no background make Nano Banana 3 generate with `background: TRANSPARENT` from the start (Google and Higgsfield, no extra request). Option *Transparent background from the prompt* (on by default); the result says which word switched it on.
+- **🍌 Next steps for this prompt** — under the AI Render result (and on result nodes) the prompt is read and the needed NB3 tools are suggested: 8K · 4K · poster · print → upscale, layers → split layers, SVG · vector · logo → layered SVG, depth map, normal map, and remove background when a transparent picture still has one. **▶ Run all** runs them in order — remove background first, then upscale that cut-out. An upscale the picture already reaches is skipped.
+- **Run follow-up steps automatically** (option, off by default) — the suggested steps run right after the generation (more requests cost more).
+- **Mask edit on big pictures** — on pictures over 2K (4K · 8K) only the area around the paint is cropped (≤ 2K, with margin), sent as `BASE_IMAGE` + `MASK`, and the edit is blended back into the original at full resolution; unpainted pixels stay exactly the same.
+- **🍌 NB3 tools node** (node editor ▸ Generate) — upscale 2K · 4K · 8K · remove background · split layers · layered SVG · depth · normal · fix with a mask (paint the mask in a window, it is saved in the node) as a node with an image input and result nodes as output. Chain 🍌 nodes and run them again; **▶ Continue with nodes** on a result node creates the suggested steps as linked nodes and runs them in order.
+- **14 reference images** — with Nano Banana 3 (Google · Higgsfield) AI Render takes up to 14 references (4 people · 10 other); extra ones are left out with a note. Other models keep 6.
+
+### 한국어
+- **프롬프트에 맞춘 투명 배경** — 누끼 · 투명 배경 · 스티커 · 배경 없이 같은 말이 있으면 Nano Banana 3가 처음부터 `background: TRANSPARENT`로 만들어요 (Google · Higgsfield, 추가 요청 없음). 옵션 *프롬프트에 맞춰 투명 배경*(기본 켜짐) · 결과에 어떤 말로 켜졌는지 보여 줘요.
+- **🍌 프롬프트에 맞춘 다음 단계** — AI Render 결과 아래(결과 노드에도) 프롬프트를 보고 필요한 NB3 도구를 제안해요: 8K · 4K · 포스터 · 인쇄 → 업스케일, 레이어 → 레이어 분리, SVG · 벡터 · 로고 → SVG 레이어, 깊이 맵, 노멀 맵, 투명을 원했는데 배경이 남았으면 배경 지우기. **▶ 모두 실행**은 순서대로 — 배경 지우기 먼저, 그 결과를 업스케일. 이미 그 크기 이상이면 업스케일은 건너뛰어요.
+- **후처리 자동 실행** (옵션 · 기본 꺼짐) — 생성이 끝나면 제안한 단계를 바로 이어서 실행해요 (요청이 늘어 요금이 더 들어요).
+- **큰 이미지 마스크 편집** — 2K보다 큰 이미지(4K · 8K)는 칠한 곳 주변만 여유를 두고 잘라(2K 이하) `BASE_IMAGE` + `MASK`로 보내고, 고친 부분을 원본 해상도 그대로 부드럽게 합쳐요 · 칠하지 않은 픽셀은 그대로예요.
+- **🍌 NB3 도구 노드** (노드 편집기 ▸ 생성) — 업스케일 2K · 4K · 8K · 배경 지우기 · 레이어 분리 · SVG 레이어 · 깊이 · 노멀 · 마스크로 고치기(창에서 마스크를 칠해 노드에 저장)를 이미지 입력 → 결과 노드로. 🍌 노드끼리 체인으로 잇고 다시 실행 · 결과 노드의 **▶ 노드로 이어서 실행** = 제안 단계를 연결된 노드로 만들고 차례로 실행.
+- **참고 이미지 14장** — Nano Banana 3(Google · Higgsfield)에서는 참고 이미지를 14장까지 (인물 4 · 그 밖 10) · 넘치면 알려 주고 빼서 보내요. 다른 모델은 그대로 6장.
+
+## v1.8.0 — 2026-12 · Nano Banana 3 in AI Render (Google Gemini API · Higgsfield) · 🍌 NB3 tools
+
+### English
+- **Default image model** — with a Google Gemini key, AI Render uses **Nano Banana 3** (`gemini-nano-banana-3`) by default, in the AI Render window and on new image generation nodes. A model picked before is switched to Nano Banana 3 once, the first time 1.8.0 opens; any other model can still be picked from the list. If a key's model list doesn't show it yet, Nano Banana 3 is added to the list anyway.
+- **Nano Banana 3 options** — 8K resolution · new ratios 4:1 · 1:4 · 8:1 · 1:8 · background auto / opaque / transparent PNG (`imageConfig.background`) · thinking fast / normal / deep (`thinkingConfig.thinkingLevel` minimal / medium / high) · web search and image search grounding (`googleSearch.searchTypes`). In the AI Render window and per node in the node editor (F10); shown only while the model is Nano Banana 3.
+- **🍌 NB3 tools** (button under the AI Render result · 🍌 on a result node) — upscale 2K · 4K · 8K (`task: UPSCALE`; a 1K source goes through 2K for 8K) · remove background (transparent PNG) · split into 3–6 full-canvas layers · layered SVG (`task: SVG_LAYERING`, saved as .svg with live text) · depth map · normal map · fix with a mask (paint, erase, invert; `BASE_IMAGE` + `MASK` PNG). Results can be saved, used as the next source, sent to the AI Render results or to a Load node.
+- **Higgsfield login** — the default image model is `nano_banana_3` (new nodes too); its options (resolution up to 8k · png / jpg / webp / svg · background · thinking level · web / image search) show as model options. The 🍌 tools remove background · SVG · depth · normal · mask also run on Higgsfield (upscale and layers need a Google key).
+- **More robust requests** — interim thought images of a thinking model are never taken as the result; an option a key or model doesn't accept (8K, search types, background, thinking level) is dropped or softened and the request is sent again.
+- Nano Banana 3 has no free usage — about $0.034 (1K) to $0.34 (8K) per image (Google AI Studio billing).
+
+### 한국어
+- **기본 이미지 모델** — Google Gemini 키로 AI Render를 쓰면 **Nano Banana 3**(`gemini-nano-banana-3`)가 기본이에요 (AI Render 창 · 새 이미지 생성 노드). 예전에 고른 모델은 1.8.0을 처음 열 때 한 번 Nano Banana 3로 바꾸고, 다른 모델은 목록에서 그대로 고를 수 있어요. 키의 모델 목록에 아직 안 보여도 Nano Banana 3를 목록에 넣어 둬요.
+- **Nano Banana 3 옵션** — 해상도 8K · 새 비율 4:1 · 1:4 · 8:1 · 1:8 · 배경 자동 / 불투명 / 투명 PNG(`imageConfig.background`) · 생각 빠르게 / 보통 / 깊게(`thinkingConfig.thinkingLevel` minimal / medium / high) · 웹 검색 · 이미지 검색 참고(`googleSearch.searchTypes`). AI Render 창과 노드 편집기(F10)의 노드마다 · 모델이 Nano Banana 3일 때만 보여요.
+- **🍌 NB3 도구** (AI Render 결과 아래 버튼 · 결과 노드의 🍌) — 업스케일 2K · 4K · 8K(`task: UPSCALE`, 1K 소스를 8K로 하면 2K를 거쳐요) · 배경 지우기(투명 PNG) · 레이어 분리 3–6장 · SVG 레이어(`task: SVG_LAYERING`, 글자가 살아 있는 .svg로 저장) · 깊이 맵 · 노멀 맵 · 마스크로 고치기(칠하기 · 지우기 · 반전, `BASE_IMAGE` + `MASK` PNG). 결과는 저장 · 다음 소스로 · AI Render 결과로 · 불러오기 노드로.
+- **Higgsfield 로그인** — 이미지 모델 기본값이 `nano_banana_3`예요 (새 노드도). 모델 옵션에 해상도 8k까지 · png / jpg / webp / svg · 배경 · 생각 수준 · 웹 / 이미지 검색이 보여요. 🍌 도구의 배경 지우기 · SVG · 깊이 · 노멀 · 마스크는 Higgsfield로도 돼요 (업스케일 · 레이어 분리는 Google 키 필요).
+- **더 튼튼한 요청** — 생각하는 모델의 중간 그림은 결과로 쓰지 않고, 키나 모델이 받지 않는 옵션(8K · 검색 종류 · 배경 · 생각 수준)은 빼거나 낮춰서 다시 요청해요.
+- Nano Banana 3는 무료 사용량이 없어요 — 1장 약 $0.034(1K) ~ $0.34(8K) (Google AI Studio 결제).
+
 ## v1.7.9 — 2026-12 · FloorGen panel · Mask Render preview · AI cameras · JOYCG3D-only releases · help refreshed
 
 ### English
@@ -11,7 +73,7 @@
 - **Releases carry only the JOYCG3D files** — `JOYCG3D_Setup_v1.7.9.exe` · `JOYCG3D_v1.7.9.exe` · `JOYCG-3D_v1.7.9_html.zip` · `update.json`; the `SMART3D_…` copies are no longer attached.
 - **SMART 3D 1.6 users** — their app finds no file of its own in the release, so its update window offers *Open download page*. The first line of `update.json` tells them that SMART 3D is now JOYCG 3D and which file to get there (the installer replaces SMART 3D; settings, hotkeys, library and the open scene come along).
 - JOYCG 3D (1.7.9 and later) leaves that line out of its own update window.
-- **Help** — every picture was taken again from the current version (Korean and English), in the help files and in the app's Help ▸ Feature guide, and the text was checked against the current features, menus and shortcuts.
+- **Help** — every picture was taken again from the current version (Korean and English), in the help files, in the app's Help ▸ Feature guide and in the README (docs/images), and the text was checked against the current features, menus and shortcuts.
 
 ### 한국어
 - **명령 패널** — 스크롤 막대 자리를 늘 비워 둬요(`scrollbar-gutter: stable`). 전체 화면에서 FloorGen ▸ 일자 / 쉐브런처럼 줄이 몇 개 늘어 패널이 창보다 길어져도 스크롤 막대가 갑자기 생기며 모든 줄과 버튼을 옆으로 밀던 문제가 없어졌어요.
@@ -22,7 +84,7 @@
 - **릴리스는 JOYCG3D 파일만** — `JOYCG3D_Setup_v1.7.9.exe` · `JOYCG3D_v1.7.9.exe` · `JOYCG-3D_v1.7.9_html.zip` · `update.json`, `SMART3D_…` 사본은 더 이상 올리지 않아요.
 - **SMART 3D 1.6 사용자** — 앱이 릴리스에서 자기 파일을 찾지 못해 업데이트 창에 *다운로드 페이지 열기*가 나와요. `update.json` 첫 줄이 SMART 3D가 JOYCG 3D가 되었다는 것과 거기서 받을 파일을 알려 줘요 (설치하면 SMART 3D를 대신하고 설정 · 단축키 · 라이브러리 · 작업 중이던 장면을 가져와요).
 - JOYCG 3D(1.7.9부터)의 업데이트 창에는 그 줄이 나오지 않아요.
-- **도움말** — 도움말 파일과 앱 안의 Help ▸ 기능 가이드의 그림을 모두 지금 버전 화면으로 새로 찍고(한국어 · 영어), 설명을 지금 기능 · 메뉴 · 단축키와 맞춰 확인했어요.
+- **도움말** — 도움말 파일 · 앱 안의 Help ▸ 기능 가이드 · README(docs/images)의 그림을 모두 지금 버전 화면으로 새로 찍고(한국어 · 영어), 설명을 지금 기능 · 메뉴 · 단축키와 맞춰 확인했어요.
 
 ## v1.7.8 — 2026-12 · Create panel: Gravity · Particles buttons from the start
 

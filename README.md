@@ -15,9 +15,9 @@ Free to use as a **Windows program (JOYCG3D.exe)** that runs without installatio
 
 | File | Description |
 |---|---|
-| `JOYCG3D_Setup_v1.7.9.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
-| `JOYCG3D_v1.7.9.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
-| `JOYCG-3D_v1.7.9_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
+| `JOYCG3D_Setup_v1.8.2.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
+| `JOYCG3D_v1.8.2.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
+| `JOYCG-3D_v1.8.2_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
 
 Both contain all five languages — 한국어 · English · 日本語 · 简体中文 · Español — switch from the 🌐 button at the right of the menu bar (the exe starts in your Windows language the first time). From 1.6 the program checks for new versions by itself (Help ▸ Check for Updates…).
 
@@ -25,7 +25,19 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 ## Features
 
-**What’s new in 1.7.9** — FloorGen's UV options sit in a UV group and the command panel keeps its width when you switch patterns in full screen; Ctrl+click a Mask Render result to view it large; cameras an AI makes with a target now look at it; every picture in the help was taken again from the current version. Releases now carry only the JOYCG3D files: people still on **SMART 3D 1.6** see a note at the top of their update window and get JOYCG 3D with *Open download page* (the installer replaces SMART 3D and keeps settings and scenes).
+**What’s new in 1.8.2** — Nano Banana 3 layer split you can rely on: every layer in the reply is kept, only the missing layers are asked for again, opaque layers are made transparent and every layer is scaled to the source so they stack exactly. **💾 PSD** saves the original, each layer split (as a group) and the other results as Photoshop layers in one file — with the masks of **Mask Render** in a hidden group if you like — and **💾 ZIP** saves them as PNG files (a layered SVG also split per group). The node editor and the Mask Render window get PSD saving too. The AI Render node window also gets a **↺ Reset** button (a clean start when earlier nodes show up again), and the 🍌 tools window and other windows now open above it.
+
+![PSD layers](docs/images/psd_en.jpg)
+
+**1.8.1** — Nano Banana 3 now follows the prompt: a prompt that asks for a cut-out, a sticker or a transparent background gets a **transparent background** from the start, and under each result **🍌 Next steps for this prompt** suggests the tools it needs (8K or poster → upscale, layers, SVG, depth or normal map), with **▶ Run all** in the right order. **Fix with a mask** works on 4K · 8K pictures — only the painted area is fixed and merged back at full resolution. The node editor gets a **🍌 NB3 tools node** for chains you can run again, and Nano Banana 3 takes up to **14 reference images**.
+
+![Nano Banana 3 node chain](docs/images/nb3node_en.jpg)
+
+**1.8.0** — **Nano Banana 3** in AI Render: with a Google Gemini key it is the default image model (gemini-nano-banana-3), with 8K output, the new 4:1 · 1:4 · 8:1 · 1:8 ratios, a transparent background, a thinking level and web / image search. The new **🍌 NB3 tools** work on any AI result: upscale to 2K · 4K · 8K, remove the background, split into layers, a layered SVG, depth and normal maps, and fix only a painted area with a mask. With a Higgsfield login, Nano Banana 3 is the default image model as well.
+
+![Nano Banana 3 tools](docs/images/nb3_en.jpg)
+
+**1.7.9** — FloorGen's UV options sit in a UV group and the command panel keeps its width when you switch patterns in full screen; Ctrl+click a Mask Render result to view it large; cameras an AI makes with a target now look at it; every picture in the help was taken again from the current version. Releases now carry only the JOYCG3D files: people still on **SMART 3D 1.6** see a note at the top of their update window and get JOYCG 3D with *Open download page* (the installer replaces SMART 3D and keeps settings and scenes).
 
 **1.7.8** — **Create ▸ Geometry** shows the **Gravity** · **Particles** buttons as soon as the app opens (they used to appear only after the first click in a viewport).
 
@@ -45,7 +57,7 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 **What’s new in 1.7.0** — **SMART 3D is now JOYCG 3D**: the same program with a new name. Your settings, hotkeys, My Library and the scene you were working on come along on the first start; the installed version replaces the old SMART 3D install when it updates, and the old download address forwards here.
 
-**What’s new in 1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.7.9.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
+**What’s new in 1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.8.2.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
 
 **What’s new in 1.6.3** — a **Clay colour** box next to the viewport Clay button, **Sharp Edges**: crisp Show Edges · Wireframe lines with your own thickness and colours (Edge Settings…), and a **◉ Capture right-click menu**: view captured videos, open / change the capture folder — the exe saves every capture automatically.
 
@@ -83,7 +95,7 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 - **AI Render 1.3 (nodes)** (F10) — connect view capture · GI render · loaded images · references (material · mood · object · person) · prompt · image / video generators on a node canvas; results side by side with A / B compare; the timeline ◉ Capture records your view moves as a video source
 - **AI Render** — images and videos in one window
   - Google Gemini (image) · **Google Veo (video)**
-  - **Higgsfield API** (key) · **Higgsfield Login** (plan credits, exe only) — model lists load automatically
+  - **Higgsfield Login** (plan credits, exe only) — model lists load automatically
   - AI video from the animation capture (first / last frame + reference clip), before/after compare, viewport overlay, edit marks, 1–4 images per run
 
 | Node Material Editor | Clay Modeling |
@@ -99,7 +111,7 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 ## AI connection (MCP) — Claude Code · Claude Desktop · ChatGPT desktop · Codex
 
-1. Start **JOYCG3D_v1.7.9.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
+1. Start **JOYCG3D_v1.8.2.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
 2. Restart Claude Desktop / ChatGPT desktop completely (Claude Code: start a new conversation).
 3. Ask: *“Build a mid-century lounge chair in JOYCG 3D and check it from the front and the side.”*
 
@@ -119,7 +131,7 @@ The AI reads the JOYCG modeling method (`get_guide`), builds with `build_model`,
 
 - API keys and login tokens are **stored only on your PC** and are never sent to the JOYCG 3D developer.
 - Generation costs (credits) and terms of use are those of each service (Google, Higgsfield).
-- A Higgsfield API key (open.higgsfield.ai) and a Higgsfield account login (higgsfield.ai) are different services. Account login works **in the exe only**.
+- Higgsfield account login (higgsfield.ai) works **in the exe only**.
 
 ## License
 
