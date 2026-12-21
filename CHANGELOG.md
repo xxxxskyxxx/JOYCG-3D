@@ -1,5 +1,43 @@
 # Changelog
 
+## v1.9.0 — 2026-12 · GI Render tone mapping · stock LUTs · faster rendering · stock IES profiles · material options · map mixing · Scatter patterns · 3ds Max screen colours
+
+### English
+- **GI Render ▸ Tone Mapping** — ACES Filmic (default, the same picture as before) · AgX · Reinhard · Filmic (Cineon) · Linear, in the Camera · Background group. It is applied when the picture is drawn, so it changes without rendering again; PNG saving and the denoised view use it too. The choice is remembered.
+- **GI Render ▸ stock LUTs** — a list under the Load LUT button with Film Warm · Cinema Teal Orange · Bleach Bypass · Commercial Clean · Vlog Soft (made by formula, 17 steps). Choosing one works like loading a .cube file: Strength %, ✕ and remembering it for the next time.
+- **GI Render is faster** — the render loop computed one tile per screen frame, so a fast graphics card waited most of the time. It now computes as many tiles per frame as the card keeps up with and draws the picture once per frame. Measured on one PC (RTX 4090, 1280 × 1280 px, 200 samples, 20 objects in a room): about 30 s → about 7 s (6.7 → 28.7 samples per second). At 3840 px the gain was small (4.2 → 4.8 samples per second): there one tile already fills a frame. The Windows program also asks for the fast graphics card on PCs with two and keeps full speed while its window is covered.
+- **Spot light ▸ stock IES profiles** — a list under the IES button: Spot 15° · Downlight 36° · Flood 60° · Scallop · Wall Up · Down. Choosing one sets the profile like a loaded .ies file (one Undo step).
+- **The material editor opens as the Node Material Editor** (M, the toolbar button, the menu). Choosing *Classic editor* in the node editor is remembered.
+- **Displacement shows at once** — connecting a map to the Displacement slot of a material with Displacement at 0 sets it to 2 cm, so the surface is moved in the viewport and in GI Render right away (it used to stay flat until the amount was typed in).
+- **Material options** — Sheen (colour · roughness) and Anisotropy (strength · direction) in the material editor. Sheen and Coating show in the viewport and GI Render; Anisotropy in the viewport.
+- **Map slots** — Metalness, Emission and Transmission, in the material editor and the node material editor. Connecting a Metalness map to a non-metal makes it a metal; an Emission map turns Strength on; a Transmission map sets Transmission to 1 (white = see-through).
+- **Blend (layered materials)** — up to 4 other materials over a material, each with an Amount and a mask map. The viewport and GI Render show colour, roughness and metalness mixed into one picture (transmission, coating, emission and bump come from the base material).
+- **Mix** — in the right-click menu of a map icon, next to Noise · Gradient · Cell Pattern: a colour or an image over the current map with Mix · Multiply · Add · Screen · Overlay and an Amount. The result is an image, so every renderer shows the same; *Remove Mix* gives the original map back.
+- **UV Random** — a material fold (U / V offset range, rotation, scale min / max): every object that uses the material shows its maps at a different place, turn and size. A Scatter counts as one object.
+- **Scatter patterns** — Grid · Brick · Hex · Honeycomb · Zigzag · Waves · Rings · Spiral with spacing X / Y, jitter and rotation (up to 5000 places) next to Random · Even · Cluster · Noise. **Source placement** Patches · Clouds · Stripes with a soft group border. **Edge distance / fade** keeps the scatter away from the outline of a closed spline or the outer edge of a surface. A pattern on an open line places the sources at even spacing along it.
+- **Scatter ▸ Fur and Grass** — *Make strand tufts* makes a few tuft objects (strand length, root thickness, taper, gravity, lean, curl, variation, segments, flat blades or round strands, strands per tuft, tuft radius, number of shapes), adds them to Source and hides them; changing a value reshapes them. Placement, patterns, slope, transform and both renderers work as with any source.
+- **GI Render** renders a Scatter with the materials of its sources (it used to be one colour).
+- **File ▸ Import — Blackbox scene (.sgs)** — meshes (one object per instance, identical ones made instances), materials with their maps (up to 1024 px), Blend layers, lights (rectangle · disk · sphere · spot · sun), cameras and the environment image. Editing information that a render scene does not hold (modifiers, scatter settings, map node graphs) is not there; instances beyond 3000 are skipped with a note.
+- **Screen colours** — the blue-greys of the interface are now the neutral greys of 3ds Max (background #444444, buttons #646464, highlight #5f8ac1). Colours of the scene itself (materials, drawings, render background) are untouched.
+
+### 한국어
+- **GI Render ▸ Tone Mapping** — 카메라 · 배경 묶음에서 ACES Filmic(기본, 예전과 같은 그림) · AgX · Reinhard · Filmic (Cineon) · Linear. 그림을 화면에 그릴 때 적용하므로 다시 렌더하지 않아도 바로 바뀌고, PNG 저장과 디노이즈 화면에도 같은 값이 쓰여요. 고른 값은 기억돼요.
+- **GI Render ▸ 기본 LUT** — LUT 불러오기 버튼 아래 목록에 Film Warm · Cinema Teal Orange · Bleach Bypass · Commercial Clean · Vlog Soft (공식으로 만든 17단계 표). 고르면 .cube 파일을 불러온 것과 같아요: 강도 % · ✕ · 다음에 열 때 기억.
+- **GI Render가 빨라졌어요** — 렌더 반복이 화면 한 프레임에 조각 하나만 계산해서 빠른 그래픽 카드가 대부분 쉬고 있었어요. 이제 한 프레임에 그래픽 카드가 따라오는 만큼 계산하고 그림은 프레임마다 한 번 그려요. 한 PC에서 잰 값(RTX 4090, 1280 × 1280px, 200 samples, 방 안의 물체 20개): 약 30초 → 약 7초 (초당 6.7 → 28.7 samples). 3840px에서는 차이가 작았어요(초당 4.2 → 4.8 samples): 조각 하나가 이미 한 프레임을 채워요. Windows 프로그램은 그래픽 카드가 둘인 PC에서 빠른 쪽을 요청하고, 창이 가려져도 속도를 유지해요.
+- **스폿 조명 ▸ IES 기본 프로필** — IES 버튼 아래 목록: Spot 15° · Downlight 36° · Flood 60° · Scallop · Wall Up · Down. 고르면 .ies 파일을 불러온 것처럼 들어가요 (Ctrl+Z 한 번).
+- **재질 편집기가 노드 재질 편집기로 먼저 열려요** (M 키 · 도구 막대 버튼 · 메뉴). 노드 화면에서 *기본 편집기*를 고르면 그 선택이 기억돼요.
+- **Displacement가 바로 보여요** — Displacement가 0인 재질의 Displacement 칸에 맵을 연결하면 2cm로 켜져서 뷰포트와 GI Render에서 표면이 바로 올라와요 (전에는 값을 넣을 때까지 평평했어요).
+- **재질 항목** — 재질 편집기에 Sheen(색 · 거칠기) · Anisotropy(세기 · 방향). Sheen과 Coating은 뷰포트와 GI Render에, Anisotropy는 뷰포트에 보여요.
+- **맵 칸** — Metalness · Emission · Transmission (재질 편집기와 노드 재질 편집기). 금속이 아닌 재질에 Metalness 맵을 연결하면 금속으로 바뀌고, Emission 맵은 Strength를 켜고, Transmission 맵은 Transmission을 1로 해요(흰 곳 = 투명).
+- **Blend (재질 겹치기)** — 재질 위에 다른 재질을 4층까지, 층마다 Amount와 마스크 맵. 뷰포트와 GI Render는 색 · 거칠기 · 금속을 한 그림으로 섞어 보여 줘요(투과 · 코팅 · 발광 · 범프는 바탕 재질 것).
+- **Mix** — 맵 아이콘 우클릭 메뉴(Noise · Gradient · Cell Pattern 옆): 지금 맵 위에 색이나 그림을 Mix · Multiply · Add · Screen · Overlay와 양으로 섞어요. 결과가 그림이라 모든 렌더러에 똑같이 나오고, *Mix 빼기*로 원래 맵으로 돌아가요.
+- **UV Random** — 재질의 묶음(U / V 이동 폭 · 회전 · 크기 최소 / 최대): 같은 재질을 쓰는 물체마다 맵의 위치 · 회전 · 크기가 달라져요. Scatter는 전체가 한 물체로 계산돼요.
+- **Scatter 패턴** — Random · Even · Cluster · Noise 옆에 Grid · Brick · Hex · Honeycomb · Zigzag · Waves · Rings · Spiral (간격 X / Y · 흔들림 · 회전, 최대 5000자리). **Source 배치** Patches · Clouds · Stripes와 무리 경계 흐림. **가장자리 띄우기 / 흐림**은 닫힌 선의 테두리나 표면의 바깥 변에서 떨어뜨려요. 열린 선에 패턴을 쓰면 선을 따라 고른 간격으로 놓아요.
+- **Scatter ▸ Fur and Grass — 털과 풀** — *가닥 묶음 만들기*가 가닥 묶음 물체 몇 개를 만들어(가닥 길이 · 뿌리 굵기 · 끝 가늘기 · 처짐 · 흐트러짐 · 곱슬 · 가닥마다 차이 · 마디 수 · 납작한 잎 / 둥근 가닥 · 묶음당 가닥 수 · 묶음 반지름 · 모양 수) Source에 넣고 숨겨요. 값을 바꾸면 묶음 모양이 바로 바뀌어요. 배치 · 패턴 · Slope · Transform과 두 렌더러는 다른 Source와 똑같이 써요.
+- **GI Render**가 Scatter를 원본의 재질 그대로 렌더해요 (전에는 한 가지 색이었어요).
+- **File ▸ Import — Blackbox 장면 (.sgs)** — 메시(인스턴스마다 물체 하나, 같은 것은 인스턴스로 묶음) · 재질과 맵(1024px 이하) · Blend 층 · 조명(사각 · 원판 · 구 · 스폿 · 해) · 카메라 · 환경 그림. 렌더용 장면에 없는 편집 정보(수정자 · Scatter 설정 · 맵 노드 그래프)는 들어오지 않고, 3000개를 넘는 인스턴스는 건너뛰고 알려 줘요.
+- **화면 색** — 푸른 회색이던 화면을 3ds Max와 같은 중립 회색으로 바꿨어요 (배경 #444444 · 버튼 #646464 · 강조 #5f8ac1). 장면의 색(재질 · 도면 · 렌더 배경)은 그대로예요.
+
 ## v1.8.2 — 2026-12 · 🍌 reliable layer split · PSD / ZIP saving · Mask Render masks in the PSD
 
 ### English
