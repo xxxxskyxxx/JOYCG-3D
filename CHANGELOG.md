@@ -1,14 +1,31 @@
 # Changelog
 
+## v1.9.2 — 2026-12 · Displacement: Close seams · Make object · light layer colours · the render goes to AI Render · material help on hover · Scatter: lights and groups as sources
+
+### English
+- **Material ▸ Displacement ▸ Close seams** — the displaced surface no longer opens at the edges of a box or where the UVs of two faces differ: the faces that meet there use the average height, and the points along an edge are the same on both sides. On by default (also in older scenes); untick it in Material Editor ▸ Bump · Normal to keep the old shape.
+- **Material ▸ Displacement ▸ Make an object from the displacement on screen** — the displaced surface becomes a *Modify Poly* object at the same place with the same material and UVs. The original is hidden (Unhide All shows it again), and the material does not displace the new object a second time.
+- **GI Render ▸ Lights tab ▸ colour** — every light layer has a colour box next to its brightness. The render uses that colour; the colours of the lights in the scene stay. Reset All puts the colours back too.
+- **AI Render button** — opens AI Render with the picture just rendered as its image: the picture is put into a *Render image (GI)* node and connected to the image input of the Generate node (in place of the view capture). Pressing it again updates the same node. Without a render it only opens AI Render.
+- **Material editor ▸ help on hover** — the explanations printed under the controls are gone; each one is now the tooltip of the controls it is about and of the group name.
+- **Scatter ▸ lights and groups as sources** — *+ Pick* also takes a light (not a Sun) and a closed group. A light becomes a real light of the GI render at every placement (a yellow marker in the viewport). A closed group — also one that holds lights, such as a stand with a bulb — is placed as one piece; with the group open, a click adds the single object as before. In GI Render ▸ Lights the lights a Scatter placed are one layer. Bake makes light objects and a new group per placement.
+
+### 한국어
+- **재질 ▸ Displacement ▸ 경계 닫기** — 상자 모서리나 두 면의 UV가 다른 곳에서 올라온 표면이 벌어지지 않아요: 거기서 만나는 면들이 높이의 평균을 쓰고, 가장자리 점도 양쪽이 똑같아요. 기본으로 켜져 있어요(예전 장면도). 예전 모양 그대로 두려면 Material Editor ▸ Bump · Normal에서 체크를 푸세요.
+- **재질 ▸ Displacement ▸ 화면의 Displacement를 오브젝트로 만들기** — 올라온 표면이 같은 자리 · 같은 재질 · 같은 UV의 *Modify Poly* 물체가 돼요. 원본은 숨겨지고(Unhide All로 다시 보임), 새 물체에는 재질의 Displacement가 다시 적용되지 않아요.
+- **GI Render ▸ Lights 탭 ▸ 색** — 조명 레이어마다 밝기 옆에 색 칸이 생겼어요. 렌더만 그 색을 쓰고 장면의 조명 색은 그대로예요. Reset All이 색도 되돌려요.
+- **AI Render 버튼** — 지금 렌더한 그림을 이미지로 넣어 AI Render를 열어요: 그림이 *렌더 이미지 (GI)* 노드에 담기고 이미지 생성 노드의 이미지 입력에 연결돼요(뷰 캡처 대신). 다시 누르면 같은 노드의 그림이 바뀌어요. 렌더한 그림이 없으면 AI Render만 열려요.
+- **재질 편집기 ▸ 도움말은 마우스를 올리면** — 항목 아래에 적혀 있던 설명 글을 뺐어요. 이제 그 설명은 해당 항목과 묶음 이름에 마우스를 올리면 보여요.
+- **Scatter ▸ 조명과 그룹을 Source로** — *+ Pick*으로 조명(Sun 제외)과 닫힌 그룹도 고를 수 있어요. 조명은 배치된 자리마다 GI 렌더의 실제 조명이 되고(뷰포트에는 노란 표시), 닫힌 그룹은 — 스탠드 + 전구처럼 조명이 든 그룹도 — 한 덩어리로 배치돼요. 그룹을 열어 둔 상태에서 클릭하면 전처럼 그 물체 하나만 들어가요. GI Render ▸ Lights에서는 Scatter가 놓은 조명이 한 레이어로 묶이고, Bake는 조명 물체와 자리마다 새 그룹을 만들어요.
+
 ## v1.9.1 — 2026-12 · GI Render window laid out again · light layers · smooth shadow boundary · Shell default
 
 ### English
 - **GI Render window** — the picture is on the left and the options are in tabs on the right. Buttons on top: Render · Real-time On / Off (the old “render again when the scene changes” tick) · Save PNG · Clear Render · AI Render (opens the AI Render window) · Denoise · the status text. The row below: size · print size · DPI · region · Bounces · Max Samples. The picture fits the left area when the window is resized.
 - **Background tab** — Post (Exposure · LUT button, stock LUT list and Strength · automatic denoise), Environment · HDRI (load · environment off · Exposure (EV) · Gamma · Rotation) and Background (kind · colour) in one place.
 - **Tone Mapping list removed** — the render is always drawn with ACES Filmic, as before 1.9.0. A tone chosen in 1.9.0 is put back to ACES Filmic.
-- **Lights tab (light layers)** — the lights of the render by name, each with a tick, a colour box and a brightness in % (0 – 2000). A change renders again; the lights of the scene keep their values. Reset All puts everything back. It is not a light mix after the render: every change renders again.
+- **Lights tab (light layers)** — the lights of the render by name, each with a tick and a brightness in % (0 – 2000). A change renders again; the lights of the scene keep their values. Reset All puts all back to 100 %. It is not a light mix after the render: every change renders again.
 - **Channels tab** — Final Image · Raw render (the picture before denoising). Other channels (albedo, normal, depth, masks) are not made.
-- **AI Render button** — opens AI Render with the picture just rendered as its image: the picture is put into a *Render image (GI)* node and connected to the image input of the Generate node (in place of the view capture). Pressing it again updates the same node. Without a render it only opens AI Render.
 - **GI Render ▸ smooth shadow boundary** — on a smooth-shaded object with few faces the light / dark boundary followed the triangles. Shadow and bounce rays now start on the curved surface the vertex normals describe, and “is the light above the surface” is tested against the smooth normal (the method of Hanika, “Hacking the Shadow Terminator”, Ray Tracing Gems II — the “geometry offset” of Blender Cycles). Only for opaque, smooth-shaded front faces. Measured on one PC, the render speed is the same.
 - **Shell** — *Spline: auto-connect points (quad faces)* is off in a new Shell. Scenes saved before keep what they had.
 - **New icon** — the dark cube: the program, both exe files, the window and the browser tab. The installer shows the same picture on a new welcome page, on the finish page and in the header of the other pages.
@@ -17,9 +34,8 @@
 - **GI Render 창** — 그림이 왼쪽, 옵션이 오른쪽 탭에 있어요. 위쪽 버튼 줄: 렌더 · Real-time On / Off(예전의 ‘장면이 바뀌면 다시 렌더’ 체크) · PNG 저장 · Clear Render · AI Render(AI Render 창 열기) · 디노이즈 · 상태 글자. 그 아래 줄: 크기 · 인쇄 크기 · DPI · 영역 · Bounces · Max Samples. 창 크기를 바꾸면 그림이 왼쪽 칸에 맞춰져요.
 - **Background 탭** — Post(Exposure · LUT 버튼, 기본 LUT 목록과 강도 · 자동 디노이즈), Environment · HDRI(불러오기 · 환경광 끄기 · Exposure (EV) · Gamma · Rotation), Background(종류 · 색)를 한곳에 모았어요.
 - **Tone Mapping 목록을 없앴어요** — 렌더는 1.9.0 전처럼 항상 ACES Filmic으로 그려요. 1.9.0에서 골라 둔 값은 ACES Filmic으로 돌아가요.
-- **Lights 탭(조명 레이어)** — 렌더에 들어간 조명이 이름대로 나오고, 조명마다 체크 · 색 칸 · 밝기 %(0 ~ 2000)가 있어요. 바꾸면 다시 렌더하고, 장면의 조명 값은 그대로예요. Reset All로 모두 처음으로 돌려요. 렌더가 끝난 뒤에 섞는 라이트 믹스는 아니에요 — 바꿀 때마다 다시 렌더해요.
+- **Lights 탭(조명 레이어)** — 렌더에 들어간 조명이 이름대로 나오고, 조명마다 체크와 밝기 %(0 ~ 2000)가 있어요. 바꾸면 다시 렌더하고, 장면의 조명 값은 그대로예요. Reset All로 모두 100 %로 돌려요. 렌더가 끝난 뒤에 섞는 라이트 믹스는 아니에요 — 바꿀 때마다 다시 렌더해요.
 - **Channels 탭** — Final Image · Raw render(디노이즈 전 그림). 다른 채널(albedo · normal · depth · 마스크)은 만들지 않아요.
-- **AI Render 버튼** — 지금 렌더한 그림을 이미지로 넣어 AI Render를 열어요: 그림이 *렌더 이미지 (GI)* 노드에 담기고 이미지 생성 노드의 이미지 입력에 연결돼요(뷰 캡처 대신). 다시 누르면 같은 노드의 그림이 바뀌어요. 렌더한 그림이 없으면 AI Render만 열려요.
 - **GI Render ▸ 부드러운 그림자 경계** — 면이 적은 부드러운 물체에서 밝고 어두운 경계가 삼각형 모양대로 끊겼어요. 이제 그림자 · 반사 광선이 꼭짓점 노멀이 그리는 곡면 위에서 출발하고, ‘빛이 표면 위에 있는가’를 부드러운 노멀로 판정해요 (Hanika의 “Hacking the Shadow Terminator”, Ray Tracing Gems II — Blender Cycles의 geometry offset과 같은 방식). 불투명 · 부드러운 셰이딩 · 앞면에만 적용해요. PC 한 대에서 잰 렌더 속도는 그대로였어요.
 - **Shell** — 새로 넣는 Shell은 *Spline: 점 자동 연결 (4각형 면)*이 꺼져 있어요. 전에 저장한 장면은 그대로예요.
 - **새 아이콘** — 검은 상자: 프로그램 · exe 두 개 · 창 · 브라우저 탭. 설치 파일은 새 환영 화면과 완료 화면, 다른 화면의 머리 부분에 같은 그림을 보여 줘요.

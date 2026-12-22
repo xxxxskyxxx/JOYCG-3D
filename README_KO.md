@@ -4,7 +4,7 @@
 
 **[English](README.md)** · 한국어
 
-**현재 버전: 1.9.1** (2026년 12월) · [새 기능](#191-새-기능) · [변경 내역](CHANGELOG.md)
+**현재 버전: 1.9.2** (2026년 12월) · [새 기능](#192-새-기능) · [변경 내역](CHANGELOG.md)
 
 웹 기반 3D 모델링 도구 — 모델링, 애니메이션, AI 이미지·영상 렌더링을 한 프로그램에서.
 설치 없이 실행되는 **Windows 프로그램(JOYCG3D.exe)** 과 브라우저에서 여는 **HTML 버전**을 무료로 제공합니다.
@@ -17,17 +17,19 @@
 
 | 파일 | 설명 |
 |---|---|
-| `JOYCG3D_Setup_v1.9.1.exe` | Windows 설치 파일 — 시작 메뉴 · 바탕화면 바로가기, 설정 ▸ 앱에서 제거, 관리자 권한 필요 없음 · 자동 업데이트 |
-| `JOYCG3D_v1.9.1.exe` | Windows 포터블 실행 파일 — 더블클릭으로 바로 실행 (설치 필요 없음) · 모든 언어가 한 파일에 |
-| `JOYCG-3D_v1.9.1_html.zip` | 브라우저(Chrome·Edge)에서 여는 HTML 버전 + 그림 도움말(한국어 · English) |
+| `JOYCG3D_Setup_v1.9.2.exe` | Windows 설치 파일 — 시작 메뉴 · 바탕화면 바로가기, 설정 ▸ 앱에서 제거, 관리자 권한 필요 없음 · 자동 업데이트 |
+| `JOYCG3D_v1.9.2.exe` | Windows 포터블 실행 파일 — 더블클릭으로 바로 실행 (설치 필요 없음) · 모든 언어가 한 파일에 |
+| `JOYCG-3D_v1.9.2_html.zip` | 브라우저(Chrome·Edge)에서 여는 HTML 버전 + 그림 도움말(한국어 · English) |
 
 두 파일 모두 한국어 · English · 日本語 · 简体中文 · Español 5개 언어가 들어 있어요 — 메뉴 줄 오른쪽 🌐 버튼으로 바꾸기 (exe는 처음 실행 때 Windows 언어로 시작). 1.6부터는 새 버전이 나오면 프로그램이 알아서 알려 줘요(Help ▸ 업데이트 확인…).
 
 > **처음 실행할 때** Windows가 “PC 보호” 창을 띄우면 **추가 정보 → 실행**을 누르세요. (코드 서명 인증서가 없는 개인 배포 프로그램이라 나오는 안내입니다.)
 
-## 1.9.1 새 기능
+## 1.9.2 새 기능
 
-**GI Render 창**을 새로 짰어요: **왼쪽에 렌더 이미지**, 오른쪽에 **탭** — **Background**(Post: Exposure · LUT · 자동 디노이즈, Environment · HDRI, Background) · **Lights** · **Channels** — 그리고 위쪽에 버튼 줄: 렌더 · **Real-time On / Off** · PNG 저장 · **Clear Render** · **AI Render** · 디노이즈, 그 아래에 크기 · 인쇄 크기 · DPI · 영역 · Bounces · Max Samples. **Lights** 탭에는 렌더에 들어간 조명이 나와요: 하나를 끄거나 색 · 밝기 %를 바꾸면 장면은 그대로 두고 그림만 다시 렌더해요. **AI Render** 버튼을 누르면 지금 렌더한 그림이 AI Render의 이미지로 들어가요. **Channels**는 최종 그림과 디노이즈 전 그림을 바꿔 봐요. 1.9.0의 Tone Mapping 목록은 없앴어요 — 렌더는 항상 ACES Filmic이에요. GI Render에서 **면이 적은 부드러운 물체의 그림자 경계**가 면 모양대로 계단처럼 끊기던 것도 고쳤고, 새로 넣는 **Shell**은 *Spline: 점 자동 연결*이 꺼진 채로 시작해요.
+재질 **Displacement**에 **경계 닫기**가 생겼어요: 상자 모서리나 두 면의 UV가 다른 곳에서 올라온 표면이 벌어지지 않아요(기본 켜짐, Material Editor ▸ Bump · Normal). **화면의 Displacement를 오브젝트로 만들기**를 누르면 올라온 표면이 같은 자리 · 같은 재질 · 같은 UV의 Modify Poly 물체가 돼요. **GI Render**의 Lights 탭에는 조명 레이어마다 **색 칸**이 생겼고, **AI Render** 버튼은 지금 렌더한 그림을 AI Render의 이미지로 보내요. **재질 편집기**의 항목 아래에 적혀 있던 도움말 글은 이제 항목이나 묶음 이름에 마우스를 올리면 보여요. **Scatter**는 조명과 닫힌 그룹도 Source로 받아요: 조명은 GI 렌더의 실제 조명으로, 그룹(스탠드처럼 조명이 든 그룹 포함)은 한 덩어리로 배치돼요.
+
+**1.9.1** — **GI Render 창**을 새로 짰어요: **왼쪽에 렌더 이미지**, 오른쪽에 **탭** — **Background**(Post: Exposure · LUT · 자동 디노이즈, Environment · HDRI, Background) · **Lights** · **Channels** — 그리고 위쪽에 버튼 줄: 렌더 · **Real-time On / Off** · PNG 저장 · **Clear Render** · **AI Render** · 디노이즈, 그 아래에 크기 · 인쇄 크기 · DPI · 영역 · Bounces · Max Samples. **Lights** 탭에는 렌더에 들어간 조명이 나와요: 하나를 끄거나 밝기를 %로 바꾸면 장면은 그대로 두고 그림만 다시 렌더해요. **Channels**는 최종 그림과 디노이즈 전 그림을 바꿔 봐요. 1.9.0의 Tone Mapping 목록은 없앴어요 — 렌더는 항상 ACES Filmic이에요. GI Render에서 **면이 적은 부드러운 물체의 그림자 경계**가 면 모양대로 계단처럼 끊기던 것도 고쳤고, 새로 넣는 **Shell**은 *Spline: 점 자동 연결*이 꺼진 채로 시작해요.
 
 
 **1.9.0** — **GI Render**에 **기본 LUT 5개**(Film Warm · Cinema Teal Orange · Bleach Bypass · Commercial Clean · Vlog Soft)가 생기고 **렌더가 빨라졌어요**: 시험한 PC(RTX 4090, 1280px, 200 samples)에서 같은 장면이 약 30초 → 약 7초. 스폿 조명에는 **IES 기본 프로필 5개**(Spot 15° · Downlight 36° · Flood 60° · Scallop · Wall Up · Down)가 들어갔어요. 재질 편집기는 이제 **노드 재질 편집기**로 먼저 열리고, **Displacement**에 맵을 연결하면 뷰포트와 GI Render에 바로 보여요. 재질에는 **Sheen** · **Anisotropy**와 맵 칸 **Metalness** · **Emission** · **Transmission**, 그리고 재질을 마스크로 4층까지 겹치는 **Blend**가 생겼어요. 맵 아이콘 우클릭 메뉴에 **Mix**(맵 위에 색이나 그림 섞기)가 들어갔고, **UV Random**은 같은 재질을 물체마다 다르게 보여 줘요. **Scatter**에는 패턴 8가지(Grid · Brick · Hex · Honeycomb · Zigzag · Waves · Rings · Spiral)와 Source 배치 Patches · Clouds · Stripes, 가장자리 띄우기, 선을 따라 고른 간격, **Fur and Grass — 털과 풀**(가닥 묶음)이 생겼어요. *File ▸ Import*가 Blackbox 장면(.sgs)을 읽고, GI Render가 Scatter 원본의 재질을 그대로 렌더하고, 화면은 3ds Max와 같은 중립 회색이 됐어요.
@@ -69,7 +71,7 @@
 
 **1.7.0** — **SMART 3D의 새 이름이 JOYCG 3D예요**: 같은 프로그램이고 이름만 바뀌었어요. 설정 · 단축키 · 내 라이브러리 · 작업 중이던 장면은 처음 실행할 때 그대로 옮겨 오고, 설치 버전은 업데이트하면서 예전 SMART 3D 설치를 정리해요. 예전 다운로드 주소로 들어와도 여기로 넘어와요.
 
-**1.6.4** — **Windows 설치 파일**(`JOYCG3D_Setup_v1.9.1.exe`: 시작 메뉴 · 바탕화면 바로가기, 설정에서 제거, 관리자 권한 없이 설치, 자동 업데이트), **IES 크기**(배광 모양이 조명 옆에 작게), 조명 색을 만드는 **Texture**, 물체가 Normal 방향으로 빛나는 **Object 조명**(GI 렌더). **Scatter**는 스플라인 · 표면 배치가 다시 보이고 **Exclude**에 3D 물체 · 다른 Scatter를 넣어 피해서 배치(간격 조절), **위치 고정**으로 자리가 바뀌지 않게, 소스는 **피벗** 기준, 배치된 물체도 Edges · Wireframe 표시, **Quad Align**은 3D Scale · 배열 물체만 Detach, 소스는 드래그로 여러 개, 파일 창은 바탕 화면 · 내 PC 드라이브가 바로 보이고, **Create ▸ Geometry**는 명령이 이어져 계속 만들 수 있고 버튼 우클릭이면 하나 만든 뒤 Modify로.
+**1.6.4** — **Windows 설치 파일**(`JOYCG3D_Setup_v1.9.2.exe`: 시작 메뉴 · 바탕화면 바로가기, 설정에서 제거, 관리자 권한 없이 설치, 자동 업데이트), **IES 크기**(배광 모양이 조명 옆에 작게), 조명 색을 만드는 **Texture**, 물체가 Normal 방향으로 빛나는 **Object 조명**(GI 렌더). **Scatter**는 스플라인 · 표면 배치가 다시 보이고 **Exclude**에 3D 물체 · 다른 Scatter를 넣어 피해서 배치(간격 조절), **위치 고정**으로 자리가 바뀌지 않게, 소스는 **피벗** 기준, 배치된 물체도 Edges · Wireframe 표시, **Quad Align**은 3D Scale · 배열 물체만 Detach, 소스는 드래그로 여러 개, 파일 창은 바탕 화면 · 내 PC 드라이브가 바로 보이고, **Create ▸ Geometry**는 명령이 이어져 계속 만들 수 있고 버튼 우클릭이면 하나 만든 뒤 Modify로.
 
 **1.6.3** — 뷰포트 Clay 버튼 옆 **Clay 색 상자**, 두께와 색을 고를 수 있는 또렷한 Show Edges · Wireframe 선 **Sharp Edges (선명한 선)**(Edge 설정…), **◉ 캡처 우클릭 메뉴**: 캡처 영상 보기 · 캡처 위치 열기 / 바꾸기 — exe는 캡처를 자동 저장해요.
 
@@ -135,7 +137,7 @@
 
 ## AI 연결 (MCP) — Claude Code · Claude 데스크톱 · ChatGPT 데스크톱 · Codex
 
-1. **JOYCG3D_v1.9.1.exe**(또는 설치 버전)를 한 번 실행해요. 이 PC의 Claude Code · Claude 데스크톱 · ChatGPT 데스크톱 / Codex를 찾아 `joycg3d` MCP 서버를 등록해요 (Windows PowerShell로 연결 — 따로 설치할 것 없음).
+1. **JOYCG3D_v1.9.2.exe**(또는 설치 버전)를 한 번 실행해요. 이 PC의 Claude Code · Claude 데스크톱 · ChatGPT 데스크톱 / Codex를 찾아 `joycg3d` MCP 서버를 등록해요 (Windows PowerShell로 연결 — 따로 설치할 것 없음).
 2. Claude 데스크톱 · ChatGPT 데스크톱은 완전히 끄고 다시 켜요 (Claude Code는 새 대화부터).
 3. 이렇게 말해 보세요: *“JOYCG 3D로 미드센추리 라운지 의자 만들고 정면 · 측면으로 확인해 줘.”*
 
