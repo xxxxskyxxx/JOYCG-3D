@@ -4,7 +4,7 @@
 
 English · **[한국어](README_KO.md)**
 
-**Current version: 1.9.0** (December 2026) · [What’s new](#whats-new-in-190) · [Change log](CHANGELOG.md)
+**Current version: 1.9.1** (December 2026) · [What’s new](#whats-new-in-191) · [Change log](CHANGELOG.md)
 
 A web-based 3D modeling tool — modeling, animation and AI image / video rendering in one program.
 Free to use as a **Windows program (JOYCG3D.exe)** that runs without installation, or as an **HTML version** that opens in your browser.
@@ -17,17 +17,20 @@ Free to use as a **Windows program (JOYCG3D.exe)** that runs without installatio
 
 | File | Description |
 |---|---|
-| `JOYCG3D_Setup_v1.9.0.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
-| `JOYCG3D_v1.9.0.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
-| `JOYCG-3D_v1.9.0_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
+| `JOYCG3D_Setup_v1.9.1.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
+| `JOYCG3D_v1.9.1.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
+| `JOYCG-3D_v1.9.1_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
 
 Both contain all five languages — 한국어 · English · 日本語 · 简体中文 · Español — switch from the 🌐 button at the right of the menu bar (the exe starts in your Windows language the first time). From 1.6 the program checks for new versions by itself (Help ▸ Check for Updates…).
 
 > **First run:** if Windows shows “Windows protected your PC”, click **More info → Run anyway**. (It appears because this independent program is not code-signed.)
 
-## What’s new in 1.9.0
+## What’s new in 1.9.1
 
-**GI Render** gets **Tone Mapping** (ACES Filmic · AgX · Reinhard · Filmic · Linear — the picture changes without rendering again), **five stock LUTs** (Film Warm · Cinema Teal Orange · Bleach Bypass · Commercial Clean · Vlog Soft) and a **faster render loop**: on the test PC (RTX 4090, 1280 px, 200 samples) the same scene went from about 30 s to about 7 s. The spot light gets **five stock IES profiles** (Spot 15° · Downlight 36° · Flood 60° · Scallop · Wall Up · Down). The material editor now opens as the **Node Material Editor**, and a map connected to **Displacement** shows at once in the viewport and in GI Render. Materials gain **Sheen**, **Anisotropy**, map slots for **Metalness**, **Emission** and **Transmission**, and **Blend** — up to 4 materials layered with masks. A map icon’s right-click menu gets **Mix** (a colour or an image over the map), and **UV Random** shows a material differently on every object. **Scatter** gets 8 patterns (Grid · Brick · Hex · Honeycomb · Zigzag · Waves · Rings · Spiral), source placement in Patches · Clouds · Stripes, edge distance, even spacing along a line and **Fur and Grass** (strand tufts). *File ▸ Import* reads Blackbox scenes (.sgs), GI Render keeps the materials of scattered sources, and the screen now uses the neutral greys of 3ds Max.
+The **GI Render window** is laid out again: the **picture on the left**, the options in **tabs on the right** — **Background** (Post: Exposure · LUT · automatic denoise, Environment · HDRI, Background), **Lights** and **Channels** — and a row of buttons on top: Render · **Real-time On / Off** · Save PNG · **Clear Render** · **AI Render** · Denoise, with the picture size, print size, DPI, region, Bounces and Max Samples below. The **Lights** tab lists the lights of the render: switch one off or set its brightness in % and the picture is rendered again, without changing the scene. **Channels** switches between the final image and the raw render (before denoising). The Tone Mapping list of 1.9.0 is gone — the render is always ACES Filmic. GI Render also fixes the **shadow boundary on smooth objects with few faces** (it followed the faces like a staircase), and a new **Shell** starts with *Spline: auto-connect points* off.
+
+
+**1.9.0** — **GI Render** gets **five stock LUTs** (Film Warm · Cinema Teal Orange · Bleach Bypass · Commercial Clean · Vlog Soft) and a **faster render loop**: on the test PC (RTX 4090, 1280 px, 200 samples) the same scene went from about 30 s to about 7 s. The spot light gets **five stock IES profiles** (Spot 15° · Downlight 36° · Flood 60° · Scallop · Wall Up · Down). The material editor now opens as the **Node Material Editor**, and a map connected to **Displacement** shows at once in the viewport and in GI Render. Materials gain **Sheen**, **Anisotropy**, map slots for **Metalness**, **Emission** and **Transmission**, and **Blend** — up to 4 materials layered with masks. A map icon’s right-click menu gets **Mix** (a colour or an image over the map), and **UV Random** shows a material differently on every object. **Scatter** gets 8 patterns (Grid · Brick · Hex · Honeycomb · Zigzag · Waves · Rings · Spiral), source placement in Patches · Clouds · Stripes, edge distance, even spacing along a line and **Fur and Grass** (strand tufts). *File ▸ Import* reads Blackbox scenes (.sgs), GI Render keeps the materials of scattered sources, and the screen now uses the neutral greys of 3ds Max.
 
 ![GI Render — stock IES profiles · Fur and Grass](docs/images/gi190.jpg)
 
@@ -66,7 +69,7 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 **1.7.0** — **SMART 3D is now JOYCG 3D**: the same program with a new name. Your settings, hotkeys, My Library and the scene you were working on come along on the first start; the installed version replaces the old SMART 3D install when it updates, and the old download address forwards here.
 
-**1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.9.0.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
+**1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.9.1.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
 
 **1.6.3** — a **Clay colour** box next to the viewport Clay button, **Sharp Edges**: crisp Show Edges · Wireframe lines with your own thickness and colours (Edge Settings…), and a **◉ Capture right-click menu**: view captured videos, open / change the capture folder — the exe saves every capture automatically.
 
@@ -132,7 +135,7 @@ Every change of every version: [CHANGELOG.md](CHANGELOG.md)
 
 ## AI connection (MCP) — Claude Code · Claude Desktop · ChatGPT desktop · Codex
 
-1. Start **JOYCG3D_v1.9.0.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
+1. Start **JOYCG3D_v1.9.1.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
 2. Restart Claude Desktop / ChatGPT desktop completely (Claude Code: start a new conversation).
 3. Ask: *“Build a mid-century lounge chair in JOYCG 3D and check it from the front and the side.”*
 
