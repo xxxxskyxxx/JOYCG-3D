@@ -1,11 +1,29 @@
 # Changelog
 
+## v1.9.6 — 2026-12 · Blackbox scenes as they are, render progress bar, 2x sampling
+
+### English
+- **Blackbox scenes come in as they are** — a scene saved by BLACK BOX RENDER now renders the way it does there (measured on an exterior scene from three cameras: average brightness within 1 %). Scatter copies stay exactly where they were, and clipped shapes, full-detail proxies, displacement, noise and AO maps, glass bump and leaf translucency are carried over. The Post values and the HDRI are set too, with the HDRI shown as the background.
+- **GI Render — progress bar** — while a render is being prepared a bar shows how far it is and how long it has taken.
+- **GI Render — 2x sampling · Less color bleed % (Blackbox engine)** — 2x sampling computes at twice the size and halves it, so thin lines and bright edges come out clean. Less color bleed lowers how much bounced light tints its surroundings. Both follow the values of an opened Blackbox scene.
+- **Right-click = default value** — right-click a Post slider or a number box with arrows to go back to its default.
+- **Select the camera from its name** — in a camera view, right-click the camera’s name at the top of the viewport ▸ Select Camera. With several cameras the same menu switches between them.
+- **Undo stops at the opened scene** — after opening or importing a scene into an empty program, Undo no longer goes back to the empty view.
+
+### 한국어
+- **Blackbox 장면을 그대로 불러오기** — BLACK BOX RENDER가 저장한 장면이 그쪽과 같은 모습으로 렌더돼요(외부 건물 장면을 카메라 3개로 재서 평균 밝기 차이 1% 안). 스캐터는 놓인 자리 그대로 들어오고, 잘린 모양 · 프록시의 전체 모양 · Displacement · 노이즈와 AO 맵 · 유리의 Bump · 잎의 투과색도 옮겨요. Post 값과 HDRI도 맞춰지고 HDRI는 배경으로 보여요.
+- **GI Render — 진행 막대** — 렌더를 준비하는 동안 얼마나 됐는지와 걸린 시간을 막대로 보여 줘요.
+- **GI Render — 2배 정밀 · 색 번짐 줄이기 % (Blackbox 엔진)** — 2배 정밀은 두 배 크기로 계산한 뒤 반으로 줄여 가는 선과 밝은 테두리가 깨끗해져요. 색 번짐 줄이기는 튄 빛이 주변을 물들이는 정도를 줄여요. Blackbox 장면을 열면 그 장면의 값으로 맞춰져요.
+- **마우스 오른쪽 버튼 = 처음 값** — Post 슬라이더나 화살표가 있는 숫자 칸을 우클릭하면 처음 값으로 돌아가요.
+- **카메라 이름에서 카메라 선택** — 카메라 뷰에서 화면 위의 카메라 이름을 우클릭 ▸ 카메라 선택하기. 카메라가 여러 개면 같은 메뉴에서 바꿔 볼 수 있어요.
+- **Undo는 연 장면까지만** — 막 켠 프로그램에서 장면을 열거나 가져온 뒤에는 Undo가 빈 화면으로 돌아가지 않아요.
+
 ## v1.9.5 — 2026-12 · GI Render with the Blackbox engine (RTX), Post tab, Blackbox scenes
 
 ### English
 - **GI Render — Blackbox engine (RTX) (Windows program + NVIDIA graphics card)** — press `▶ Render` and the final render is calculated by an RTX engine. On the test PC (RTX 4090) a kitchen scene (900×1200) finished in 6.3 s including sending the scene (noise target 15 %). The size row has **Engine** and **Noise %**: the render ends by itself once the noise is below the target. Real-time, the web version and other graphics cards use WebGL as before. **The very first time takes a few minutes to prepare** (done in the background while the program is open).
 - **GI Render ▸ Post tab** — adjust exposure, tone mapping, LUT, contrast, color, curve, bloom, glare, vignette and sharpening after the render, without rendering again. Six presets + your own.
-- **File ▸ Import ▸ Blackbox scene (.bbscene)** — opens scenes saved by BLACK BOX RENDER 0.4 or later with objects, groups, layers, materials, maps, lights, cameras and the HDRI.
+- **Import Blackbox Scene (.bbscene)** — right-click the viewport, or use the File menu. It opens scenes saved by BLACK BOX RENDER 0.4 or later with objects, groups, layers, materials, maps, lights, cameras and the HDRI.
 - **Bitmap options** — tile, offset, rotation, mirror, crop, channel, color correction and levels for each map on its own (right-click a map icon). Procedural textures gain three noises that match 3ds Max and seven gradient shapes.
 - **SSS (subsurface scattering)** — light really enters the surface and leaves at another point: thin parts of marble, wax and skin glow. **Scenes that already used SSS look different.**
 - **The WebGL GI Render is faster too** — a heavy scene renders the same samples about 1.5 times as fast, and the first render gets ready in about half the time without freezing the window.
@@ -16,7 +34,7 @@
 ### 한국어
 - **GI Render — Blackbox 엔진(RTX) (Windows 프로그램 + NVIDIA 그래픽 카드)** — `▶ 렌더`를 누르면 최종 렌더를 RTX 엔진이 계산해요. 시험한 PC(RTX 4090)의 주방 장면(900×1200)이 장면을 보내는 시간까지 6.3초에 끝났어요(노이즈 목표 15%). 크기 줄에 **엔진**과 **노이즈 %**가 생겼고, 노이즈가 목표보다 작아지면 저절로 끝나요. Real-time · 웹 버전 · 다른 그래픽 카드는 지금처럼 WebGL이에요. **처음 한 번은 준비에 몇 분 걸려요**(프로그램을 켜 두면 뒤에서 해 둬요).
 - **GI Render ▸ Post 탭** — 렌더한 뒤에 노출 · 톤 매핑 · LUT · 대비 · 색 · 곡선 · Bloom · Glare · Vignette · Sharpen을 다시 렌더하지 않고 조절해요. 프리셋 6개 + 내 프리셋.
-- **File ▸ Import ▸ Blackbox 장면 (.bbscene)** — BLACK BOX RENDER 0.4 이상이 저장한 장면을 물체 · 그룹 · 레이어 · 재질 · 맵 · 조명 · 카메라 · HDRI까지 열어요.
+- **Blackbox 장면 불러오기 (.bbscene)** — 화면을 우클릭하거나 File 메뉴에서 바로 열어요. BLACK BOX RENDER 0.4 이상이 저장한 장면을 물체 · 그룹 · 레이어 · 재질 · 맵 · 조명 · 카메라 · HDRI까지 열어요.
 - **Bitmap 옵션** — 맵마다 반복 · 이동 · 회전 · 거울 · 자르기 · 채널 · 색 보정 · 레벨을 따로 정해요(맵 아이콘 우클릭). 절차 텍스처에 3ds Max와 같은 Noise 3가지와 Gradient 모양 7가지가 늘었어요.
 - **SSS(표면 아래 산란)** — 빛이 정말 표면 안으로 들어갔다가 다른 곳으로 나와요. 대리석 · 왁스 · 피부의 얇은 곳이 비쳐 보여요. **예전에 SSS를 쓰던 장면은 모습이 달라져요.**
 - **WebGL GI Render도 빨라졌어요** — 무거운 장면은 같은 샘플 수를 약 1.5배 빠르게, 첫 렌더 준비는 약 절반으로 줄고 그동안 창이 멈추지 않아요.
