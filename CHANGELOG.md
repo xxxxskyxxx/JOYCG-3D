@@ -1,6 +1,50 @@
 # Changelog
 
-## v1.9.2 — 2026-12 · Displacement: Close seams · Make object · light layer colours · the render goes to AI Render · material help on hover · Scatter: lights and groups as sources
+## v1.9.5 — 2026-12 · GI Render with the Blackbox engine (RTX), Post tab, Blackbox scenes
+
+### English
+- **GI Render — Blackbox engine (RTX) (Windows program + NVIDIA graphics card)** — press `▶ Render` and the final render is calculated by an RTX engine. On the test PC (RTX 4090) a kitchen scene (900×1200) finished in 6.3 s including sending the scene (noise target 15 %). The size row has **Engine** and **Noise %**: the render ends by itself once the noise is below the target. Real-time, the web version and other graphics cards use WebGL as before. **The very first time takes a few minutes to prepare** (done in the background while the program is open).
+- **GI Render ▸ Post tab** — adjust exposure, tone mapping, LUT, contrast, color, curve, bloom, glare, vignette and sharpening after the render, without rendering again. Six presets + your own.
+- **File ▸ Import ▸ Blackbox scene (.bbscene)** — opens scenes saved by BLACK BOX RENDER 0.4 or later with objects, groups, layers, materials, maps, lights, cameras and the HDRI.
+- **Bitmap options** — tile, offset, rotation, mirror, crop, channel, color correction and levels for each map on its own (right-click a map icon). Procedural textures gain three noises that match 3ds Max and seven gradient shapes.
+- **SSS (subsurface scattering)** — light really enters the surface and leaves at another point: thin parts of marble, wax and skin glow. **Scenes that already used SSS look different.**
+- **The WebGL GI Render is faster too** — a heavy scene renders the same samples about 1.5 times as fast, and the first render gets ready in about half the time without freezing the window.
+- **Fixed** — black and orange patches on the wall above some IES lights, and interiors that were too dark because light through window glass was lost.
+- The engine cannot draw a scene with two or more Suns, or with the environment light off while the environment is the background: such scenes are rendered with WebGL automatically. Iridescence and Anisotropy of a material do not show in an engine render.
+- The files are larger than before because they contain the engine.
+
+### 한국어
+- **GI Render — Blackbox 엔진(RTX) (Windows 프로그램 + NVIDIA 그래픽 카드)** — `▶ 렌더`를 누르면 최종 렌더를 RTX 엔진이 계산해요. 시험한 PC(RTX 4090)의 주방 장면(900×1200)이 장면을 보내는 시간까지 6.3초에 끝났어요(노이즈 목표 15%). 크기 줄에 **엔진**과 **노이즈 %**가 생겼고, 노이즈가 목표보다 작아지면 저절로 끝나요. Real-time · 웹 버전 · 다른 그래픽 카드는 지금처럼 WebGL이에요. **처음 한 번은 준비에 몇 분 걸려요**(프로그램을 켜 두면 뒤에서 해 둬요).
+- **GI Render ▸ Post 탭** — 렌더한 뒤에 노출 · 톤 매핑 · LUT · 대비 · 색 · 곡선 · Bloom · Glare · Vignette · Sharpen을 다시 렌더하지 않고 조절해요. 프리셋 6개 + 내 프리셋.
+- **File ▸ Import ▸ Blackbox 장면 (.bbscene)** — BLACK BOX RENDER 0.4 이상이 저장한 장면을 물체 · 그룹 · 레이어 · 재질 · 맵 · 조명 · 카메라 · HDRI까지 열어요.
+- **Bitmap 옵션** — 맵마다 반복 · 이동 · 회전 · 거울 · 자르기 · 채널 · 색 보정 · 레벨을 따로 정해요(맵 아이콘 우클릭). 절차 텍스처에 3ds Max와 같은 Noise 3가지와 Gradient 모양 7가지가 늘었어요.
+- **SSS(표면 아래 산란)** — 빛이 정말 표면 안으로 들어갔다가 다른 곳으로 나와요. 대리석 · 왁스 · 피부의 얇은 곳이 비쳐 보여요. **예전에 SSS를 쓰던 장면은 모습이 달라져요.**
+- **WebGL GI Render도 빨라졌어요** — 무거운 장면은 같은 샘플 수를 약 1.5배 빠르게, 첫 렌더 준비는 약 절반으로 줄고 그동안 창이 멈추지 않아요.
+- **고친 것** — IES 조명 위쪽 벽에 검은색 · 주황색 얼룩이 생기던 문제, 창유리를 지난 빛이 사라져 실내가 어둡던 문제.
+- Sun이 2개 이상이거나 환경 조명을 끄고 배경만 보이게 한 장면은 엔진이 그릴 수 없어 자동으로 WebGL로 그려요. 재질의 Iridescence · Anisotropy는 엔진 렌더에 나타나지 않아요.
+- 엔진 파일이 들어 있어 내려받는 파일이 예전보다 커요.
+
+## v1.9.4 — 2026-12 · A faster GI Render: GI Cache
+
+### English
+- **GI Render ▸ GI Cache** — the light that bounces between surfaces is gathered once, early in the render, into a table of small cells and reused: a light path ends at its second diffuse surface instead of bouncing on. Interiors finish the same number of samples about twice as fast and with a little less noise, at the same brightness (measured on one PC: 200 samples at 1280 px, 16 s → 7.5 s). The switch is **GI Cache** in the size row at the top of the GI Render window, on by default.
+- The cache is made after the first few samples (a fraction of a second on a fast graphics card) and made again when the view or the scene changes. It is not used when Max Samples is very low, for the Mask Render, or on a graphics card without float blending.
+- The per-pixel offset of the random numbers is now a formula instead of a small noise texture (the path tracer was at the limit of 16 textures). A finished render looks the same; the grain of the first samples is slightly different.
+
+### 한국어
+- **GI Render ▸ GI Cache** — 면 사이에서 튀는 빛을 렌더 초반에 한 번, 작은 칸의 표에 모아 두고 다시 써요: 빛의 경로가 계속 튀지 않고 두 번째 확산 면에서 끝나요. 실내 장면이 같은 샘플 수를 약 2배 빨리 끝내고 노이즈도 조금 적으며, 밝기는 그대로예요(PC 한 대에서 잰 값: 1280px 200샘플 16초 → 7.5초). 스위치는 GI Render 창 위쪽 크기 줄의 **GI Cache**이고 기본으로 켜져 있어요.
+- 캐시는 처음 샘플 몇 개 뒤에 만들고(빠른 그래픽 카드에서는 1초가 안 걸려요), 뷰나 장면이 바뀌면 다시 만들어요. Max Samples가 아주 적을 때 · Mask Render · float 블렌딩이 없는 그래픽 카드에서는 쓰지 않아요.
+- 화소마다 난수를 어긋나게 하는 값을 작은 노이즈 텍스처 대신 계산식으로 바꿨어요(패스트레이서가 텍스처 16개 한도에 닿아 있었어요). 끝난 렌더는 같아 보이고, 처음 샘플 몇 개의 알갱이 모양만 조금 달라요.
+
+## v1.9.3 — 2026-12 · Drag long panels with the hand
+
+### English
+- **Hand-drag scrolling** — when a panel is longer than the window, hold the mouse over an empty place: the cursor becomes a hand. Press and drag up or down and the panel follows, like the command panel of 3ds Max — no need to aim at the scroll bar. Fields, buttons, lists, spinners and group titles keep working as before, and the click that ends a drag does not press anything. Works in the command panel, the property panel of the Node Material Editor, the classic Material Editor and the tabs of the GI Render window.
+
+### 한국어
+- **손바닥으로 끌어서 스크롤** — 패널이 창보다 길 때 빈 곳에 마우스를 올리면 손바닥 모양이 돼요. 누른 채 위아래로 끌면 패널이 따라 움직여요(3ds Max의 명령 패널처럼) — 스크롤 막대를 겨냥하지 않아도 돼요. 입력 칸 · 버튼 · 목록 · 스피너 · 묶음 제목은 예전처럼 동작하고, 끌기를 끝낼 때의 클릭은 아무것도 누르지 않아요. 명령 패널 · Node Material Editor의 속성 패널 · 기본 Material Editor · GI Render 창의 탭에서 돼요.
+
+## v1.9.2 — 2026-12 · Displacement: Close seams · Make object · light layer colours · the render goes to AI Render · material help on hover · Scatter: lights and groups as sources · heavy scenes · material editor
 
 ### English
 - **Material ▸ Displacement ▸ Close seams** — the displaced surface no longer opens at the edges of a box or where the UVs of two faces differ: the faces that meet there use the average height, and the points along an edge are the same on both sides. On by default (also in older scenes); untick it in Material Editor ▸ Bump · Normal to keep the old shape.
@@ -8,7 +52,9 @@
 - **GI Render ▸ Lights tab ▸ colour** — every light layer has a colour box next to its brightness. The render uses that colour; the colours of the lights in the scene stay. Reset All puts the colours back too.
 - **AI Render button** — opens AI Render with the picture just rendered as its image: the picture is put into a *Render image (GI)* node and connected to the image input of the Generate node (in place of the view capture). Pressing it again updates the same node. Without a render it only opens AI Render.
 - **Material editor ▸ help on hover** — the explanations printed under the controls are gone; each one is now the tooltip of the controls it is about and of the group name.
-- **Scatter ▸ lights and groups as sources** — *+ Pick* also takes a light (not a Sun) and a closed group. A light becomes a real light of the GI render at every placement (a yellow marker in the viewport). A closed group — also one that holds lights, such as a stand with a bulb — is placed as one piece; with the group open, a click adds the single object as before. In GI Render ▸ Lights the lights a Scatter placed are one layer. Bake makes light objects and a new group per placement.
+- **Scatter ▸ lights and groups as sources** — *+ Pick* also takes a light (not a Sun) and a closed group. A light becomes a real light of the GI render at every placement (a yellow marker in the viewport). A closed group — also one that holds lights, such as a stand with a bulb — is placed as one piece; with the group open, a click adds the single object as before. In GI Render ▸ Lights the lights a Scatter placed are one layer. Bake makes light objects and a new group per placement. Click a name in the Source list to see which object it is: a light-blue box marks it in the scene while the Scatter stays selected.
+- **Heavy scenes** — in a scene of hundreds of objects and over a million faces (an import from Rhino, for example) the view went blank and the program stopped after a few steps such as assigning materials or adding SmartUV: every Undo step stored the whole scene. An Undo step now keeps only the objects that changed, and Undo / Redo rebuild only those (830 objects: 13 s → under 1 s on one PC). A heavy scene also remembers fewer Undo steps (80 → 30 · 15 · 8 by the scene's size) to keep memory free. The first automatic unwrap of SmartUV on a big object uses the result so far after 3 seconds.
+- **Material editor** — a Color Correct shows its bitmap on the node and on the material's sample ball as soon as it is connected, and its sliders use a small picture while they move (full size on release). *Mapping ▸ Rotate* shows on the sample ball. In the Node Material Editor, **Shift+drag** a material node for a copy that keeps the same map connections. Changing only a map's picture no longer recalculates the UVs of every object that uses the material.
 
 ### 한국어
 - **재질 ▸ Displacement ▸ 경계 닫기** — 상자 모서리나 두 면의 UV가 다른 곳에서 올라온 표면이 벌어지지 않아요: 거기서 만나는 면들이 높이의 평균을 쓰고, 가장자리 점도 양쪽이 똑같아요. 기본으로 켜져 있어요(예전 장면도). 예전 모양 그대로 두려면 Material Editor ▸ Bump · Normal에서 체크를 푸세요.
@@ -16,7 +62,9 @@
 - **GI Render ▸ Lights 탭 ▸ 색** — 조명 레이어마다 밝기 옆에 색 칸이 생겼어요. 렌더만 그 색을 쓰고 장면의 조명 색은 그대로예요. Reset All이 색도 되돌려요.
 - **AI Render 버튼** — 지금 렌더한 그림을 이미지로 넣어 AI Render를 열어요: 그림이 *렌더 이미지 (GI)* 노드에 담기고 이미지 생성 노드의 이미지 입력에 연결돼요(뷰 캡처 대신). 다시 누르면 같은 노드의 그림이 바뀌어요. 렌더한 그림이 없으면 AI Render만 열려요.
 - **재질 편집기 ▸ 도움말은 마우스를 올리면** — 항목 아래에 적혀 있던 설명 글을 뺐어요. 이제 그 설명은 해당 항목과 묶음 이름에 마우스를 올리면 보여요.
-- **Scatter ▸ 조명과 그룹을 Source로** — *+ Pick*으로 조명(Sun 제외)과 닫힌 그룹도 고를 수 있어요. 조명은 배치된 자리마다 GI 렌더의 실제 조명이 되고(뷰포트에는 노란 표시), 닫힌 그룹은 — 스탠드 + 전구처럼 조명이 든 그룹도 — 한 덩어리로 배치돼요. 그룹을 열어 둔 상태에서 클릭하면 전처럼 그 물체 하나만 들어가요. GI Render ▸ Lights에서는 Scatter가 놓은 조명이 한 레이어로 묶이고, Bake는 조명 물체와 자리마다 새 그룹을 만들어요.
+- **Scatter ▸ 조명과 그룹을 Source로** — *+ Pick*으로 조명(Sun 제외)과 닫힌 그룹도 고를 수 있어요. 조명은 배치된 자리마다 GI 렌더의 실제 조명이 되고(뷰포트에는 노란 표시), 닫힌 그룹은 — 스탠드 + 전구처럼 조명이 든 그룹도 — 한 덩어리로 배치돼요. 그룹을 열어 둔 상태에서 클릭하면 전처럼 그 물체 하나만 들어가요. GI Render ▸ Lights에서는 Scatter가 놓은 조명이 한 레이어로 묶이고, Bake는 조명 물체와 자리마다 새 그룹을 만들어요. Source 목록에서 이름을 클릭하면 그 물체가 장면에 하늘색 상자로 표시돼요(Scatter는 선택된 채로).
+- **무거운 장면** — 물체 수백 개 · 면 백만 개가 넘는 장면(Rhino에서 가져온 장면 등)에서 재질 지정이나 SmartUV 같은 작업을 몇 번 하면 화면이 사라지며 멈췄어요: Undo 한 단계마다 장면 전체를 저장했기 때문이에요. 이제 바뀐 물체만 저장하고, Undo / Redo도 바뀐 물체만 다시 만들어요 (물체 830개: 13초 → 1초 안쪽, 한 PC에서 잰 값). 무거운 장면은 기억하는 Undo 단계도 줄여(장면 크기에 따라 80 → 30 · 15 · 8) 메모리를 확보해요. 큰 물체에 SmartUV를 넣을 때 처음 자동 펼치기는 3초가 넘으면 그때까지의 결과를 써요.
+- **재질 편집기** — Color Correct에 비트맵을 연결하면 노드와 재질 샘플 구에 바로 보이고, 슬라이더를 움직이는 동안은 작은 그림을 써서 가볍게 움직여요(놓으면 원래 크기). *Mapping ▸ Rotate*가 샘플 구에도 보여요. Node Material Editor에서 재질 노드를 **Shift+드래그**하면 맵 연결을 그대로 둔 복사본이 생겨요. 맵의 그림만 바뀔 때는 그 재질을 쓰는 물체들의 UV를 다시 계산하지 않아요.
 
 ## v1.9.1 — 2026-12 · GI Render window laid out again · light layers · smooth shadow boundary · Shell default
 

@@ -14,7 +14,15 @@ JOYCG 3D bundles the following open-source components. Their licenses are reprod
 | Electron (desktop build only) | MIT (Chromium: BSD and others — LICENSES.chromium.html is shipped inside the built app) | Desktop app shell |
 | AutoRemesher 1.2.0 (Dust3D project, Windows binary + Qt 5 runtime DLLs) — desktop build only | MIT (Qt: LGPL v3 — see autoremesher/ACKNOWLEDGEMENTS.html shipped with the app) | Quad Remesh engine (Clay Modeling, Quad Remesh modifier) |
 | opentype.js 1.3.4 | MIT | Shapes ▸ Text (reading font files) |
+| BLACK BOX RENDER engine 0.4.2 (same author) — desktop build only | see LICENSE.md | GI Render final render on NVIDIA graphics cards |
+| Intel Embree 4.5.0 (`embree4.dll`) — desktop build only | Apache License 2.0 | part of the engine |
+| Intel Open Image Denoise 2.5.1 (`OpenImageDenoise*.dll`) — desktop build only | Apache License 2.0 | denoise of the engine |
+| Intel oneTBB (`tbb12.dll`) — desktop build only | Apache License 2.0 | threads of the engine |
+| NVIDIA OptiX 8.1 headers — desktop build only (the ray tracer itself is part of the graphics driver) | NVIDIA OptiX SDK License | GPU ray tracing of the engine |
+| Microsoft Visual C++ runtime — desktop build only | Microsoft redistributable | run-time library of the engine |
 | Utah Teapot patch data (Martin Newell, 1975) | Public domain | Teapot primitive |
+
+The license texts of the engine parts are shipped inside the desktop program: `resources/blackbox/licenses`.
 
 ## three
 

@@ -4,7 +4,7 @@
 
 English · **[한국어](README_KO.md)**
 
-**Current version: 1.9.2** (December 2026) · [What’s new](#whats-new-in-192) · [Change log](CHANGELOG.md)
+**Current version: 1.9.5** (December 2026) · [What’s new](#whats-new-in-195) · [Change log](CHANGELOG.md)
 
 A web-based 3D modeling tool — modeling, animation and AI image / video rendering in one program.
 Free to use as a **Windows program (JOYCG3D.exe)** that runs without installation, or as an **HTML version** that opens in your browser.
@@ -17,17 +17,29 @@ Free to use as a **Windows program (JOYCG3D.exe)** that runs without installatio
 
 | File | Description |
 |---|---|
-| `JOYCG3D_Setup_v1.9.2.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
-| `JOYCG3D_v1.9.2.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
-| `JOYCG-3D_v1.9.2_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
+| `JOYCG3D_Setup_v1.9.5.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
+| `JOYCG3D_v1.9.5.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
+| `JOYCG-3D_v1.9.5_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
 
 Both contain all five languages — 한국어 · English · 日本語 · 简体中文 · Español — switch from the 🌐 button at the right of the menu bar (the exe starts in your Windows language the first time). From 1.6 the program checks for new versions by itself (Help ▸ Check for Updates…).
 
 > **First run:** if Windows shows “Windows protected your PC”, click **More info → Run anyway**. (It appears because this independent program is not code-signed.)
 
-## What’s new in 1.9.2
+## What’s new in 1.9.5
 
-Material **Displacement** has **Close seams**: the displaced surface no longer opens at the edges of a box or where the UVs of two faces differ (on by default, Material Editor ▸ Bump · Normal). **Make an object from the displacement on screen** turns the displaced surface into a Modify Poly object at the same place, with the same material and UVs. In **GI Render**, every light layer of the Lights tab has a **colour box**, and the **AI Render** button sends the picture just rendered to AI Render as its image. The help texts that were printed under the controls of the **material editor** are now tooltips — hold the mouse over a control or a group name. **Scatter** takes lights and closed groups as sources: a light is placed as a real light of the GI render, a group (also one with lights, such as a lamp) as one piece.
+- **GI Render — Blackbox engine (RTX) (Windows program + NVIDIA graphics card)** — press `▶ Render` and the final render is calculated by an RTX engine. On the test PC (RTX 4090) a kitchen scene (900×1200) finished in 6.3 s including sending the scene (noise target 15 %). The size row has **Engine** and **Noise %**: the render ends by itself once the noise is below the target. Real-time, the web version and other graphics cards use WebGL as before. **The very first time takes a few minutes to prepare** (done in the background while the program is open).
+- **GI Render ▸ Post tab** — adjust exposure, tone mapping, LUT, contrast, color, curve, bloom, glare, vignette and sharpening after the render, without rendering again. Six presets + your own.
+- **File ▸ Import ▸ Blackbox scene (.bbscene)** — opens scenes saved by BLACK BOX RENDER 0.4 or later with objects, groups, layers, materials, maps, lights, cameras and the HDRI.
+- **Bitmap options** — tile, offset, rotation, mirror, crop, channel, color correction and levels for each map on its own (right-click a map icon). Procedural textures gain three noises that match 3ds Max and seven gradient shapes.
+- **SSS (subsurface scattering)** — light really enters the surface and leaves at another point: thin parts of marble, wax and skin glow. **Scenes that already used SSS look different.**
+- **The WebGL GI Render is faster too** — a heavy scene renders the same samples about 1.5 times as fast, and the first render gets ready in about half the time without freezing the window.
+- **Fixed** — black and orange patches on the wall above some IES lights, and interiors that were too dark because light through window glass was lost.
+
+**1.9.4** — **A faster GI Render — GI Cache**: the light that bounces between surfaces is gathered once early in the render and reused, so interiors finish the same number of samples about twice as fast, at the same brightness. The switch is **GI Cache** in the size row of the GI Render window (on by default).
+
+**1.9.3** — **Long panels scroll with the hand**: hold the mouse over an empty place of the command panel — the cursor becomes a hand — then press and drag up or down, like the command panel of 3ds Max. Fields, buttons and lists work as before. It also works in the property panel of the material editor and the tabs of the GI Render window.
+
+**1.9.2** — Material **Displacement** has **Close seams**: the displaced surface no longer opens at the edges of a box or where the UVs of two faces differ (on by default, Material Editor ▸ Bump · Normal). **Make an object from the displacement on screen** turns the displaced surface into a Modify Poly object at the same place, with the same material and UVs. In **GI Render**, every light layer of the Lights tab has a **colour box**, and the **AI Render** button sends the picture just rendered to AI Render as its image. The help texts that were printed under the controls of the **material editor** are now tooltips — hold the mouse over a control or a group name. **Scatter** takes lights and closed groups as sources: a light is placed as a real light of the GI render, a group (also one with lights, such as a lamp) as one piece. **Heavy scenes** (hundreds of objects, over a million faces) no longer stop after a few steps — Undo keeps only what changed — and the **material editor** shows Color Correct and Mapping ▸ Rotate on the sample ball and copies a material with Shift+drag in the node editor.
 
 **1.9.1** — The **GI Render window** is laid out again: the **picture on the left**, the options in **tabs on the right** — **Background** (Post: Exposure · LUT · automatic denoise, Environment · HDRI, Background), **Lights** and **Channels** — and a row of buttons on top: Render · **Real-time On / Off** · Save PNG · **Clear Render** · **AI Render** · Denoise, with the picture size, print size, DPI, region, Bounces and Max Samples below. The **Lights** tab lists the lights of the render: switch one off or set its brightness in % and the picture is rendered again, without changing the scene. **Channels** switches between the final image and the raw render (before denoising). The Tone Mapping list of 1.9.0 is gone — the render is always ACES Filmic. GI Render also fixes the **shadow boundary on smooth objects with few faces** (it followed the faces like a staircase), and a new **Shell** starts with *Spline: auto-connect points* off.
 
@@ -71,7 +83,7 @@ Material **Displacement** has **Close seams**: the displaced surface no longer o
 
 **1.7.0** — **SMART 3D is now JOYCG 3D**: the same program with a new name. Your settings, hotkeys, My Library and the scene you were working on come along on the first start; the installed version replaces the old SMART 3D install when it updates, and the old download address forwards here.
 
-**1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.9.2.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
+**1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.9.5.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
 
 **1.6.3** — a **Clay colour** box next to the viewport Clay button, **Sharp Edges**: crisp Show Edges · Wireframe lines with your own thickness and colours (Edge Settings…), and a **◉ Capture right-click menu**: view captured videos, open / change the capture folder — the exe saves every capture automatically.
 
@@ -137,7 +149,7 @@ Every change of every version: [CHANGELOG.md](CHANGELOG.md)
 
 ## AI connection (MCP) — Claude Code · Claude Desktop · ChatGPT desktop · Codex
 
-1. Start **JOYCG3D_v1.9.2.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
+1. Start **JOYCG3D_v1.9.5.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
 2. Restart Claude Desktop / ChatGPT desktop completely (Claude Code: start a new conversation).
 3. Ask: *“Build a mid-century lounge chair in JOYCG 3D and check it from the front and the side.”*
 
