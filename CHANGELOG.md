@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.9.8 — 2026-12 · Tidier and faster material editor · file window like Windows · Blackbox Post
+
+(1.9.7 was skipped.)
+
+### English
+- **Material editor — maps under their material** — each material of the scene shows its own maps below it. A click only selects; drag it into the node view to put it there. Drag the border of the list to change its width.
+- **Material editor — select several nodes** — drag over empty space to select maps and materials together, then move them together or press Delete. **Panning is now the middle button or Space + drag.**
+- **Select the objects of a material** — right-click a material’s name or sample sphere ▸ Select Objects with This Material.
+- **Material editor — much faster** — in an exterior scene with 191 materials, adding a material froze the window for 2 – 3 s and removing one for 1.8 s; now both take less than 0.1 s, and the editor opens at once.
+- **File window** — drives show the names they have on your PC (Windows program), and names are sorted as in Windows Explorer.
+- **Post of a Blackbox scene** — the LUT with its amount and the denoise amount now come in as saved. A file saved without Post values opens with the defaults and says so — save it again with BLACK BOX RENDER 0.4.3.
+
+### 한국어
+- **재질 편집기 — 맵은 재질 아래에** — 장면의 재질마다 그 재질의 맵이 아래에 보여요. 클릭은 선택만 하고, 끌어다 놓으면 노드 화면에 들어가요. 목록 경계를 끌면 너비가 바뀌어요.
+- **재질 편집기 — 노드 여러 개 선택** — 빈 곳을 끌어 맵과 재질을 한꺼번에 선택하고, 함께 옮기거나 Delete로 지워요. **화면 이동은 휠 버튼 또는 Space + 드래그로 바뀌었어요.**
+- **재질의 물체 선택** — 재질 이름이나 샘플 구를 우클릭 ▸ 이 재질의 물체 선택.
+- **재질 편집기가 훨씬 빨라졌어요** — 재질 191개인 외부 건물 장면에서 재질을 넣을 때 2~3초, 지울 때 1.8초 멈추던 것이 0.1초도 걸리지 않고, 편집기도 바로 열려요.
+- **파일 창** — 드라이브가 이 PC에서 정한 이름으로 보이고(Windows 프로그램), 이름 순서가 Windows 탐색기와 같아요.
+- **Blackbox 장면의 Post** — LUT와 LUT 양, 노이즈 제거 양까지 저장된 값 그대로 들어와요. Post 값 없이 저장된 파일은 기본값으로 열고 알려 줘요 — BLACK BOX RENDER 0.4.3에서 다시 저장해 보세요.
+
 ## v1.9.6 — 2026-12 · Blackbox scenes as they are, render progress bar, 2x sampling
 
 ### English
