@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.9.9 — 2026-12 · Light Layers after the render · AI Render in the same place · black Safe Frame
+
+### English
+- **Light Layers — switch lights after the render** — one render keeps a picture of every light (also the sky, glowing materials and object lights). When it is finished, turn lights or whole layers on or off, or change brightness and color, and see it at once without rendering again. S shows only one light, Match Exposure evens out the brightness, and everything is saved with the scene. GI Render ▸ Lights.
+- **AI Render in the same place** — the AI Render button of GI Render turns the window into the node view with your render already in it, instead of opening behind it. ‹ Render View goes back. Pressed during a render, the finished picture follows by itself. The Classic panel button is gone.
+- **Black outside Safe Frame** — Ctrl+Shift+F hides everything outside the frame, and brings it back.
+- **Fixed** — F9 opens the GI Render window.
+
+### 한국어
+- **Light Layers — 렌더한 뒤에 조명 켜고 끄기** — 한 번 렌더하면 조명마다(하늘 · 빛나는 재질 · 물체 조명도) 그림이 따로 남아요. 렌더가 끝난 뒤 조명이나 레이어를 켜고 끄고 밝기 · 색을 바꾸면 다시 렌더하지 않고 바로 보여요. S는 그 조명만 보기, Match Exposure는 어두워진 만큼 밝기 맞추기이고, 모두 장면과 함께 저장돼요. GI Render ▸ Lights 탭.
+- **AI Render가 같은 자리에서** — GI Render의 AI Render 버튼을 누르면 창이 뒤에 가려지지 않고, 그 자리에서 렌더한 그림이 들어 있는 노드 화면으로 바뀌어요. ‹ 렌더 화면으로 돌아와요. 렌더 중에 누르면 끝난 그림이 저절로 들어와요. 클래식 패널 버튼은 없앴어요.
+- **Safe Frame 바깥을 검게** — Ctrl+Shift+F로 프레임 바깥을 가리고, 다시 누르면 돌아와요.
+- **고친 것** — F9로 GI Render 창이 열려요.
+
 ## v1.9.8 — 2026-12 · Tidier and faster material editor · file window like Windows · Blackbox Post
 
 (1.9.7 was skipped.)

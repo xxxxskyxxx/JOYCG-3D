@@ -14,7 +14,7 @@ JOYCG 3D bundles the following open-source components. Their licenses are reprod
 | Electron (desktop build only) | MIT (Chromium: BSD and others — LICENSES.chromium.html is shipped inside the built app) | Desktop app shell |
 | AutoRemesher 1.2.0 (Dust3D project, Windows binary + Qt 5 runtime DLLs) — desktop build only | MIT (Qt: LGPL v3 — see autoremesher/ACKNOWLEDGEMENTS.html shipped with the app) | Quad Remesh engine (Clay Modeling, Quad Remesh modifier) |
 | opentype.js 1.3.4 | MIT | Shapes ▸ Text (reading font files) |
-| BLACK BOX RENDER engine 0.4.2 (same author) — desktop build only | see LICENSE.md | GI Render final render on NVIDIA graphics cards |
+| BLACK BOX RENDER engine 0.4.4 (same author) — desktop build only | see LICENSE.md | GI Render final render on NVIDIA graphics cards |
 | Intel Embree 4.5.0 (`embree4.dll`) — desktop build only | Apache License 2.0 | part of the engine |
 | Intel Open Image Denoise 2.5.1 (`OpenImageDenoise*.dll`) — desktop build only | Apache License 2.0 | denoise of the engine |
 | Intel oneTBB (`tbb12.dll`) — desktop build only | Apache License 2.0 | threads of the engine |
