@@ -4,7 +4,7 @@
 
 English · **[한국어](README_KO.md)**
 
-**Current version: 1.9.9** (December 2026) · [What’s new](#whats-new-in-199) · [Change log](CHANGELOG.md)
+**Current version: 2.0.0** (December 2026) · [What’s new](#whats-new-in-200) · [Change log](CHANGELOG.md)
 
 A web-based 3D modeling tool — modeling, animation and AI image / video rendering in one program.
 Free to use as a **Windows program (JOYCG3D.exe)** that runs without installation, or as an **HTML version** that opens in your browser.
@@ -17,20 +17,22 @@ Free to use as a **Windows program (JOYCG3D.exe)** that runs without installatio
 
 | File | Description |
 |---|---|
-| `JOYCG3D_Setup_v1.9.9.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
-| `JOYCG3D_v1.9.9.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
-| `JOYCG-3D_v1.9.9_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
+| `JOYCG3D_Setup_v2.0.0.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
+| `JOYCG3D_v2.0.0.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
+| `JOYCG-3D_v2.0.0_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
 
 Both contain all five languages — 한국어 · English · 日本語 · 简体中文 · Español — switch from the 🌐 button at the right of the menu bar (the exe starts in your Windows language the first time). From 1.6 the program checks for new versions by itself (Help ▸ Check for Updates…).
 
 > **First run:** if Windows shows “Windows protected your PC”, click **More info → Run anyway**. (It appears because this independent program is not code-signed.)
 
-## What’s new in 1.9.9
+## What’s new in 2.0.0
 
-- **Light Layers — switch lights after the render** — one render keeps a picture of every light (also the sky, glowing materials and object lights). When it is finished, turn lights or whole layers on or off, or change brightness and color, and see it at once without rendering again. S shows only one light, Match Exposure evens out the brightness, and everything is saved with the scene. GI Render ▸ Lights.
-- **AI Render in the same place** — the AI Render button of GI Render turns the window into the node view with your render already in it, instead of opening behind it. ‹ Render View goes back. Pressed during a render, the finished picture follows by itself. The Classic panel button is gone.
-- **Black outside Safe Frame** — Ctrl+Shift+F hides everything outside the frame, and brings it back.
-- **Fixed** — F9 opens the GI Render window.
+- **Quad Remesh — no more freezing on 3D AI models** — fixed: it never finished on 3D AI models with hundreds of thousands of faces. A model of 480,000 triangles now takes about 10 s to become 5,000 faces on the test PC (1.9.9 had not finished after 7 minutes). You can go on working meanwhile.
+- **Repaired first, then remeshed** — loose points are welded, holes filled, shared edges and flipped faces fixed. A model with nothing to repair is remeshed directly. The panel says what was repaired.
+- **Closer to the original shape** — on big models the new faces are fitted back onto the original surface, so folds and outlines come out clearer.
+- **New options** — Repair Automatically on / off · Largest Hole to Fill (%). Quad Remesh of Clay works the same way.
+
+**1.9.9** — **Light Layers you switch after the render**: a picture is kept for every light, so lights, layers, brightness and color can be changed afterwards without rendering again · **AI Render** opens in the place of the GI Render window · **Ctrl+Shift+F** = black outside Safe Frame
 
 **1.9.8** — **material editor**: maps under their material, several nodes selected with a rectangle, Select Objects with This Material, and no more freezes in scenes with many materials (**panning is the middle button or Space + drag**) · the **file window** shows drive names and sorts like Windows Explorer · **Post of a Blackbox scene** comes in with its LUT and denoise amount.
 
@@ -86,7 +88,7 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 **1.7.0** — **SMART 3D is now JOYCG 3D**: the same program with a new name. Your settings, hotkeys, My Library and the scene you were working on come along on the first start; the installed version replaces the old SMART 3D install when it updates, and the old download address forwards here.
 
-**1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v1.9.9.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
+**1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v2.0.0.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
 
 **1.6.3** — a **Clay colour** box next to the viewport Clay button, **Sharp Edges**: crisp Show Edges · Wireframe lines with your own thickness and colours (Edge Settings…), and a **◉ Capture right-click menu**: view captured videos, open / change the capture folder — the exe saves every capture automatically.
 
@@ -152,7 +154,7 @@ Every change of every version: [CHANGELOG.md](CHANGELOG.md)
 
 ## AI connection (MCP) — Claude Code · Claude Desktop · ChatGPT desktop · Codex
 
-1. Start **JOYCG3D_v1.9.9.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
+1. Start **JOYCG3D_v2.0.0.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
 2. Restart Claude Desktop / ChatGPT desktop completely (Claude Code: start a new conversation).
 3. Ask: *“Build a mid-century lounge chair in JOYCG 3D and check it from the front and the side.”*
 

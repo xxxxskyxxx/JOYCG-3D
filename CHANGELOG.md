@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.0.0 — 2026-12 · Quad Remesh that does not freeze · automatic repair
+
+### English
+- **Quad Remesh — no more freezing on 3D AI models** — fixed: it never finished on 3D AI models with hundreds of thousands of faces. A model of 480,000 triangles now takes about 10 s to become 5,000 faces on the test PC (1.9.9 had not finished after 7 minutes). You can go on working meanwhile.
+- **Repaired first, then remeshed** — loose points are welded, holes filled, shared edges and flipped faces fixed. A model with nothing to repair is remeshed directly. The panel says what was repaired.
+- **Closer to the original shape** — on big models the new faces are fitted back onto the original surface, so folds and outlines come out clearer.
+- **New options** — Repair Automatically on / off · Largest Hole to Fill (%). Quad Remesh of Clay works the same way.
+
+### 한국어
+- **Quad Remesh — 3D AI 모델도 멈추지 않아요** — 면이 수십만 개인 3D AI 모델에서 끝나지 않던 문제를 고쳤어요. 삼각형 48만 개짜리 모델을 5,000면으로 바꾸는 데 시험한 PC에서 약 10초 걸렸어요(1.9.9는 7분을 기다려도 끝나지 않았어요). 계산하는 동안 다른 작업을 할 수 있어요.
+- **자동으로 고친 뒤 계산** — 떨어진 점을 붙이고, 구멍을 메우고, 겹친 모서리와 뒤집힌 면을 바로잡은 다음 계산해요. 고칠 것이 없는 모델은 바로 계산해요. 무엇을 고쳤는지 패널에 적혀요.
+- **원래 모양에 더 가깝게** — 면이 많은 모델은 계산한 면을 원래 표면에 다시 맞춰서 주름과 윤곽이 더 살아나요.
+- **새 옵션** — 자동으로 고치기 켜기 / 끄기 · 메울 구멍 크기 (%). Clay의 Quad Remesh도 같은 방식이에요.
+
 ## v1.9.9 — 2026-12 · Light Layers after the render · AI Render in the same place · black Safe Frame
 
 ### English
