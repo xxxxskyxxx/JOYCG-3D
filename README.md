@@ -27,9 +27,10 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 ## What’s new in 2.0.0
 
-- **Quad Remesh — no more freezing on 3D AI models** — fixed: it never finished on 3D AI models with hundreds of thousands of faces. A model of 480,000 triangles now takes about 10 s to become 5,000 faces on the test PC (1.9.9 had not finished after 7 minutes). You can go on working meanwhile.
+- **Quad Remesh — no more freezing on 3D AI models** — fixed: it never finished on 3D AI models with hundreds of thousands of faces. A model of 480,000 triangles now takes about 18 s, baking the texture included, to become 5,000 faces on the test PC (1.9.9 had not finished after 7 minutes). You can go on working meanwhile.
 - **Repaired first, then remeshed** — loose points are welded, holes filled, shared edges and flipped faces fixed. A model with nothing to repair is remeshed directly. The panel says what was repaired.
 - **Closer to the original shape** — on big models the new faces are fitted back onto the original surface, so folds and outlines come out clearer.
+- **Keep Texture** — a textured model keeps its texture through Quad Remesh. New UVs are made for the new faces and the original pictures (colour, roughness, normal and so on) are baked onto them. The original material stays, and comes back when the modifier is turned off or removed.
 - **New options** — Repair Automatically on / off · Largest Hole to Fill (%). Quad Remesh of Clay works the same way.
 
 **1.9.9** — **Light Layers you switch after the render**: a picture is kept for every light, so lights, layers, brightness and color can be changed afterwards without rendering again · **AI Render** opens in the place of the GI Render window · **Ctrl+Shift+F** = black outside Safe Frame
