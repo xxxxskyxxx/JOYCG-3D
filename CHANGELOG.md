@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.0.2 — 2027-01 · Spline Clone number boxes fixed
+
+### English
+- **Spline Clone — the number boxes work** — fixed: in 2.0.1 the number boxes of Spline Clone did nothing. Spacing, gap, offset, round corners and every number under Details now change the placement at once, typed or with the arrows.
+- **Details shows only what is used** — settings the current mode does not use are hidden, and the number of pieces and faces follows every change.
+- **Scene units** — with mm or m as the scene unit, all four number boxes of Spline Clone follow that unit.
+
+### 한국어
+- **Spline Clone — 숫자 칸이 동작해요** — 2.0.1에서 Spline Clone의 숫자 칸이 동작하지 않던 것을 고쳤어요. 간격 · 사이 띄우기 · 선 띄우기 · 모서리 둥글게와 자세히 설정의 모든 숫자를 입력하거나 화살표로 바꾸면 바로 배치에 반영돼요.
+- **자세히 설정에는 쓰는 항목만** — 지금 방식에서 쓰지 않는 항목은 보이지 않고, 숫자를 바꾸면 조각 수와 면 수도 바로 바뀌어요.
+- **장면 단위** — 장면 단위가 mm나 m일 때 Spline Clone의 네 숫자 칸이 모두 그 단위를 따라요.
+
 ## v2.0.1 — 2027-01 · Spline Clone places things for you · RailClone import
 
 ### English
