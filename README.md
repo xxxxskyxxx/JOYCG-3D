@@ -4,7 +4,7 @@
 
 English · **[한국어](README_KO.md)**
 
-**Current version: 2.0.2** (January 2027) · [What’s new](#whats-new-in-202) · [Change log](CHANGELOG.md)
+**Current version: 2.0.3** (January 2027) · [What’s new](#whats-new-in-203) · [Change log](CHANGELOG.md)
 
 A web-based 3D modeling tool — modeling, animation and AI image / video rendering in one program.
 Free to use as a **Windows program (JOYCG3D.exe)** that runs without installation, or as an **HTML version** that opens in your browser.
@@ -17,15 +17,23 @@ Free to use as a **Windows program (JOYCG3D.exe)** that runs without installatio
 
 | File | Description |
 |---|---|
-| `JOYCG3D_Setup_v2.0.2.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
-| `JOYCG3D_v2.0.2.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
-| `JOYCG-3D_v2.0.2_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
+| `JOYCG3D_Setup_v2.0.3.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
+| `JOYCG3D_v2.0.3.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
+| `JOYCG-3D_v2.0.3_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
 
 Both contain all five languages — 한국어 · English · 日本語 · 简体中文 · Español — switch from the 🌐 button at the right of the menu bar (the exe starts in your Windows language the first time). From 1.6 the program checks for new versions by itself (Help ▸ Check for Updates…).
 
 > **First run:** if Windows shows “Windows protected your PC”, click **More info → Run anyway**. (It appears because this independent program is not code-signed.)
 
-## What’s new in 2.0.2
+## What’s new in 2.0.3
+
+- **GI Render — faster Blackbox engine (0.4.5)** — the final render now uses Blackbox 0.4.5. On the test PC an interior renders in 6.6 s instead of 8.4 s, and small scenes take 65 – 76 % of the time they took. The brightness stays the same. The new engine prepares itself for the graphics card once more (1 – 2 minutes).
+- **Smoke map** — the noise types now include Smoke of 3ds Max: a cloudy pattern with its own size, levels and exponent.
+- **Mix map — layers and masks** — 16 blend modes, and up to 8 layers. Each layer can have a mask, a picture or a Smoke pattern, that decides where it shows. Transparent parts of a picture stay clear.
+- **New maps of a Blackbox scene** — the Smoke and Mix maps of a `.bbscene`, and Smoke, Composite and Mix of 3ds Max, come in with their layers and masks.
+- **Fixed** — the strength of Glare in Post no longer depends on the picture size · the map size was wrong on objects that share one shape · the Low value of an imported noise was lost in English, Japanese, Chinese and Spanish.
+
+**From 2.0.2 (January 2027):**
 
 - **Spline Clone — the number boxes work** — fixed: in 2.0.1 the number boxes of Spline Clone did nothing. Spacing, gap, offset, round corners and every number under Details now change the placement at once, typed or with the arrows.
 - **Details shows only what is used** — settings the current mode does not use are hidden, and the number of pieces and faces follows every change.
@@ -98,7 +106,7 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 **1.7.0** — **SMART 3D is now JOYCG 3D**: the same program with a new name. Your settings, hotkeys, My Library and the scene you were working on come along on the first start; the installed version replaces the old SMART 3D install when it updates, and the old download address forwards here.
 
-**1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v2.0.2.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
+**1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v2.0.3.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
 
 **1.6.3** — a **Clay colour** box next to the viewport Clay button, **Sharp Edges**: crisp Show Edges · Wireframe lines with your own thickness and colours (Edge Settings…), and a **◉ Capture right-click menu**: view captured videos, open / change the capture folder — the exe saves every capture automatically.
 
@@ -164,7 +172,7 @@ Every change of every version: [CHANGELOG.md](CHANGELOG.md)
 
 ## AI connection (MCP) — Claude Code · Claude Desktop · ChatGPT desktop · Codex
 
-1. Start **JOYCG3D_v2.0.2.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
+1. Start **JOYCG3D_v2.0.3.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
 2. Restart Claude Desktop / ChatGPT desktop completely (Claude Code: start a new conversation).
 3. Ask: *“Build a mid-century lounge chair in JOYCG 3D and check it from the front and the side.”*
 

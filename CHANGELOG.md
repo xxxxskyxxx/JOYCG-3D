@@ -1,5 +1,21 @@
 # Changelog
 
+## v2.0.3 — 2027-01 · Faster Blackbox engine · Smoke and Mix maps
+
+### English
+- **GI Render — faster Blackbox engine (0.4.5)** — the final render now uses Blackbox 0.4.5. On the test PC an interior renders in 6.6 s instead of 8.4 s, and small scenes take 65 – 76 % of the time they took. The brightness stays the same. The new engine prepares itself for the graphics card once more (1 – 2 minutes).
+- **Smoke map** — the noise types now include Smoke of 3ds Max: a cloudy pattern with its own size, levels and exponent.
+- **Mix map — layers and masks** — 16 blend modes, and up to 8 layers. Each layer can have a mask, a picture or a Smoke pattern, that decides where it shows. Transparent parts of a picture stay clear.
+- **New maps of a Blackbox scene** — the Smoke and Mix maps of a `.bbscene`, and Smoke, Composite and Mix of 3ds Max, come in with their layers and masks.
+- **Fixed** — the strength of Glare in Post no longer depends on the picture size · the map size was wrong on objects that share one shape · the Low value of an imported noise was lost in English, Japanese, Chinese and Spanish.
+
+### 한국어
+- **GI Render — 더 빠른 Blackbox 엔진 (0.4.5)** — 최종 렌더의 엔진을 Blackbox 0.4.5로 바꿨어요. 시험한 PC에서 실내 장면의 렌더가 8.4초에서 6.6초로, 작은 장면은 예전의 65~76% 시간으로 줄었어요. 그림의 밝기는 그대로예요. 새 엔진은 처음 한 번 그래픽 카드용 준비를 다시 해요(1~2분).
+- **Smoke 맵** — Noise 종류에 3ds Max의 Smoke가 생겼어요. 연기처럼 얼룩진 무늬를 만들고 크기 · 단계 · 진하기를 조절해요.
+- **Mix 맵 — 레이어와 마스크** — 섞는 방식이 16가지로 늘었고, 레이어를 8개까지 쌓을 수 있어요. 레이어마다 그림이나 Smoke 무늬를 마스크로 써서 섞일 곳을 정해요. 투명한 그림은 투명한 곳이 비쳐요.
+- **Blackbox 장면의 새 맵** — `.bbscene`의 Smoke · Mix 맵과 3ds Max의 Smoke · Composite · Mix가 레이어와 마스크까지 들어와요.
+- **고친 것** — Post의 Glare 세기가 그림 크기에 따라 달라지지 않아요 · 같은 모양을 나눠 쓰는 물체의 맵 크기가 틀리던 것을 고쳤어요 · 영어 · 일본어 · 중국어 · 스페인어에서 가져온 노이즈의 Low 값이 빠지던 것을 고쳤어요.
+
 ## v2.0.2 — 2027-01 · Spline Clone number boxes fixed
 
 ### English
