@@ -4,7 +4,7 @@
 
 English · **[한국어](README_KO.md)**
 
-**Current version: 2.0.0** (December 2026) · [What’s new](#whats-new-in-200) · [Change log](CHANGELOG.md)
+**Current version: 2.0.1** (January 2027) · [What’s new](#whats-new-in-201) · [Change log](CHANGELOG.md)
 
 A web-based 3D modeling tool — modeling, animation and AI image / video rendering in one program.
 Free to use as a **Windows program (JOYCG3D.exe)** that runs without installation, or as an **HTML version** that opens in your browser.
@@ -17,21 +17,24 @@ Free to use as a **Windows program (JOYCG3D.exe)** that runs without installatio
 
 | File | Description |
 |---|---|
-| `JOYCG3D_Setup_v2.0.0.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
-| `JOYCG3D_v2.0.0.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
-| `JOYCG-3D_v2.0.0_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
+| `JOYCG3D_Setup_v2.0.1.exe` | Windows installer — Start menu · desktop shortcuts, uninstall from Settings ▸ Apps, no admin rights · updates itself |
+| `JOYCG3D_v2.0.1.exe` | Windows portable executable — double-click to run (no installation) · all languages in one file |
+| `JOYCG-3D_v2.0.1_html.zip` | HTML version for Chrome / Edge + picture help (English · Korean) |
 
 Both contain all five languages — 한국어 · English · 日本語 · 简体中文 · Español — switch from the 🌐 button at the right of the menu bar (the exe starts in your Windows language the first time). From 1.6 the program checks for new versions by itself (Help ▸ Check for Updates…).
 
 > **First run:** if Windows shows “Windows protected your PC”, click **More info → Run anyway**. (It appears because this independent program is not code-signed.)
 
-## What’s new in 2.0.0
+## What’s new in 2.0.1
 
-- **Quad Remesh — no more freezing on 3D AI models** — fixed: it never finished on 3D AI models with hundreds of thousands of faces. A model of 480,000 triangles now takes about 18 s, baking the texture included, to become 5,000 faces on the test PC (1.9.9 had not finished after 7 minutes). You can go on working meanwhile.
-- **Repaired first, then remeshed** — loose points are welded, holes filled, shared edges and flipped faces fixed. A model with nothing to repair is remeshed directly. The panel says what was repaired.
-- **Closer to the original shape** — on big models the new faces are fitted back onto the original surface, so folds and outlines come out clearer.
-- **Keep Texture** — a textured model keeps its texture through Quad Remesh. New UVs are made for the new faces and the original pictures (colour, roughness, normal and so on) are baked onto them. The original material stays, and comes back when the modifier is turned off or removed.
-- **New options** — Repair Automatically on / off · Largest Hole to Fill (%). Quad Remesh of Clay works the same way.
+- **Spline Clone places things for you** — select a line and objects, press Spline Clone, and they are placed at once. Flat objects fill the floor, long ones are joined end to end, posts and trees are spaced out. To change it, just choose another place for an object.
+- **One path from several lines** — add, subtract, keep the overlap only, or cut an opening for a gate. The line can be moved in or out and its corners rounded. Edit the original lines and the placement follows.
+- **Materials of the segments** — every segment shows and renders with its own material and texture, and follows its original object.
+- **Import RailClone from 3ds Max** — get the script with File ▸ Save the RailClone Export Script for 3ds Max…, run it in 3ds Max to save a `.jrc` file, and open that with File ▸ Import RailClone (.jrc)… Styles, segments, splines and materials come in. Random orders can differ from RailClone.
+- **Details** — for finer work, set start, end and corner segments, operators and expressions yourself, as in RailClone.
+- **GI Render — faster 2x sampling, truer brightness (Blackbox engine)** — with 2x sampling the light cache is ready sooner: an interior that took 12.0 s takes 9.6 s on the test PC. Interiors lit through glass no longer come out about 5 % too dark.
+
+**2.0.0** — **Quad Remesh that does not freeze**: big 3D AI models are repaired first (loose points, holes, flipped faces) and then remeshed, and **Keep Texture** bakes their pictures onto the new faces.
 
 **1.9.9** — **Light Layers you switch after the render**: a picture is kept for every light, so lights, layers, brightness and color can be changed afterwards without rendering again · **AI Render** opens in the place of the GI Render window · **Ctrl+Shift+F** = black outside Safe Frame
 
@@ -89,7 +92,7 @@ Both contain all five languages — 한국어 · English · 日本語 · 简体�
 
 **1.7.0** — **SMART 3D is now JOYCG 3D**: the same program with a new name. Your settings, hotkeys, My Library and the scene you were working on come along on the first start; the installed version replaces the old SMART 3D install when it updates, and the old download address forwards here.
 
-**1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v2.0.0.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
+**1.6.4** — a **Windows installer** (`JOYCG3D_Setup_v2.0.1.exe`: Start menu · desktop shortcuts, uninstall from Settings, no admin rights, updates itself), **IES Size** (the light curve stays small at the light), a **Texture** for light colour, and **Object lights** (any object glows along its normals in GI Render). **Scatter** draws again on splines and surfaces and its **Exclude** takes 3D objects and other Scatters (with a gap), **Lock positions** keeps the spots fixed, sources sit by their **pivot** and the placed objects show edges like any object; **Quad Align** gets a 3D Scale and a detach for the placed objects, sources can be picked by dragging, the file dialog lists Desktop and the drives; **Create ▸ Geometry** keeps the command so you can keep making objects — right-click a button to go to Modify after one.
 
 **1.6.3** — a **Clay colour** box next to the viewport Clay button, **Sharp Edges**: crisp Show Edges · Wireframe lines with your own thickness and colours (Edge Settings…), and a **◉ Capture right-click menu**: view captured videos, open / change the capture folder — the exe saves every capture automatically.
 
@@ -155,7 +158,7 @@ Every change of every version: [CHANGELOG.md](CHANGELOG.md)
 
 ## AI connection (MCP) — Claude Code · Claude Desktop · ChatGPT desktop · Codex
 
-1. Start **JOYCG3D_v2.0.0.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
+1. Start **JOYCG3D_v2.0.1.exe** (or the installed version) once. It finds Claude Code, Claude Desktop and ChatGPT desktop / Codex on this PC and registers the `joycg3d` MCP server in them (Windows PowerShell bridge — nothing else to install).
 2. Restart Claude Desktop / ChatGPT desktop completely (Claude Code: start a new conversation).
 3. Ask: *“Build a mid-century lounge chair in JOYCG 3D and check it from the front and the side.”*
 

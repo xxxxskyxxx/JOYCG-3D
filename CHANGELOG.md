@@ -1,5 +1,23 @@
 # Changelog
 
+## v2.0.1 — 2027-01 · Spline Clone places things for you · RailClone import
+
+### English
+- **Spline Clone places things for you** — select a line and objects, press Spline Clone, and they are placed at once. Flat objects fill the floor, long ones are joined end to end, posts and trees are spaced out. To change it, just choose another place for an object.
+- **One path from several lines** — add, subtract, keep the overlap only, or cut an opening for a gate. The line can be moved in or out and its corners rounded. Edit the original lines and the placement follows.
+- **Materials of the segments** — every segment shows and renders with its own material and texture, and follows its original object.
+- **Import RailClone from 3ds Max** — get the script with File ▸ Save the RailClone Export Script for 3ds Max…, run it in 3ds Max to save a `.jrc` file, and open that with File ▸ Import RailClone (.jrc)… Styles, segments, splines and materials come in. Random orders can differ from RailClone.
+- **Details** — for finer work, set start, end and corner segments, operators and expressions yourself, as in RailClone.
+- **GI Render — faster 2x sampling, truer brightness (Blackbox engine)** — with 2x sampling the light cache is ready sooner: an interior that took 12.0 s takes 9.6 s on the test PC. Interiors lit through glass no longer come out about 5 % too dark.
+
+### 한국어
+- **Spline Clone — 고르기만 하면 배치돼요** — 선과 물체를 선택하고 Spline Clone을 누르면 바로 배치돼요. 납작한 물체는 바닥을 채우고, 길쭉한 물체는 이어 붙이고, 기둥이나 나무는 간격을 두고 세워요. 마음에 안 들면 물체마다 놓는 자리만 바꾸면 돼요.
+- **선 여러 개로 경로 만들기** — 선을 더하기 · 빼기 · 겹친 곳만 · 끊기(문 자리)로 합쳐요. 선 띄우기와 모서리 둥글게도 있어요. 원래 선을 고치면 배치가 따라와요.
+- **조각의 재질 그대로** — 조각마다 원래 재질과 텍스처로 보이고 렌더돼요. 원본을 고치면 같이 바뀌어요.
+- **3ds Max의 RailClone 불러오기** — File ▸ 3ds Max용 RailClone 내보내기 스크립트 저장… 으로 받은 스크립트를 3ds Max에서 실행해 `.jrc` 파일로 저장하고, File ▸ RailClone 불러오기 (.jrc)… 로 열어요. 스타일 · 조각 · 스플라인 · 재질이 들어와요. 무작위 순서는 RailClone과 다르게 나올 수 있어요.
+- **자세히 설정** — 더 세밀하게 만들 때는 RailClone처럼 시작 · 끝 · 코너 조각, 연산, 수식을 직접 정할 수 있어요.
+- **GI Render — 2배 정밀이 빨라지고 밝기가 정확해졌어요 (Blackbox 엔진)** — 2배 정밀에서 빛을 모으는 준비가 짧아져서, 시험한 PC에서 12.0초 걸리던 실내 장면이 9.6초에 끝나요. 유리를 지난 빛이 많은 실내가 약 5% 어둡게 나오던 것도 고쳤어요.
+
 ## v2.0.0 — 2026-12 · Quad Remesh that does not freeze · automatic repair
 
 ### English
